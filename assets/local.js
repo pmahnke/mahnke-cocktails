@@ -143,8 +143,12 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // Feedback Submission Handler
+  // Set FEEDBACK_ENDPOINT to the URL that should receive the feedback (for example a CGI script).
+  // While it is empty the widget says feedback isn't switched on, instead of pretending to send.
+  const FEEDBACK_ENDPOINT = "";
+
   if (btnSubmit && widget) {
-    btnSubmit.addEventListener("click", function () {
+    btnSubmit.addEventListener("click", async function () {
       const recipeSlug = widget.getAttribute("data-recipe") || "";
       const selectedRating = document.querySelector('input[name="star_rating"]:checked');
       const selectedTags = Array.from(document.querySelectorAll('input[name="tag"]:checked')).map(
@@ -159,14 +163,36 @@ document.addEventListener("DOMContentLoaded", function () {
         notes: notes,
       };
 
-      // Simulated submission or endpoint hook
-      if (statusMsg) {
-        statusMsg.textContent = "Cheers! Thanks for the feedback.";
+      const showStatus = (message, ok) => {
+        if (!statusMsg) return;
+        statusMsg.textContent = message;
+        statusMsg.style.color = ok ? "#2e7d32" : "#b71c1c";
         statusMsg.style.display = "block";
+      };
+
+      if (!FEEDBACK_ENDPOINT) {
+        showStatus("Feedback isn't switched on yet, sorry!", false);
+        return;
       }
 
-      if (expandedBox) {
-        expandedBox.style.display = "none";
+      btnSubmit.disabled = true;
+      try {
+        const response = await fetch(FEEDBACK_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!response.ok) throw new Error("HTTP " + response.status);
+
+        showStatus("Cheers! Thanks for the feedback.", true);
+        if (expandedBox) {
+          expandedBox.style.display = "none";
+        }
+      } catch (err) {
+        console.warn("Feedback failed:", err);
+        showStatus("Sorry, that didn't send. Please try again.", false);
+      } finally {
+        btnSubmit.disabled = false;
       }
     });
   }

@@ -14,22 +14,22 @@
         <p class="description">{{ latest_recipe.description }}</p>
     </div>
     <div>
-    
-    {%- comment -%} Pull the first base spirit's icon as a backup or base if the cocktail image is missing {%- endcomment -%}
-    {%- if latest_recipe.base_spirits -%}
-        {%- assign first_spirit_name = latest_recipe.base_spirits.first | default: latest_recipe.base_spirits -%}
+
+    {%- comment -%}
+      Show the recipe's own cocktail image if it has one. Only when it doesn't,
+      fall back to the icon of its first base spirit.
+    {%- endcomment -%}
+    {%- if latest_recipe.image -%}
+        <p class="icons">
+            <a href="{{ latest_recipe.url | relative_url }}"><img src="{{ latest_recipe.image | relative_url }}" alt="{{ latest_recipe.title }}" title="{{ latest_recipe.title }}" width="120" height="160" class="cocktail-illustration"></a>
+        </p>
+    {%- else -%}
+        {%- assign spirit_names = latest_recipe.base_spirits | join: ',' | split: ',' -%}
+        {%- assign first_spirit_name = spirit_names | first -%}
         {%- assign s = site.spirit | where: "title", first_spirit_name | first -%}
         {%- if s and s.icon_path -%}
             <p class="icons">
-                
-                {%- if latest_recipe.image -%}
-                    {%- comment -%} Render the dedicated cocktail image defined in the recipe's front matter {%- endcomment -%}
-                    <a href="{{ latest_recipe.url | relative_url }}"><img src="{{ latest_recipe.image | relative_url }}" alt="{{ latest_recipe.title }}" title="{{ latest_recipe.title }}" width="120" height="160" class="cocktail-illustration"></a>
-                {%- else -%}
-                    {%- comment -%} Fallback: Display the first spirit's icon as the primary visual {%- endcomment -%}
-                    <a href="{{ latest_recipe.url | relative_url }}"><img src="{{ s.icon_path | relative_url }}" alt="{{ first_spirit_name }}" title="{{ first_spirit_name }}" width="120" height="160"></a>
-                {%- endif -%}
-
+                <a href="{{ latest_recipe.url | relative_url }}"><img src="{{ s.icon_path | relative_url }}" alt="{{ first_spirit_name }}" title="{{ first_spirit_name }}" width="120" height="160"></a>
             </p>
         {%- endif -%}
     {%- endif -%}

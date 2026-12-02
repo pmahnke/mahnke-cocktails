@@ -1,12 +1,18 @@
 {%- comment -%}
 Goal: Loop through category slugs, look up the display name, and
 output a clean, comma-separated string of category names (e.g., "Sour cocktail, Tiki cocktail").
+
+Looks in the `category` collection first (the same place recipe_taxonomy.html uses),
+then falls back to _data/categories.
 {%- endcomment -%}
 {%- if page.categories -%}
   {%- for slug in page.categories -%}
-    {%- assign category_data = site.data.categories | where: "slug", slug | first -%}
+    {%- assign category_data = site.category | where: "slug", slug | first -%}
+    {%- unless category_data -%}
+      {%- assign category_data = site.data.categories | where: "slug", slug | first -%}
+    {%- endunless -%}
     {%- if category_data -%}
-      {{ category_data.name }} cocktail{%- unless forloop.last -%}, {% endunless -%}
+      {{ category_data.name | default: category_data.title }} cocktail{%- unless forloop.last -%}, {% endunless -%}
     {%- endif -%}
   {%- endfor -%}
 {%- endif -%}

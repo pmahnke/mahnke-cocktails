@@ -3,7 +3,7 @@
   {%- for era_slug in page.eras -%}
     {%- assign e = site.era | where: "slug", era_slug | first -%}
     {%- if e -%}
-      <a href="{{ e.url | prepend: site.baseurl }}">{{ e.name | default: e.title }}</a>
+      <a href="{{ e.url | prepend: site.baseurl }}">{{ e.name | default: e.title }}</a>{% if forloop.last == false %}, {% endif %}
     {%- endif -%}
   {%- endfor -%}
 {%- endif -%}

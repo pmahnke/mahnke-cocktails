@@ -24,6 +24,7 @@ description: >- # this means to ignore newlines until "baseurl:"
   My personal journey of learning to make and love cocktails based on Anders Erickson, Leandro DiMonriva, Behind the Bar, and Steve the Bartender's youtube videos.
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://thebarspoon.com" # the base hostname & protocol for your site, e.g. http://example.com
+# social_image: /assets/images/social/default.png  # optional: share image for pages that are not recipes (see head.html)
 
 # Build settings
 sass:
@@ -73,3 +74,4 @@ exclude:
   - recipe_tmp/
   - recipe_save/
   - recipe_processed/template.md
+  - add_2x.pl
