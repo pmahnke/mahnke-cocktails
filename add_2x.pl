@@ -613,6 +613,8 @@ $rating_json  "recipeCuisine": "global",
             my $hex_val = $1;
             $hex_val =~ s/\s+$//;
             $final_front_matter .= qq|foam: "$hex_val"\n|;
+        } elsif ($line =~ /^color:\s*(#[0-9a-fA-F]{3,8})\s*$/) {
+            $final_front_matter .= qq|color: "$1"\n|;
         } elsif ($line =~ /^base_spirits:\s*(.*)/) {
             my $spirits_val = $1;
             $spirits_val =~ s/('|"|\[|\])//g;
@@ -893,6 +895,13 @@ sub convert {
     $maxq = $maxq * $scale if ($maxq);
 
     if ($meas =~ /oz/i) {
+        # Scaled amounts (1.5x, 2x, 3x) snap to the nearest 1/4 oz, which is easier
+        # to measure (3/8 oz becomes 1/2 oz) and keeps the oz and ml figures in
+        # step. The 1x amount is shown exactly as written in the recipe.
+        if ($scale != 1) {
+            $minq = round_to_quarter($minq);
+            $maxq = round_to_quarter($maxq) if ($maxq);
+        }
         $FLAGoz = 1;
         $minml  = $minq * 30;
         $maxml  = $maxq * 30 if ($maxq);
@@ -929,6 +938,12 @@ sub convert {
     }
 
     return $out;
+}
+
+sub round_to_quarter {
+    my ($v) = @_;
+    my $r = int($v / 0.25 + 0.5 + 1e-9) * 0.25;   # halves round up: 0.375 -> 0.5
+    return $r > 0 ? $r : $v;                       # never round a real amount down to nothing
 }
 
 sub process_ratings {
