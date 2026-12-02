@@ -24,7 +24,7 @@ date: 2025-12-09
 |    0.25 oz | Single Malt Scotch                            | Laphroaig 10yr  |
 |    0.75 oz | Fresh Lemon Juice                             |
 |    0.75 oz | [Honey Syrup]({%link recipe/honey_syrup.md%}) |
-| 3-4 slices | Fresh Ginger                                  |
+| 3 to 4 slices | Fresh Ginger                                  |
 
 ## Notes
 

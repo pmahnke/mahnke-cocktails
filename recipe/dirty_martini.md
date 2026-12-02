@@ -72,7 +72,7 @@ date: 2025-08-11
 |     1.5 oz | Gin            | Plymouth                       |
 |     0.5 oz | Dry Vermouth   | Dolin Dry Vermouth de Chambéry |
 | 1 barspoon | Olive Brine    |
-| 1-2 dashes | Celery Bitters | Scrappy’s                      |
+| 1 to 2 dashes | Celery Bitters | Scrappy’s                      |
 |    1 rinse | Fino Sherry    | Valdespino “Ynocente”          |
 
 ## Notes

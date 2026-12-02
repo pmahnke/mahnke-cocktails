@@ -6,7 +6,7 @@ title: "Banana Daiquiri"
 categories: [frozen, sour, tiki]
 eras: [modern]
 permalink: "/recipe/banana_daiquiri/"
-iconfile: "banana_daiquiri"
+iconfile: banana_daiquiri
 color: "#FDE098"
 stars: 0
 base_spirits: "Gold Rum, Banana Liqueur"

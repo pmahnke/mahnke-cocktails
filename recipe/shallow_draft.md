@@ -22,7 +22,7 @@ date: 2025-08-20
 
 |    Amount | Ingredient        | Brand                  |
 | --------: | ----------------- | ---------------------- |
-|    0.75oz | Falernum          | Portland Syrups        |
+|    0.75 oz | Falernum          | Portland Syrups        |
 |      1 oz | Fresh Lemon Juice |
 | 6 to 8 oz | Lager              | New Glarus Spotted Cow |
 

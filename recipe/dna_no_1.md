@@ -5,7 +5,7 @@ title: "DNA No. 1"
 categories: [sour]
 eras: [modern]
 permalink: "/recipe/dna_no_1/"
-iconfile: "dna_no_1"
+iconfile: dna_no_1
 color: "#F7AE1C"
 stars: 0
 base_spirits: "Apricot Liqueur, London Dry Gin"

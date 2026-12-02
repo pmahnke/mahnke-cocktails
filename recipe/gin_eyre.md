@@ -20,7 +20,7 @@ date: 2026-08-24
 
 |        Amount | Ingredient                                                    | Brand     |
 | ------------: | ------------------------------------------------------------- | --------- |
-|           2oz | London Dry Gin                                                |
+|           2 oz | London Dry Gin                                                |
 |        0.5 oz | Triple Sec                                                    | Cointreau |
 |        0.5 oz | [Semi-Rich Simple Syrup]({%- link recipe/simple_syrup.md -%}) |
 |          1 oz | Fresh Lemon Juice                                             |

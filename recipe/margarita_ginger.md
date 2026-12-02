@@ -26,6 +26,8 @@ date: 2025-12-23
 | 0.75 oz | Grapefruit Juice                                |
 | 0.25 oz | [Ginger Syrup]({%link recipe/ginger_syrup.md%}) |
 
+## Notes
+
 - Method: Shaken
 - Pour: Double Strain
 - Glassware:

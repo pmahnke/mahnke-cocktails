@@ -143,9 +143,11 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   // Feedback Submission Handler
-  // Set FEEDBACK_ENDPOINT to the URL that should receive the feedback (for example a CGI script).
+  // FEEDBACK_ENDPOINT is the Google Apps Script web app that appends each submission to the feedback sheet.
+  // It takes a form-encoded POST (recipe, action, rating, tags, notes). Browsers hide its reply (no-cors),
+  // so a send with no network error is treated as success.
   // While it is empty the widget says feedback isn't switched on, instead of pretending to send.
-  const FEEDBACK_ENDPOINT = "";
+  const FEEDBACK_ENDPOINT = "https://script.google.com/macros/s/AKfycbxJElnRhN4Kc7SfGX4FnrQJGp-0KMccgTqPomHD8pEG3eUMBvGcq4p6d6AdU_qnzwNabw/exec";
 
   if (btnSubmit && widget) {
     btnSubmit.addEventListener("click", async function () {
@@ -177,12 +179,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
       btnSubmit.disabled = true;
       try {
-        const response = await fetch(FEEDBACK_ENDPOINT, {
+        const params = new URLSearchParams();
+        params.append("recipe", payload.recipe);
+        params.append("action", "made");
+        if (payload.rating) params.append("rating", payload.rating);
+        if (payload.tags.length) params.append("tags", payload.tags.join(", "));
+        if (payload.notes) params.append("notes", payload.notes.slice(0, 1000));
+
+        await fetch(FEEDBACK_ENDPOINT, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: params.toString(),
         });
-        if (!response.ok) throw new Error("HTTP " + response.status);
 
         showStatus("Cheers! Thanks for the feedback.", true);
         if (expandedBox) {

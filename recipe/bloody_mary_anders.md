@@ -34,6 +34,8 @@ date: 2025-09-26
 | 3 to 4 dashes | Hot Sauce            | Tabasco                             |
 |       0.25 oz | Cracked Black Pepper |
 
+## Notes
+
 - Method: Rolled between two pint glasses
 - Pour: Add all ingredients directly to the glass
 - Glassware:

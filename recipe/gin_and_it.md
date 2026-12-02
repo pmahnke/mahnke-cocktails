@@ -5,7 +5,7 @@ title: "Gin & It"
 categories: [cocktail]
 eras: [classic]
 permalink: "/recipe/gin_and_it/"
-iconfile: "gin_and_it"
+iconfile: gin_and_it
 color: "#FFB73B"
 stars: 0
 base_spirits: "London Dry Gin, Sweet Vermouth"

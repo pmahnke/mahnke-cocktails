@@ -16,7 +16,7 @@ my ($DIR, $DIRincludes, $DIRposts, $common_path);
 if (-d "/home/cocktails/src/mahnke-cocktails") {
     $DIR         = "/home/cocktails/src/mahnke-cocktails";
     $DIRincludes = "/home/cocktails/html";
-    $DIRposts    = "/home/cocktails/src/mahnke-cocktails/recipe/";
+    $DIRposts    = "/home/cocktails/src/mahnke-cocktails/recipe_processed/";   # processed copies carry the real averaged stars
     $common_path = "/home/cocktails/cgi-bin/common.pl";
 } 
 # 3. Otherwise, we are on the Mac. Use $Bin to map paths dynamically!
@@ -24,7 +24,7 @@ else {
     # $Bin is /Users/.../_cgi-bin/
     $DIR         = "$Bin/..";
     $DIRincludes = "$Bin/../_site";
-    $DIRposts    = "$Bin/../recipe/";
+    $DIRposts    = "$Bin/../recipe_processed/";   # processed copies carry the real averaged stars
     $common_path = "$Bin/common.pl";
 }
 
@@ -95,6 +95,11 @@ sub performSearch {
             }
         }
         close($fh);
+
+        # The processed body has HTML (scaling spans, JSON-LD script): keep only the words
+        $body_text =~ s{<script\b.*?</script>}{ }gis;
+        $body_text =~ s/<[^>]*>/ /g;
+        $body_text =~ s/&[a-z]+;|&#\d+;/ /gi;
 
         my $yaml = eval { Load(encode("utf8", $front_matter)) };
         next if $@ || ref $yaml ne 'HASH'; 

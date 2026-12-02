@@ -25,8 +25,8 @@ date: 2026-11-01
 | Amount | Ingredient | Brand |
 | -----: | ---------- | ----- |
 | 2 oz | London Dry Gin | Beefeater London Dry Gin |
-| 3/4 oz | Blanc Vermouth | Dolin Blanc Vermouth de Chambéry |
-| 1/4 oz | Crème de Violette | Rothman & Winter Crème de Violette |
+| 0.75 oz | Blanc Vermouth | Dolin Blanc Vermouth de Chambéry |
+| 0.25 oz | Crème de Violette | Rothman & Winter Crème de Violette |
 | 2 dashes | Absinthe | St. George Absinthe Verte |
 
 ## Notes

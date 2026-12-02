@@ -5,7 +5,7 @@ title: "Monte Carlo"
 eras: [modern]
 categories: [cocktail]
 permalink: "/recipe/monte_carlo/"
-iconfile: wardroom
+iconfile: monte_carlo
 color: "#AC3611"
 stars: 3
 base_spirits: "Rye, Bénédictine"

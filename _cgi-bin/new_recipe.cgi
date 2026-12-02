@@ -6,6 +6,7 @@ use open qw(:std :utf8);            # Set STDIN, STDOUT, STDERR to UTF-8
 use CGI qw(:standard -utf8);
 use Encode qw(decode_utf8);
 use POSIX qw(strftime);
+use FindBin qw($Bin);
 
 my $q = CGI->new;
 print $q->header(-type => 'text/html', -charset => 'utf-8');
@@ -138,6 +139,46 @@ if ($q->param('submit_recipe')) {
     my $prep        = $q->param('special_prep') // 'None';
     $prep = 'None' if $prep =~ /^\s*$/;
 
+    # --- Check the input, so the generated YAML is always valid ----------------
+    my @problems;
+    $filename =~ s/^\s+|\s+$//g;
+    push @problems, "Filename must be lowercase letters, numbers and underscores only (e.g. monte_cassino)."
+        unless $filename =~ /^[a-z0-9][a-z0-9_]{0,99}$/;
+    $color =~ s/^\s+|\s+$//g;
+    push @problems, "Color must be a hex value like #D48B38."
+        unless $color =~ /^#?[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?$/;
+    $color = "#$color" unless $color =~ /^#/;
+    $date =~ s/^\s+|\s+$//g;
+    push @problems, "Date must look like 2026-12-02." unless $date =~ /^\d{4}-\d{2}-\d{2}$/;
+    $youtube =~ s{^.*(?:youtu\.be/|v=)([\w-]{6,})\S*$}{$1};     # accept a full YouTube link too
+    push @problems, "YouTube must be a video ID (letters, numbers, - and _)."
+        if $youtube ne '' && $youtube !~ /^[\w-]{6,20}$/;
+    push @problems, "Title is required." if $title =~ /^\s*$/;
+    push @problems, "Pick at least one category." unless @categories;
+
+    my $exists = '';
+    foreach my $d ("/home/cocktails/src/mahnke-cocktails/recipe", "$Bin/../recipe") {
+        if (-d $d) { $exists = "$d/$filename.md" if -e "$d/$filename.md"; last; }
+    }
+    push @problems, "A recipe called '$filename' already exists - pick another filename." if $exists;
+
+    if (@problems) {
+        print "<div class='result-box'><h3>Please fix:</h3><ul>";
+        print "<li>" . $q->escapeHTML($_) . "</li>" for @problems;
+        print "</ul></div>";
+    } else {
+
+    # Make text safe inside a double-quoted YAML string
+    my $yq = sub {
+        my ($t) = @_;
+        $t =~ s/\r?\n/ /g;
+        $t =~ s/\\/\\\\/g;
+        $t =~ s/"/\\"/g;
+        $t =~ s/^\s+|\s+$//g;
+        return $t;
+    };
+    ($author, $title, $description, $color, $youtube) = map { $yq->($_) } ($author, $title, $description, $color, $youtube);
+
     # Strip category prefixes (e.g., 'Gin - ', 'Amaro - ') before generating Markdown
     my @cleaned_spirits = map {
         my $spirit = $_;
@@ -167,6 +208,8 @@ if ($q->param('submit_recipe')) {
     }
 
     # Ensure multiline excerpts are indented properly for the YAML block scalar (|)
+    $excerpt =~ s/\r//g;
+    $excerpt =~ s/^\s+|\s+$//g;
     $excerpt =~ s/\n/\n  /g;
 
     # Generate Markdown Output[cite: 1]
@@ -180,7 +223,6 @@ eras: [$era]
 permalink: "/recipe/$filename/"
 iconfile: "$filename"
 color: "$color"
-stars: 0
 base_spirits: "$spirit_str"
 youtube: "$youtube"
 description: "$description"
@@ -207,9 +249,10 @@ MARKDOWN
 
     print "<div class='result-box'>";
     print "<h3>Generated Markdown</h3>";
-    print "<p class='copy-hint'>Copy and paste directly into <code>recipe_processed/$filename.md</code>:</p>";
+    print "<p class='copy-hint'>Copy and paste directly into <code>recipe/$filename.md</code>:</p>";
     print "<textarea rows='22' onclick='this.select()'>$safe_markdown</textarea>";
     print "</div>";
+    }   # no problems
 }
 
 # Render Input Form

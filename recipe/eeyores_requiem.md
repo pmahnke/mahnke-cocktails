@@ -26,9 +26,9 @@ date: 2026-09-27
 | -----: | ---------- | ----- |
 | 1.5 oz | Campari |  |
 | 1 oz | Blanc Vermouth | Dolin Blanc Vermouth de Chambéry |
-| 1/2 oz | London Dry Gin | The Botanist Islay Dry Gin |
-| 1/4 oz | Cynar |  |
-| 1/4 oz | Fernet Branca |  |
+| 0.5 oz | London Dry Gin | The Botanist Islay Dry Gin |
+| 0.25 oz | Cynar |  |
+| 0.25 oz | Fernet Branca |  |
 | 1.5 dashes | 50/50 bitters | Half Regan’s Orange Bitters No. 6 and half Fee Brothers Orange Bitters |
 | 3 swaths | Orange Peel |  |
 
@@ -51,9 +51,9 @@ date: 2026-09-27
 | -----: | ---------- | ----- |
 | 1 oz | Campari |  |
 | 1 oz | Blanc Vermouth | Dolin Blanc Vermouth de Chambéry |
-| 3/4 oz | London Dry Gin | The Botanist Islay Dry Gin |
-| 1/2 oz | Cynar |  |
-| 1/4 oz | Fernet Branca |  |
+| 0.75 oz | London Dry Gin | The Botanist Islay Dry Gin |
+| 0.5 oz | Cynar |  |
+| 0.25 oz | Fernet Branca |  |
 | 2 dashes | 50/50 bitters | Half Regan’s Orange Bitters No. 6 and half Fee Brothers Orange Bitters |
 | 1 swath | Orange Peel |  |
 

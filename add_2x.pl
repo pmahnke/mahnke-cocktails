@@ -310,6 +310,7 @@ foreach my $file (@target_files) {
             if ($line =~ /^iconfile:\s*(.*)/) {
                 $iconfile_val = $1;
                 $iconfile_val =~ s/^\s+|\s+$//g;
+                $iconfile_val =~ s/^["']|["']$//g;    # iconfile: "name" -> name (Jekyll strips the quotes too)
                 ($rating, $rating_count) = process_ratings($iconfile_val);
             }
 
@@ -433,6 +434,7 @@ foreach my $file (@target_files) {
         my ($minq, $maxq, $meas, $orig) = ("") x 4;
 
         $line =~ s/link recipe\//link recipe_processed\//;
+        $line = normalize_amount_cell($line);
 
         if ($line =~ /^\|([^\|]*)\|([^\|]*)\|([^\|]*)/) {
             if ($1 !~ /(---|Amount)/) {
@@ -480,8 +482,9 @@ foreach my $file (@target_files) {
         chomp($step);
         $FLAGnotes = 0 if ($line =~ /<\/div>/ && $FLAGnotes);
 
-        if ($FLAGnotes && length($step) > 1 && $step !~ /^\s*$/) {
+        if ($FLAGnotes && length($step) > 1 && $step !~ /^\s*$/ && $step !~ /^\s*\#+\s/) {
             $step =~ s/^\s*[-*]\s*//;
+            $step =~ s/^\d+[.)]\s+//;      # "1. Blend until smooth" -> "Blend until smooth"
             $step =~ s/"/'/g;
             $step =~ s/<[^>]*>//g;
             $step =~ s/^\s+|\s+$//g;
@@ -497,11 +500,11 @@ foreach my $file (@target_files) {
             }
         }
 
-        $FLAGnotes = 1 if ($line =~ /\#\#+\s*Notes/ && !@schema_steps);
+        $FLAGnotes = 1 if ($line =~ /^\s*\#\#+\s*(?:Notes|Method)\b/ && !@schema_steps);
 
         $line =~ s/^### /## /;
 
-        if ($line =~ /\|\s+([0-9]+) to (\d+) ([^\|]*)/) {
+        if ($line =~ /\|\s+([0-9]*\.?[0-9]+) to ([0-9]*\.?[0-9]+) ([^\|]*)/) {
             $orig = "$1 to $2 $3";
             $minq = $1 * 1.0;
             $maxq = $2 * 1.0;
@@ -613,8 +616,8 @@ $rating_json  "recipeCuisine": "global",
             my $hex_val = $1;
             $hex_val =~ s/\s+$//;
             $final_front_matter .= qq|foam: "$hex_val"\n|;
-        } elsif ($line =~ /^color:\s*(#[0-9a-fA-F]{3,8})\s*$/) {
-            $final_front_matter .= qq|color: "$1"\n|;
+        } elsif ($line =~ /^color:\s*#+([0-9a-fA-F]{3,8})\s*$/) {
+            $final_front_matter .= qq|color: "#$1"\n|;
         } elsif ($line =~ /^base_spirits:\s*(.*)/) {
             my $spirits_val = $1;
             $spirits_val =~ s/('|"|\[|\])//g;
@@ -938,6 +941,34 @@ sub convert {
     }
 
     return $out;
+}
+
+# Tidy the Amount cell of an ingredient row so the scaler can read it:
+#   3/4 oz, 1 1/2 oz  -> 0.75 oz, 1.5 oz      0.75oz -> 0.75 oz      1-2 dashes -> 1 to 2 dashes
+sub normalize_amount_cell {
+    my ($line) = @_;
+    return $line unless $line =~ /^\|([^\|]*)\|/;
+    my $cell = $1;
+    my $new  = $cell;
+
+    if ($new =~ /^(\s*)(?:(\d+)\s+)?(\d+)\s*\/\s*(\d+)(?=\s|$)(.*)$/s) {
+        my ($pad, $whole, $n, $d, $rest) = ($1, $2, $3, $4, $5);
+        $new = $pad . fmt_decimal(($whole // 0) + $n / $d) . $rest if $d;
+    }
+    $new =~ s/^(\s*\d+(?:\.\d+)?)(?=[A-Za-z])/$1 /;
+    $new =~ s/^(\s*)(\d+(?:\.\d+)?)\s*[-\x{2013}]\s*(\d+(?:\.\d+)?)(?=\s)/$1$2 to $3/;
+
+    return $line if $new eq $cell;
+    $line =~ s/^\|\Q$cell\E\|/|$new|/;
+    return $line;
+}
+
+sub fmt_decimal {
+    my ($v) = @_;
+    my $s = sprintf("%.4f", $v);
+    $s =~ s/0+$//;
+    $s =~ s/\.$//;
+    return $s;
 }
 
 sub round_to_quarter {

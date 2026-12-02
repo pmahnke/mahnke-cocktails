@@ -6,7 +6,7 @@ categories: [sour]
 eras: [classic]
 permalink: "/recipe/elks_own/"
 iconfile: elks_own
-color: ##BE4651
+color: "#BE4651"
 image_orig: /assets/images/cocktail_elks_own.svg
 stars: 5
 base_spirits: "Rye, Ruby Port "

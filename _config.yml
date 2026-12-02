@@ -75,3 +75,10 @@ exclude:
   - recipe_save/
   - recipe_processed/template.md
   - add_2x.pl
+  - bin/
+  - update_recipes.pl
+  - normalize_svgs.pl
+  - fix-utf8.pl
+  - count_bottles.pl
+  - convert_front_matter.pl
+  - audit_svgs.pl

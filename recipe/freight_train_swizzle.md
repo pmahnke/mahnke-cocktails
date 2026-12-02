@@ -22,9 +22,9 @@ date: 2025-08-11
 |    Amount | Ingredient       | Brand                      |
 | --------: | ---------------- | -------------------------- |
 |    1.5 oz | Jamaican Rum     | Appleton 12yr Rum          |
-|    0.75oz | Green Chartreuse | Green Chartreuse           |
-|    0.75oz | Falernum         | Velvet Falernum            |
-|    0.75oz | Fresh Lime Juice |
+|    0.75 oz | Green Chartreuse | Green Chartreuse           |
+|    0.75 oz | Falernum         | Velvet Falernum            |
+|    0.75 oz | Fresh Lime Juice |
 | 10 dashes | Bitters          | Angostura Aromatic Bitters |
 
 ## Notes
