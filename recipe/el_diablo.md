@@ -7,7 +7,7 @@ categories: [tiki]
 eras: [modern]
 permalink: "/recipe/el_diablo/"
 iconfile: el_diablo
-color: #97352A
+color: "#97352A"
 stars: 0
 base_spirits: "Reposado Tequila, Crème de Cassis"
 youtube: "xN3ymSPZJjY"

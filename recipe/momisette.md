@@ -6,7 +6,7 @@ eras: [prohibition]
 categories: [fizz]
 permalink: "/recipe/momisette/"
 iconfile: momisette
-color: #E6E2CD
+color: "#E6E2CD"
 image_orig: /assets/images/cocktail_momisette.svg
 stars: 5
 base_spirits: "Absinthe "

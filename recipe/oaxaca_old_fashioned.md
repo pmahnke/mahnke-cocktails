@@ -6,7 +6,7 @@ eras: [modern]
 categories: [cocktail]
 permalink: "/recipe/oaxaca_old_fashioned/"
 iconfile: oaxaca_old_fashioned
-color: #C55030
+color: "#C55030"
 stars: 0
 base_spirits: "Reposado Tequila, Mezcal"
 youtube: "LkXW1diKOvs"

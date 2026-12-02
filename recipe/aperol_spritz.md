@@ -6,7 +6,7 @@ categories: [amaro, spritz]
 eras: [modern]
 permalink: "/recipe/aperol_spritz/"
 iconfile: aperol_spritz
-color: #e84b17
+color: "#e84b17"
 stars: 0
 base_spirits: "Aperol, Champagne"
 youtube: "BUb54paVf0s"

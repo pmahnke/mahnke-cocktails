@@ -6,7 +6,7 @@ categories: [sour]
 eras: [prohibition]
 permalink: "/recipe/pink_lady/"
 iconfile: pink_lady
-color: #ecd9cd
+color: "#ecd9cd"
 stars: 4
 base_spirits: "London Dry Gin, Apple Brandy "
 youtube: "MfHv2EOLUOo&t=336s"

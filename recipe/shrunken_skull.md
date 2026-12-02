@@ -6,7 +6,7 @@ categories: [tiki]
 eras: [modern]
 permalink: "/recipe/shrunken_skull/"
 iconfile: shrunken_skull
-color: #A03200
+color: "#A03200"
 stars: 0
 base_spirits: "Demerara Rum, Gold Rum "
 youtube: "pTBVVi20ONk"

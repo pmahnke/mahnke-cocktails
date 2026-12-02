@@ -6,7 +6,7 @@ eras: [prohibition]
 categories: [cocktail]
 permalink: "/recipe/greta_garbo_1/"
 iconfile: greta_garbo_1
-color: #f3edd4
+color: "#f3edd4"
 stars: 0
 base_spirits: "White Rum, Maraschino Liqueur"
 youtube: 85C2I7_RMLY

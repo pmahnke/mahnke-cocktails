@@ -6,7 +6,7 @@ categories: [amaro, tiki]
 eras: [modern]
 permalink: "/recipe/jungle_bird/"
 iconfile: jungle_bird
-color: #FF8121
+color: "#FF8121"
 foam: #f6f6f6
 stars: 0
 base_spirits: "Jamaican Rum, Demerara Rum, Campari"

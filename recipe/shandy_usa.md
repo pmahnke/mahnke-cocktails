@@ -6,7 +6,7 @@ categories: [beer, highball]
 eras: [classic]
 permalink: "/recipe/shandy_usa/"
 iconfile: shandy_usa
-color: #E8AD05
+color: "#E8AD05"
 foam: #FCFEFF
 stars: 0
 base_spirits: "Lager"

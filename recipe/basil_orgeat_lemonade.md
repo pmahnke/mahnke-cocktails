@@ -6,7 +6,7 @@ categories: [mocktail]
 eras: [anders]
 permalink: "/recipe/basilorgeatlemonade/"
 iconfile: basil_orgeat_lemonade
-color: #EFEEF1
+color: "#EFEEF1"
 stars: 0
 youtube: "5wgvpo-xBnA"
 description: "A refreshing non-alcoholic drink that blends tart lemonade with the nutty sweetness of orgeat and the herbaceousness of fresh basil."

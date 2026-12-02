@@ -7,7 +7,7 @@ categories: [cocktail]
 eras: [modern]
 permalink: "/recipe/absinthe_old_fashioned/"
 iconfile: absinthe_old_fashioned
-color: #a26f36
+color: "#a26f36"
 foam: #A54342
 stars: 0
 base_spirits: "Absinthe, Elderflower Liqueur"

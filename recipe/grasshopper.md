@@ -6,7 +6,7 @@ categories: [after_dinner, ice_cream]
 eras: [modern]
 permalink: "/recipe/grasshopper/"
 iconfile: grasshopper
-color: #ADCFC2
+color: "#ADCFC2"
 image_orig: /assets/images/cocktail_grasshopper.svg
 stars: 0
 base_spirits: "Crème de Menthe, White Crème de Cacao "

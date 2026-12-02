@@ -6,7 +6,7 @@ categories: [cocktail]
 eras: [classic]
 permalink: "/recipe/camerons_kick/"
 iconfile: camerons_kick
-color: #F1C053
+color: "#F1C053"
 stars: 0
 base_spirits: "Blended Scotch, Irish Whiskey"
 youtube: "PwfU-18WhC8"

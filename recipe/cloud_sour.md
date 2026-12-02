@@ -7,7 +7,7 @@ categories: [sour]
 eras: [modern]
 permalink: "/recipe/cloud_sour/"
 iconfile: cloud_sour
-color: #ecd07e
+color: "#ecd07e"
 stars:
 base_spirits: "London Dry Gin, Melon Liqueur"
 youtube: https://www.theguardian.com/food/2025/mar/28/cocktail-of-the-week-seed-library-cloud-sour-recipe

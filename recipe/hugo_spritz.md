@@ -6,7 +6,7 @@ categories: [spritz]
 eras: [modern]
 permalink: "/recipe/hugo_spritz/"
 iconfile: hugo_spritz
-color: #C2D69B
+color: "#C2D69B"
 stars: 0
 base_spirits: "Elderflower Liqueur, Champagne"
 youtube: "BUb54paVf0s"

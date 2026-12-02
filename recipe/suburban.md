@@ -6,7 +6,7 @@ categories: [cocktail]
 eras: [prohibition]
 permalink: "/recipe/suburban/"
 iconfile: suburban
-color: #AD0201
+color: "#AD0201"
 stars: 0
 base_spirits: "Rye, Jamaican Rum , Tawny Port"
 youtube: "UC1QUNjAZgw"

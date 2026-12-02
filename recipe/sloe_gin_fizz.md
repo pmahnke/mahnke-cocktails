@@ -6,7 +6,7 @@ categories: [fizz]
 eras: [classic]
 permalink: "/recipe/sloe_gin_fizz/"
 iconfile: sloe_gin_fizz
-color: #BC2027
+color: "#BC2027"
 stars: 0
 base_spirits: "Sloe Gin "
 youtube: "gGlTXp_oujk"

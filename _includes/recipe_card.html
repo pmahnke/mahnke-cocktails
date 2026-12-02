@@ -15,7 +15,7 @@
         <strong><a href="{{ page.url | relative_url }}">{{ page.title }}</a></strong><br>
         {%- include home_stars.html -%}<br> 
         {%- if page.eras -%}{%- for era in page.eras -%}{%- assign e = site.data.eras | where: "slug", era | first -%}<a href="{{ '/era/' | append: e.slug | append: '/' | relative_url }}">{{ e.name }}</a>{%- unless forloop.last -%}, {% endunless -%}{%- endfor -%}{%- endif -%}{%- if page.categories -%}{%- if page.eras %} | {% endif -%}{%- for p in page.categories -%}{%- assign c = site.data.categories | where: "slug", p | first -%}<a href="{{ '/category/' | append: c.slug | append: '/' | relative_url }}">{{ c.name }}</a>{%- unless forloop.last -%}, {% endunless -%}{%- endfor -%}{%- endif -%}<br>
-        <em>{{ page.base_spirits }}</em><br><br>
+        <em>{{ page.base_spirits | join: ", " }}</em><br><br>
         {{ page.description }}
     </div>
 </div>

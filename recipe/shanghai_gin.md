@@ -6,7 +6,7 @@ categories: [sour]
 eras: [modern]
 permalink: "/recipe/shanghai_gin/"
 iconfile: shanghai_gin
-color: #ebcd8a
+color: "#ebcd8a"
 image_orig: /assets/images/cocktail_shanghai_gin.svg
 stars: 4
 base_spirits: "London Dry Gin, Yellow Chartreuse, Bénédictine"

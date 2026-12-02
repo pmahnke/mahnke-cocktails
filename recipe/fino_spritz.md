@@ -6,7 +6,7 @@ categories: [spritz]
 eras: [modern]
 permalink: "/recipe/fino_spritz/"
 iconfile: fino_spritz
-color: #E2EBC8
+color: "#E2EBC8"
 stars: 0
 base_spirits: "Fino Sherry, Maraschino Liqueur, Prosecco"
 youtube: "BUb54paVf0s"

@@ -6,7 +6,7 @@ categories: [amaro, cocktail]
 eras: [modern]
 permalink: "/recipe/division_bell/"
 iconfile: division_bell
-color: #fd9b3b
+color: "#fd9b3b"
 stars: 0
 base_spirits: "Mezcal, Aperol, Maraschino Liqueur "
 youtube: "70cS-bRH9kA"

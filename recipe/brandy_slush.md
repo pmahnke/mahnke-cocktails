@@ -6,7 +6,7 @@ categories: [punch]
 eras: [modern]
 permalink: "/recipe/brandy_slush/"
 iconfile: brandy_slush
-color: #E2AC66
+color: "#E2AC66"
 stars: 0
 base_spirits: "Brandy"
 youtube: "rQ59lgXm8Ho"

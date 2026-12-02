@@ -6,7 +6,7 @@ categories: [fizz]
 eras: [classic]
 permalink: "/recipe/mojito/"
 iconfile: mojito
-color: #87815E
+color: "#87815E"
 stars: 4
 base_spirits: "White Rum "
 youtube: "KMypSCazyRw"

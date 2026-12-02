@@ -6,7 +6,7 @@ categories: [sour, daisy]
 eras: [modern]
 permalink: "/recipe/paper_plane/"
 iconfile: paper_plane
-color: #d77732
+color: "#d77732"
 image_orig: /assets/images/cocktail_paper_plane.svg
 stars: 5
 base_spirits: "Bourbon, Amaro Nonino, Aperol"

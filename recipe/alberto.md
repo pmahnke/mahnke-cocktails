@@ -7,7 +7,7 @@ categories: [martini]
 eras: [prohibition]
 permalink: "/recipe/alberto/"
 iconfile: alberto
-color: #F8EADC
+color: "#F8EADC"
 stars: 0
 base_spirits: "London Dry Gin, Fino Sherry, Cocchi Americano"
 youtube: "PM_X8Ci0iXg"

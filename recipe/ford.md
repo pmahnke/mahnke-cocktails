@@ -6,7 +6,7 @@ categories: [martini]
 eras: [classic]
 permalink: "/recipe/ford/"
 iconfile: ford
-color: #feeed6
+color: "#feeed6"
 stars: 3
 base_spirits: "Old Tom Gin, Dry Vermouth, Bénédictine"
 youtube: "UJJqbCGHsOg"

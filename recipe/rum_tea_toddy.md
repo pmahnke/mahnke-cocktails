@@ -6,7 +6,7 @@ categories: [toddy]
 eras: [classic, modern]
 permalink: "/recipe/rum_tea_toddy/"
 iconfile: rum_tea_toddy
-color: #AF3B01
+color: "#AF3B01"
 stars: 0
 base_spirits: "Jamaican Rum"
 youtube: "DJtBN6yBnsA"

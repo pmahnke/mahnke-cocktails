@@ -6,7 +6,7 @@ eras: [anders]
 categories: [cocktail]
 permalink: "/recipe/marooned_mango/"
 iconfile: marooned_mango
-color: #cb9540
+color: "#cb9540"
 stars: 4
 base_spirits: "Cachaça, Mango Liqueur, Sweet Vermouth"
 youtube: "xnXFbjQSu-k"

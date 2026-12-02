@@ -7,7 +7,7 @@ categories: [cocktail]
 eras: [classic]
 permalink: "/recipe/bijou/"
 iconfile: bijou
-color: #D06832
+color: "#D06832"
 stars: 4
 base_spirits: "Plymouth Gin, Sweet Vermouth, Green Chartreuse "
 youtube: "LeIeaxJR2kw"

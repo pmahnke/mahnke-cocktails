@@ -6,7 +6,7 @@ categories: [tiki]
 eras: [modern]
 permalink: "/recipe/tradewinds/"
 iconfile: tradewinds
-color: #E7A950
+color: "#E7A950"
 foam: #F9F6F1
 stars: 0
 base_spirits: "Dark Rum, Gold Rum, Apricot Liqueur"

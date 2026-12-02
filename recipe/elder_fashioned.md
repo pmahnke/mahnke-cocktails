@@ -7,7 +7,7 @@ eras: [modern]
 categories: [cocktail]
 permalink: "/recipe/elder_fashioned/"
 iconfile: elder_fashioned
-color: #ecc779
+color: "#ecc779"
 image_orig: /assets/images/cocktail_elder_fashioned.svg
 stars: 0
 base_spirits: "Plymouth Gin, Bourbon, Elderflower Liqueur"

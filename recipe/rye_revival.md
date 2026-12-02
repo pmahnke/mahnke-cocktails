@@ -8,7 +8,7 @@ categories:
 eras: [modern]
 permalink: "/recipe/rye_revival/"
 iconfile: rye_revival
-color: #DE8453
+color: "#DE8453"
 stars: 0
 base_spirits: "Rye, Crème de Mûre"
 youtube: "5I6CsA9IY1M"

@@ -7,7 +7,7 @@ categories: [martini]
 eras: [classic]
 permalink: "/recipe/delmonico_special/"
 iconfile: delmonico_special
-color: #B13900
+color: "#B13900"
 stars: 0
 base_spirits: "Navy Strength Gin, Cognac, Sweet Vermouth, Blanc Vermouth"
 youtube: "NmaOqrUOJOE"

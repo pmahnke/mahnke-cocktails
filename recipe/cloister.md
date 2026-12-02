@@ -7,7 +7,7 @@ categories: [sour]
 eras: [modern]
 permalink: "/recipe/cloister/"
 iconfile: cloister
-color: #d1aa6f
+color: "#d1aa6f"
 stars: 0
 base_spirits: "London Dry Gin, Yellow Chartreuse"
 youtube: tuRrRCfF_f0

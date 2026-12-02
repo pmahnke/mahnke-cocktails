@@ -6,7 +6,7 @@ categories: [cocktail]
 eras: [classic, modern]
 permalink: "/recipe/hunter/"
 iconfile: hunter
-color: #ac2c13
+color: "#ac2c13"
 stars: 0
 base_spirits: "Rye, Bourbon, Cherry Liqueur, Maraschino Liqueur"
 youtube: "vECQyr3-Lyw"

@@ -6,7 +6,7 @@ categories: [beer, champagne, cocktail]
 eras: [classic]
 permalink: "/recipe/black_velvet/"
 iconfile: black_velvet
-color: #573325
+color: "#573325"
 foam: #f3b421
 stars: 0
 base_spirits: "Champagne, Stout "

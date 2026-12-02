@@ -7,7 +7,7 @@ categories: [sour]
 eras: [modern]
 permalink: "/recipe/right_word/"
 iconfile: right_word
-color: #fef9d4
+color: "#fef9d4"
 stars: 0
 base_spirits: "London Dry Gin, Elderflower Liqueur, Lillet Blanc"
 youtube: "https://www.diffordsguide.com/cocktails/recipe/9680/right-word"

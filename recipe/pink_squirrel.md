@@ -6,7 +6,7 @@ eras: [modern]
 categories: [after_dinner, ice_cream]
 permalink: "/recipe/pink_squirrel/"
 iconfile: pink_squirrel
-color: #C78D94
+color: "#C78D94"
 stars: 0
 base_spirits: "Crème de Noyaux, White Crème de Cacao "
 youtube: "kRPWDOCVByk&t=164s"

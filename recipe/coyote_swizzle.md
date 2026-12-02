@@ -6,7 +6,7 @@ categories: [frappe_swizzle]
 eras: [anders]
 permalink: "/recipe/coyote_swizzle/"
 iconfile: coyote_swizzle
-color: #D21103
+color: "#D21103"
 stars: 0
 base_spirits: "Mezcal, Campari"
 youtube: "qLwJ2aixqYY&t=279s"

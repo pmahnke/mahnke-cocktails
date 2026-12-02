@@ -6,7 +6,7 @@ eras: [anders]
 categories: [toddy]
 permalink: "/recipe/sno_problem/"
 iconfile: sno_problem
-color: #7A2C0D
+color: "#7A2C0D"
 foam: #fdf0ef
 stars: 0
 base_spirits: "Navy Strength Rum, Bourbon "

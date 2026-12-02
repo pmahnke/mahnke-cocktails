@@ -6,7 +6,7 @@ categories: [cocktail]
 eras: [classic]
 permalink: "/recipe/spoon_cocktail/"
 iconfile: spoon_cocktail
-color: #8d3410
+color: "#8d3410"
 stars: 0
 base_spirits: "Rye"
 youtube: "0rnil0_xFnM"

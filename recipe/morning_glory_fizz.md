@@ -6,7 +6,7 @@ categories: [fizz]
 eras: [classic]
 permalink: "/recipe/morning_glory_fizz/"
 iconfile: morning_glory_fizz
-color: #EDC574
+color: "#EDC574"
 stars: 0
 base_spirits: "Single Malt Scotch, Absinthe "
 youtube: "YMY0LtEq8mg"

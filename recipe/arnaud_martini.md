@@ -6,7 +6,7 @@ categories: [cocktail, martini]
 eras: [modern]
 permalink: "/recipe/arnaud_martini/"
 iconfile: arnaud_martini
-color: #540004
+color: "#540004"
 stars: 0
 base_spirits: "London Dry Gin, Crème de Cassis, Blanc Vermouth"
 youtube: "FI4wUOzJvUE"

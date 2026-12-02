@@ -6,7 +6,7 @@ categories: [punch]
 eras: [classic]
 permalink: "/recipe/philly_fish_house_punch/"
 iconfile: philly_fish_house_punch
-color: #CE9A39
+color: "#CE9A39"
 foam: #EFEEE9
 stars: 0
 base_spirits: "Cognac, Jamaican Rum, Apple Brandy, Peach Liqueur"

@@ -6,7 +6,7 @@ categories: [amaro, cocktail]
 eras: [modern]
 permalink: "/recipe/spring_awakening/"
 iconfile: spring_awakening
-color: #e25310
+color: "#e25310"
 stars: 0
 base_spirits: "Vodka, Cocchi Americano, Aperol"
 youtube: "2gYbnb705YQ"

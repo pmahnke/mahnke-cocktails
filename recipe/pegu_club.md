@@ -5,7 +5,7 @@ title: "Pegu Club"
 categories: [sour, daisy]
 eras: [prohibition]
 permalink: "/recipe/pegu_club/"
-color: #d2571c
+color: "#d2571c"
 iconfile: pegu_club
 stars: 3
 base_spirits: "Plymouth Gin, Curaçao"

@@ -7,7 +7,7 @@ eras: [modern]
 categories: [buck]
 permalink: "/recipe/suffering_bastard/"
 iconfile: suffering_bastard
-color: #E98C0D
+color: "#E98C0D"
 stars: 0
 base_spirits: "London Dry Gin, Cognac, Bourbon"
 youtube: "oRQtYcyRKVI"

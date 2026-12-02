@@ -6,7 +6,7 @@ eras: [classic]
 categories: [sour]
 permalink: "/recipe/gimlet/"
 iconfile: gimlet
-color: #cfd4b2
+color: "#cfd4b2"
 image_orig: /assets/images/cocktail_gimlet.svg
 stars: 5
 base_spirits: "London Dry Gin"

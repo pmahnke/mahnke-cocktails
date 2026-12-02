@@ -6,7 +6,7 @@ categories: [sour]
 eras: [classic]
 permalink: "/recipe/whiskey_sour/"
 iconfile: whiskey_sour
-color: #e4b694
+color: "#e4b694"
 image_orig: /assets/images/cocktail_whiskey_sour.svg
 stars: 5
 base_spirits: "Bourbon "

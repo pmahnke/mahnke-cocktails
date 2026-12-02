@@ -6,7 +6,7 @@ categories: [cocktail]
 eras: [classic]
 permalink: "/recipe/manhattan/"
 iconfile: manhattan
-color: #8b462a
+color: "#8b462a"
 image_orig: /assets/images/cocktail_manhattan.svg
 stars: 3
 base_spirits: "Rye, Sweet Vermouth"

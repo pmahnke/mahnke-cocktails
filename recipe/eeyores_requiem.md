@@ -6,7 +6,7 @@ categories: [amaro]
 eras: [modern]
 permalink: "/recipe/eeyores_requiem/"
 iconfile: "eeyores_requiem"
-color: #731011
+color: "#731011"
 stars: 0
 base_spirits: "Campari, London Dry Gin"
 youtube: "V3QXPFYeoH0"

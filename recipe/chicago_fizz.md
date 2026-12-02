@@ -6,7 +6,7 @@ categories: [fizz]
 eras: [classic]
 permalink: "/recipe/chicago_fizz/"
 iconfile: chicago_fizz
-color: #FD3102
+color: "#FD3102"
 stars: 0
 base_spirits: "Jamaican Rum, Ruby Port"
 youtube: "bzN1zwAqgSY"

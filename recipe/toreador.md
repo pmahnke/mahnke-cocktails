@@ -6,7 +6,7 @@ categories: [sour]
 eras: [classic]
 permalink: "/recipe/toreador/"
 iconfile: toreador
-color: #ffce6a
+color: "#ffce6a"
 image_orig: /assets/images/cocktail_toreador.svg
 stars: 0
 base_spirits: "Reposado Tequila, Apricot Liqueur, Amontillado Sherry "

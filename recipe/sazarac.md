@@ -6,7 +6,7 @@ categories: [cocktail]
 eras: [new_orleans]
 permalink: "/recipe/sazarac/"
 iconfile: sazarac
-color: #B16430
+color: "#B16430"
 image_orig: /assets/images/cocktail_sazarac.svg
 stars: 4
 base_spirits: "Rye, Cognac, Absinthe"

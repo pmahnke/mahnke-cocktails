@@ -7,7 +7,7 @@ categories: [sour]
 eras: [prohibition]
 permalink: "/recipe/12_mile_limit/"
 iconfile: 12_mile_limit
-color: #DE6011
+color: "#DE6011"
 stars: 4
 base_spirits: "White Rum, Rye, Cognac"
 youtube: "6M6Xu_URmPg"

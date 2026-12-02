@@ -6,7 +6,7 @@ categories: [cocktail]
 eras: [modern]
 permalink: "/recipe/rum_manhattan/"
 iconfile: rum_manhattan
-color: #b34614
+color: "#b34614"
 stars: 3
 base_spirits: "Demerara Rum, Sweet Vermouth"
 youtube: "vlnbAwlusHM&t=284s"

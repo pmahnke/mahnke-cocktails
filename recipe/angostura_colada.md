@@ -7,7 +7,7 @@ categories: [tiki]
 eras: [modern]
 permalink: "/recipe/angostura_colada/"
 iconfile: angostura_colada
-color: #A52430
+color: "#A52430"
 stars: 0
 base_spirits: "Angostura Aromatic Bitters, Jamaican Rum"
 youtube: "-DnpmdGBmgs"

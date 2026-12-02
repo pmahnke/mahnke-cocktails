@@ -6,7 +6,7 @@ eras: [prohibition]
 categories: [amaro, cocktail]
 permalink: "/recipe/old_pal/"
 iconfile: old_pal
-color: #fe4631
+color: "#fe4631"
 stars: 3
 base_spirits: "Rye, Campari, Blanc Vermouth"
 youtube: "op3jvecV1ME"

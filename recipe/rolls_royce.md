@@ -6,7 +6,7 @@ categories: [martini]
 eras: [prohibition]
 permalink: "/recipe/rolls_royce/"
 iconfile: rolls_royce
-color: #efba60
+color: "#efba60"
 stars: 0
 base_spirits: "London Dry Gin, Dry Vermouth, Sweet Vermouth, Bénédictine"
 youtube: "UJJqbCGHsOg"

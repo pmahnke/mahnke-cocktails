@@ -6,7 +6,7 @@ categories: [fizz]
 eras: [new_orleans]
 permalink: "/recipe/gunshop_fizz/"
 iconfile: gunshop_fizz
-color: #EA001C
+color: "#EA001C"
 stars: 0
 base_spirits: "Peychaud's Bitters"
 youtube: "NYKEbNf5ksg"

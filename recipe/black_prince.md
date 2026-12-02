@@ -7,7 +7,7 @@ categories: [amaro, cocktail]
 eras: [modern]
 permalink: "/recipe/black_prince/"
 iconfile: black_prince
-color: #e3ba61
+color: "#e3ba61"
 stars: 0
 base_spirits: "Guatemalan Rum, Punt e Mes, Averna"
 youtube: "zWuyuW-tGcg"

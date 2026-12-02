@@ -7,7 +7,7 @@ categories: [tiki]
 eras: [modern]
 permalink: "/recipe/navy_grog_vics_way/"
 iconfile: navy_grog_vics_way
-color: #a16e34
+color: "#a16e34"
 stars: 0
 base_spirits: "Demerara Rum, Jamaican Rum, White Rum, Allspice Dram"
 youtube: "I3jeItKyZCs"

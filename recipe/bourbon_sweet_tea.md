@@ -6,7 +6,7 @@ categories: [amaro, punch]
 eras: [anders]
 permalink: "/recipe/bourbon_sweet_tea/"
 iconfile: bourbon_sweet_tea
-color: #C06105
+color: "#C06105"
 stars: 0
 base_spirits: "Bourbon, Amaro Nonino, Peach Liqueur "
 youtube: "1b4nHX4RjdY"

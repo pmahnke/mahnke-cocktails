@@ -6,7 +6,7 @@ categories: [sour, daisy]
 eras: [modern]
 permalink: "/recipe/margarita_hibiscus/"
 iconfile: margarita_hibiscus
-color: #b2272d
+color: "#b2272d"
 stars: 0
 base_spirits: "Reposado Tequila, Curaçao"
 youtube: "jxpT11WEtWQ&t=393s"

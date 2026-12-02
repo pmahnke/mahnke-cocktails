@@ -6,7 +6,7 @@ categories: [cocktail]
 eras: [modern]
 permalink: "/recipe/three_shades_of_green/"
 iconfile: three_shades_of_green
-color: #d6d842
+color: "#d6d842"
 stars: 0
 base_spirits: "London Dry Gin, Green Chartreuse"
 youtube: "https://theconsulate.nyc/food-menu"

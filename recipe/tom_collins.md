@@ -6,7 +6,7 @@ categories: [collins]
 eras: [classic]
 permalink: "/recipe/tom_collins/"
 iconfile: tom_collins
-color: #FCFCFC
+color: "#FCFCFC"
 stars: 0
 base_spirits: "Old Tom Gin "
 youtube: "DKkHTEozo7o"

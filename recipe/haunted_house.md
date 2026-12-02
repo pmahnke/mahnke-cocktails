@@ -6,7 +6,7 @@ eras: [modern]
 categories: [cocktail]
 permalink: "/recipe/haunted_house/"
 iconfile: haunted_house
-color: #FEA554
+color: "#FEA554"
 stars: 0
 base_spirits: "Jamaican Rum, Rye, Swedish Punsch "
 youtube: "u0N9FFJ1i5c"

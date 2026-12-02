@@ -7,7 +7,7 @@ categories: [frappe_swizzle]
 eras: [modern]
 permalink: "/recipe/freight_train_swizzle/"
 iconfile: freight_train_swizzle
-color: #C26A1B
+color: "#C26A1B"
 stars: 0
 base_spirits: "Jamaican Rum, Green Chartreuse"
 youtube: "cSPKyfVh3T4"

@@ -6,7 +6,7 @@ categories: [champagne]
 eras: [classic]
 permalink: "/recipe/champagne_cocktail/"
 iconfile: champagne_cocktail
-color: #FAC663
+color: "#FAC663"
 image_orig: /assets/images/cocktail_champagne_cocktail.svg
 stars: 5
 base_spirits: "Champagne, Cognac "

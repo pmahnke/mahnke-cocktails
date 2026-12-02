@@ -6,7 +6,7 @@ categories: [sour, daisy]
 eras: [modern]
 permalink: "/recipe/margarita_ginger/"
 iconfile: margarita_ginger
-color: #e1ba71
+color: "#e1ba71"
 stars: 0
 base_spirits: "Reposado Tequila, Curaçao"
 youtube: "jxpT11WEtWQ"

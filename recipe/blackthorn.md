@@ -7,7 +7,7 @@ categories: [cocktail]
 eras: [classic]
 permalink: "/recipe/blackthorn/"
 iconfile: blackthorn
-color: #9D0A05
+color: "#9D0A05"
 stars: 0
 base_spirits: "Sloe Gin, Sweet Vermouth, Blanc Vermouth"
 youtube: "Wqy0LuuERco"

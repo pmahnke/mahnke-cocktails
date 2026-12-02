@@ -6,7 +6,7 @@ categories: [cocktail]
 eras: [modern]
 permalink: "/recipe/old_barrel/"
 iconfile: old_barrel
-color: #833415
+color: "#833415"
 stars: 0
 base_spirits: "Rye, Bénédictine, Amontillado Sherry"
 youtube: "https://www.diffordsguide.com/cocktails/recipe/6170/old-barrel"

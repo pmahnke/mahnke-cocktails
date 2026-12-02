@@ -6,7 +6,7 @@ categories: [frappe_swizzle]
 eras: [classic]
 permalink: "/recipe/absinthe_frappe/"
 iconfile: absinthe_frappe
-color: #CCBF58
+color: "#CCBF58"
 stars: 0
 base_spirits: "Absinthe"
 youtube: "g4_hKcbMLL4"

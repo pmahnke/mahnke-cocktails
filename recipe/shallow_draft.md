@@ -7,7 +7,7 @@ categories: [beer, cocktail]
 eras: [anders]
 permalink: "/recipe/shallow_draft/"
 iconfile: shallow_draft
-color: #ECB546
+color: "#ECB546"
 foam: #E4E3DE
 stars: 0
 base_spirits: "Lager"

@@ -6,7 +6,7 @@ categories: [mocktail]
 eras: [anders]
 permalink: "/recipe/cumulonimbus/"
 iconfile: cumulonimbus
-color: #66280F
+color: "#66280F"
 stars: 0
 youtube: "s0nUq0Q9yUk"
 description: "A non-alcoholic coffee drink featuring espresso and cinnamon syrup topped with soda water."

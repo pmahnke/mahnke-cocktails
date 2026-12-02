@@ -6,7 +6,7 @@ eras: [prohibition]
 categories: [cocktail]
 permalink: "/recipe/man_o_war/"
 iconfile: man_o_war
-color: #fd9900
+color: "#fd9900"
 stars: 0
 base_spirits: "Bourbon, Curaçao, Sweet Vermouth"
 youtube: "1V0-c6u4xJA"

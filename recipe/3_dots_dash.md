@@ -7,7 +7,7 @@ categories: [tiki]
 eras: [modern]
 permalink: "/recipe/3_dots_dash/"
 iconfile: 3_dots_dash
-color: #E57C01
+color: "#E57C01"
 image: /assets/images/cocktail_3_dots_dash.svg
 stars: "0"
 base_spirits: "Rhum Agricole, Demerara Rum, Allspice Dram"

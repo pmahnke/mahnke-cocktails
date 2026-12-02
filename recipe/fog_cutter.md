@@ -6,7 +6,7 @@ eras: [modern]
 categories: [tiki]
 permalink: "/recipe/fog_cutter/"
 iconfile: fog_cutter
-color: #F1BE7C
+color: "#F1BE7C"
 foam: #EFDFD3
 stars: 4
 base_spirits: "White Rum, Pisco, Plymouth Gin, Curaçao, Amontillado Sherry "

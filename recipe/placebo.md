@@ -6,7 +6,7 @@ eras: [anders, tiki]
 title: "Placebo (NA Painkiller)"
 permalink: "/recipe/placebo/"
 iconfile: placebo
-color: #e2b83d
+color: "#e2b83d"
 foam: #FEFDF8
 stars: 0
 youtube: ZE3G8aUyOn0&t=245s

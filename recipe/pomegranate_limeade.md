@@ -6,7 +6,7 @@ eras: [anders]
 title: "Pomegranate Limeade"
 permalink: "/recipe/pomegranate_limeade/"
 iconfile: pomegranate_limeade
-color: #700709
+color: "#700709"
 foam: #B07A73
 stars: 0
 youtube: "YwHw259XAOU"

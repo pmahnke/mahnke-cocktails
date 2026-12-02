@@ -7,7 +7,7 @@ categories: [cocktail]
 eras: [classic]
 permalink: "/recipe/chrysanthemum/"
 iconfile: chrysanthemum
-color: #ffea7f
+color: "#ffea7f"
 stars: 0
 base_spirits: "Dry Vermouth, Bénédictine, Absinthe"
 youtube: "ivuVwMUiQ_U"

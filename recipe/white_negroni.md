@@ -6,7 +6,7 @@ eras: [modern]
 categories: [cocktail]
 permalink: "/recipe/white_negroni/"
 iconfile: white_negroni
-color: #FEE48C
+color: "#FEE48C"
 stars: 0
 base_spirits: "Plymouth Gin, Suze, Lillet Blanc"
 youtube: "fBax4HODqyA"

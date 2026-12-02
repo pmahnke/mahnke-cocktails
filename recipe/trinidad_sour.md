@@ -6,7 +6,7 @@ eras: [modern]
 categories: [sour]
 permalink: "/recipe/trinidad_sour/"
 iconfile: trinidad_sour
-color: #8b1911
+color: "#8b1911"
 stars: 0
 base_spirits: "Angostura Aromatic Bitters, Rye "
 youtube: _BEaYWQjSu0

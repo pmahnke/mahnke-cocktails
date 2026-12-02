@@ -7,7 +7,7 @@ eras: [modern]
 categories: [tiki]
 permalink: "/recipe/singapore_sling/"
 iconfile: singapore_sling
-color: #C5411D
+color: "#C5411D"
 stars: 4
 base_spirits: "London Dry Gin, Cherry Liqueur, Bénédictine, Triple Sec"
 youtube: "EjRcajuUkJk"

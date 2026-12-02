@@ -6,7 +6,7 @@ eras: [prohibition]
 categories: [cocktail]
 permalink: "/recipe/greta_garbo_2/"
 iconfile: greta_garbo_2
-color: #fdc765
+color: "#fdc765"
 stars: 0
 base_spirits: "London Dry Gin, Swedish Punsch"
 youtube: "79htbyQ8nDY"

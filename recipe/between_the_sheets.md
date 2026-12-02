@@ -6,7 +6,7 @@ categories: [sour, daisy]
 eras: [prohibition]
 permalink: "/recipe/between_the_sheets/"
 iconfile: between_the_sheets
-color: #fac741
+color: "#fac741"
 stars: 4
 base_spirits: "Jamaican Rum, Demerara Rum, Cognac, Curaçao"
 youtube: "VnuAR_wPOZA"

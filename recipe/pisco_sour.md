@@ -6,7 +6,7 @@ categories: [sour]
 eras: [classic]
 permalink: "/recipe/pisco_sour/"
 iconfile: pisco_sour
-color: #e2e390
+color: "#e2e390"
 stars: 5
 base_spirits: "Pisco "
 youtube: "FdAQ96mYwNQ"

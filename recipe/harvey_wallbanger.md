@@ -6,7 +6,7 @@ categories: [cocktail]
 eras: [modern]
 permalink: "/recipe/harvey_wallbanger/"
 iconfile: harvey_wallbanger
-color: #C79A1A
+color: "#C79A1A"
 stars: 0
 base_spirits: "Vodka, Galliano, Curaçao"
 youtube: jGQzdzzulmU

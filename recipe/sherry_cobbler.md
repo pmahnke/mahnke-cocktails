@@ -6,7 +6,7 @@ categories: [cobbler]
 eras: [classic]
 permalink: "/recipe/sherry_cobbler/"
 iconfile: sherry_cobbler
-color: #CA6103
+color: "#CA6103"
 foam: #FDDCBD
 stars: 0
 base_spirits: "Oloroso Sherry, Curaçao"

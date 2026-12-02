@@ -7,7 +7,7 @@ categories: [eggnog, dairy]
 eras: [classic]
 permalink: "/recipe/alton_browns_aged_eggnog/"
 iconfile: alton_browns_aged_eggnog
-color: #F8ECB3
+color: "#F8ECB3"
 image_orig: /assets/images/category_eggnog.svg
 stars: 0
 base_spirits: "Jamaican Rum, Cognac, Bourbon"

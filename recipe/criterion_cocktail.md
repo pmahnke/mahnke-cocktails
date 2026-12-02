@@ -6,7 +6,7 @@ categories: [cocktail]
 eras: [classic]
 permalink: "/recipe/criterion_cocktail/"
 iconfile: criterion_cocktail
-color: #8f4334
+color: "#8f4334"
 stars: 0
 base_spirits: "Cognac, Bénédictine"
 youtube: 9V4Jj3bmi90

@@ -6,7 +6,7 @@ categories: [toddy]
 eras: [classic, modern]
 permalink: "/recipe/go-to_toddy/"
 iconfile: go-to_toddy
-color: #FDCC5E
+color: "#FDCC5E"
 stars: 0
 base_spirits: "Blended Scotch "
 youtube: "DJtBN6yBnsA"

@@ -4,7 +4,7 @@ author: Anders Erickson
 creator: Justin Elliott
 title: "Tradewinds Negroni"
 iconfile: tradewinds_negroni
-color: #B10E13
+color: "#B10E13"
 eras: [modern]
 categories: [cocktail]
 permalink: "/recipe/tradewinds_negroni/"

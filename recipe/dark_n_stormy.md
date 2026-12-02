@@ -6,7 +6,7 @@ categories: [buck]
 eras: [classic]
 permalink: "/recipe/dark_n_stormy/"
 iconfile: dark_n_stormy
-color: #DF8E00
+color: "#DF8E00"
 image_orig: /assets/images/cocktail_dark_n_stormy.svg
 stars: 5
 base_spirits: "Dark Rum "

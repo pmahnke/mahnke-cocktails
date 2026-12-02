@@ -7,7 +7,7 @@ categories: [frozen, sour, tiki]
 eras: [modern]
 permalink: "/recipe/banana_daiquiri/"
 iconfile: "banana_daiquiri"
-color: #FDE098
+color: "#FDE098"
 stars: 0
 base_spirits: "Gold Rum, Banana Liqueur"
 youtube: "https://www.diffordsguide.com/cocktails/recipe/162/banana-daiquiri"

@@ -7,7 +7,7 @@ categories: [sour, daisy]
 eras: [modern]
 permalink: "/recipe/20th_century/"
 iconfile: 20th_century
-color: #ECD2B3
+color: "#ECD2B3"
 stars: 0
 base_spirits: "London Dry Gin, Cocchi Americano, Crème de Cacao"
 youtube: "6AyWk5teLv8"

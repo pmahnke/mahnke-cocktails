@@ -6,7 +6,7 @@ eras: [modern]
 categories: [sour]
 permalink: "/recipe/army_navy/"
 iconfile: army_navy
-color: #c97709
+color: "#c97709"
 stars: 3:5
 base_spirits: "London Dry Gin"
 youtube: "XggEyhSR2Dk"

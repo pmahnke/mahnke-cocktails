@@ -6,7 +6,7 @@ categories: [punch]
 eras: [modern]
 permalink: "/recipe/sailors_punch/"
 iconfile: sailors_punch
-color: #C2682E
+color: "#C2682E"
 image_orig: /assets/images/cocktail_sailors_punch.svg
 stars: 0
 base_spirits: "Bourbon"

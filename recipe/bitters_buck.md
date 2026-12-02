@@ -7,7 +7,7 @@ categories: [buck]
 eras: [modern]
 permalink: "/recipe/bitters_buck/"
 iconfile: bitters_buck
-color: #8E190B
+color: "#8E190B"
 foam: #FCCABE
 stars: 0
 base_spirits: "Angostura Aromatic Bitters"

@@ -6,7 +6,7 @@ categories: [cocktail, smoked]
 eras: [classic]
 permalink: "/recipe/smoked_maple_old_fashioned/"
 iconfile: smoked_maple_old_fashioned
-color: #b96507
+color: "#b96507"
 stars: 0
 base_spirits: "Bourbon "
 youtube: "EOIWzKAQk9w"

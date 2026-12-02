@@ -7,7 +7,7 @@ eras: [modern]
 categories: [tiki]
 permalink: "/recipe/saturn/"
 iconfile: saturn
-color: #E8BF70
+color: "#E8BF70"
 stars: 0
 base_spirits: "London Dry Gin"
 youtube: "q060mzbSrco"

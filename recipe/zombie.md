@@ -7,7 +7,7 @@ categories: [tiki]
 eras: [classic]
 permalink: "/recipe/zombie/"
 iconfile: zombie
-color: #8d3222
+color: "#8d3222"
 foam: #E2ABA3 
 stars: 0
 base_spirits: "Jamaican Rum, Gold Rum, Demerara Rum "

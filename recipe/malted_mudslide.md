@@ -6,7 +6,7 @@ categories: [after_dinner, ice_cream]
 eras: [anders]
 permalink: "/recipe/malted_mudslide/"
 iconfile: malted_mudslide
-color: #A37661
+color: "#A37661"
 stars: 0
 base_spirits: "Blended Scotch, Coffee Liqueur, Irish Cream Liqueur"
 youtube: "M8uXEDvbvVM"

@@ -6,7 +6,7 @@ categories: [punch]
 eras: [modern]
 permalink: "/recipe/jaspers_rum_punch/"
 iconfile: jaspers_rum_punch
-color: #EB7111
+color: "#EB7111"
 stars: 0
 base_spirits: "Overproof Jamaican Rum"
 youtube: "sRTGCquUgMs"

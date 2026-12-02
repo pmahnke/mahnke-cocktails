@@ -6,7 +6,7 @@ eras: [anders]
 categories: [cocktail]
 permalink: "/recipe/speak_no_evil/"
 iconfile: speak_no_evil
-color: #D65011
+color: "#D65011"
 stars: 0
 base_spirits: "Reposado Tequila, Mezcal, Allspice Dram"
 youtube: "-DnpmdGBmgs&t=433s"

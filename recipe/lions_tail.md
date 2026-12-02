@@ -6,7 +6,7 @@ eras: [prohibition]
 categories: [sour]
 permalink: "/recipe/lions_tail/"
 iconfile: lions_tail
-color: #CE5E1D
+color: "#CE5E1D"
 image_orig: /assets/images/cocktail_lions_tail.svg
 stars: 5
 base_spirits: "Bourbon, Allspice Dram"

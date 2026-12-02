@@ -6,7 +6,7 @@ eras: [anders]
 title: "Spa Water"
 permalink: "/recipe/spa_water/"
 iconfile: spa_water
-color: #bfbdba
+color: "#bfbdba"
 foam: #fbfdff
 stars: 3
 youtube: "5wgvpo-xBnA"

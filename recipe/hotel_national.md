@@ -6,7 +6,7 @@ categories: [sour]
 eras: [prohibition]
 permalink: "/recipe/hotel_national/"
 iconfile: hotel_national
-color: #CDAD1A
+color: "#CDAD1A"
 foam: #f7f4f4
 stars: 4
 base_spirits: "White Rum, Apricot Liqueur"

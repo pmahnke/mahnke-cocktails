@@ -7,7 +7,7 @@ eras: [modern]
 categories: [tiki]
 permalink: "/recipe/port_light/"
 iconfile: port_light
-color: #8A010E
+color: "#8A010E"
 foam: #EAD9E0
 stars: 4
 base_spirits: "Bourbon"

@@ -6,7 +6,7 @@ categories: [champagne]
 eras: [prohibition]
 permalink: "/recipe/chicago_cocktail/"
 iconfile: chicago_cocktail
-color: #a22e16
+color: "#a22e16"
 stars: 3
 base_spirits: "Champagne, Cognac, Curaçao"
 youtube: "IAaiRENeyvc&t=639s"

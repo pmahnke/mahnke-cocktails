@@ -6,7 +6,7 @@ categories: [tiki]
 eras: [modern]
 permalink: "/recipe/bali_bali/"
 iconfile: bali_bali
-color: #B98139
+color: "#B98139"
 foam: #F0D7C0
 stars: 4
 base_spirits: "Jamaican Rum, White Rum, Cognac, London Dry Gin "

@@ -6,7 +6,7 @@ eras: [anders]
 categories: [cocktail]
 permalink: "/recipe/fancy_cocktail_1/"
 iconfile: fancy_cocktail_1
-color: #EEB361
+color: "#EEB361"
 stars: 0
 base_spirits: "Italicus, Reposado Tequila, Manzanilla Sherry "
 youtube: "AfbytyV2PdY"

@@ -6,7 +6,7 @@ categories: [amaro, sour]
 eras: [modern]
 permalink: "/recipe/cupids_cup/"
 iconfile: cupids_cup
-color: #D84E12
+color: "#D84E12"
 stars: 0
 base_spirits: "Pisco, Aperol"
 youtube: "7dBcQ8CJ_5A"

@@ -6,7 +6,7 @@ eras: [classic]
 categories: [punch]
 permalink: "/recipe/sangria/"
 iconfile: sangria
-color: #490111
+color: "#490111"
 image_orig: /assets/images/cocktail_sangria.svg
 stars: 0
 base_spirits: "Red Wine, Oloroso Sherry, Curaçao "

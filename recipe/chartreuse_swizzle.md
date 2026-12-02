@@ -7,7 +7,7 @@ eras: [modern]
 categories: [frappe_swizzle]
 permalink: "/recipe/chartreuse_swizzle/"
 iconfile: chartreuse_swizzle
-color: #e2fd5e
+color: "#e2fd5e"
 image_orig: /assets/images/cocktail_chartreuse_swizzle.svg
 stars: 5
 base_spirits: "Green Chartreuse"

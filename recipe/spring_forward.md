@@ -6,7 +6,7 @@ eras: [anders]
 categories: [cocktail]
 permalink: "/recipe/spring_forward/"
 iconfile: spring_forward
-color: #FE8822
+color: "#FE8822"
 stars: 0
 base_spirits: "Pisco, Plymouth Gin, Cocchi Americano"
 youtube: "RRvfkkSjceM"

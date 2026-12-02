@@ -6,7 +6,7 @@ categories: [toddy]
 eras: [classic, modern]
 permalink: "/recipe/mezcal_hibiscus_toddy/"
 iconfile: mezcal_hibiscus_toddy
-color: #77020C
+color: "#77020C"
 stars: 0
 base_spirits: " Mezcal "
 youtube: "DJtBN6yBnsA"

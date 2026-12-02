@@ -6,7 +6,7 @@ categories: [frappe_swizzle]
 eras: [prohibition]
 permalink: "/recipe/queens_park_swizzle/"
 iconfile: queens_park_swizzle
-color: #f2c457
+color: "#f2c457"
 foam: #B4340D
 stars: 4
 base_spirits: "Demerara Rum "

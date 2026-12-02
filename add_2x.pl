@@ -2,9 +2,14 @@
 
 # add_2x.pl
 #
-# This script reads the recipes in the recipe/ folder, converts and adds markup,
-# automatically extracts icon/component front-matter from recipe notes,
-# and saves the fully processed recipe in the recipe_processed/ folder.
+# Reads recipes in recipe/ (or specific filenames passed on the command line),
+# converts and adds markup, extracts SVG layers & YAML component front matter,
+# generates dynamic SVGs + social PNGs, and writes to recipe_processed/.
+#
+# Usage:
+#   perl add_2x.pl                     # Process all recipes in recipe/
+#   perl add_2x.pl negroni.md          # Process a single recipe
+#   perl add_2x.pl recipe/negroni.md   # Also accepts a recipe/ path
 
 use strict;
 use warnings;
@@ -13,22 +18,22 @@ use utf8;
 use open qw(:std :utf8);
 use YAML::XS qw(LoadFile Load);
 use Mojo::DOM;
+use File::Spec;
+use File::Basename qw(basename);
+use Cwd qw(getcwd);
 
-my $rootdir = `pwd`;
-chomp($rootdir);
+my $rootdir = getcwd();
 
-my $dir   = $rootdir."/recipe/";
-my $mydir = $rootdir."/recipe_processed/";
+my $dir   = $rootdir . "/recipe/";
+my $mydir = $rootdir . "/recipe_processed/";
 
-# Create the output directory if it does not exist
 unless (-d $mydir) {
     mkdir $mydir or die "Cannot create directory $mydir: $!\n";
 }
 
 # ==============================================================================
-# Dictionary Mappings for Front Matter Auto-Injection
+# Dictionary Mappings (Match Phrase => Canonical SVG / Internal Slug)
 # ==============================================================================
-# match => slug
 my %glassware = (
     'beer mug'             => 'pint',
     'glassware: cocktail'  => 'cocktail',
@@ -74,129 +79,190 @@ my %glassware = (
 );
 
 my %garnishes = (
-    'lime wedge'               => 'fruit_lime',
-    'lime wheel'               => 'garnish-lime_wheel',
-    'dehydrated lime wheel'    => 'garnish-dry_lime_wheel',
-    'lime peel'                => 'garnish-lime_peel',
-    'lime oil'                 => 'garnish-lemon_peel_oil',
-    'lime swath'               => 'garnish-lime_twist',
-    'lime twist'               => 'garnish-lime_twist',
-    'lime shell'               => 'half_lime_shell',
+    'lime wedge'                => 'fruit_lime',
+    'lime wheel'                => 'garnish-lime_wheel',
+    'dehydrated lime wheel'     => 'garnish-dry_lime_wheel',
+    'lime peel'                 => 'garnish-lime_peel',
+    'lime oil'                  => 'garnish-lemon_peel_oil',
+    'lime swath'                => 'garnish-lime_twist',
+    'lime twist'                => 'garnish-lime_twist',
+    'lime shell'                => 'half_lime_shell',
 
-    'grape'                    => 'garnish-grapes',
-    'green apple slice'        => 'slice_green_apple',
-    'pineapple slice'          => 'slice_pineapple',
-    'pear slice'               => 'fruit_pear',
+    'grapes'                    => 'fruit_grape',
+    'grape'                     => 'fruit_grape',
+    'green apple slice'         => 'slice_green_apple',
+    'pineapple slice'           => 'slice_pineapple',
+    'pear slice'                => 'fruit_pear',
 
-    'lemon swath'              => 'twist_lemon',
-    'lemon twist'              => 'twist_lemon',
-    'clove studded lemon peel' => 'garnish-lemon_peel_cloves',
-    'lemon peel'               => 'garnish-lemon_peel',
-    'lemon slice'              => 'garnish-lemon_slice',
-    'lemon wedge'              => 'fruit_lemon',
-    'dehydrated lemon wheel'   => 'garnish-dry_lemon_wheel',
-    'lemon wheel'              => 'garnish-lemon_wheel',
-    'lemon oil'                => 'garnish-lemon_peel_oil',
-    
+    'lemon swath'               => 'twist_lemon',
+    'lemon twist'               => 'twist_lemon',
+    'clove studded lemon peel'  => 'garnish-lemon_peel_cloves',
+    'lemon peel'                => 'garnish-lemon_peel',
+    'lemon slice'               => 'garnish-lemon_slice',
+    'lemon wedge'               => 'fruit_lemon',
+    'dehydrated lemon wheel'    => 'garnish-dry_lemon_wheel',
+    'lemon wheel'               => 'garnish-lemon_wheel',
+    'lemon oil'                 => 'garnish-lemon_peel_oil',
+
     'clove studded orange peel' => 'garnish-orange_peel_cloves',
-    'orange peel'              => 'garnish-orange_peel',
-    'orange rind'              => 'garnish-orange_peel',
-    'orange twist'             => 'twist_orange',
-    'orange slice'             => 'garnish-orange_slice',
-    'orange slices'            => 'garnish-orange_slice',
-    'orange wheel'             => 'garnish-orange_wheel',
-    'dehydrated orange wheel'  => 'garnish-dry_orange_wheel',
-    'orange oil'               => 'garnish-orange_peel_oil',
-    
-    'grapefruit peel'          => 'garnish-grapefruit_peel',
-    'grapefruit twist'         => 'twist_grapefruit',
-    'grapefruit slice'         => 'garnish-grapefruit_slice',
-    
-    'umbrella'                 => 'garnish-umbrella',
-    'cucumber'                 => 'garnish_cucumber',
-    'cherry'                   => 'twist_cocktail-cherry',
-    'maraschino cherry'        => 'twist_cocktail-cherry',
-    'cherries on a toothpick'  => 'garnish-cherries_stick',
-    'nutmeg'                   => 'spice_nutmeg',
-    'grated coffee bean'       => 'spice_nutmeg',
-    'grated cinnamon'          => 'spice_nutmeg',
-    'grated chocolate'         => 'spice_nutmeg',
-    'mint sprig'               => 'herb_mint',
-    'mint'                     => 'herb_mint',
-    'basil'                    => 'herb_basil',
-    'thyme'                    => 'herb_rosemary',
-    'peach'                    => 'slice_peach',
-    'sage'                     => 'herb_sage',
-    'rosemary'                 => 'herb_rosemary',
-    'grape'                    => 'fruit_grape',
-    'blueberries'              => 'fruit_blueberries',
-    'blackberries'             => 'fruit_blackberries',
-    'peach slices'             => 'fruit_peach',
-    'peach slice'              => 'fruit_peach',
-    'raspberries'              => 'fruit_raspberries',
-    'raspberry'                => 'fruit_raspberries',   
-    'blackberry'               => 'fruit_blackberries', 
-    'strawberry'               => 'fruit_strawberry',
-    'strawberries'             => 'fruit_strawberry',
-    'olive'                    => 'fruit_olives',
-    'pineapple wedge'          => 'slice_pineapple',
-    'pineapple wedges'         => 'slice_pineapple',
-    'pineapple fronds'         => 'garnish-pineapple_fronds',
-    'apple slice'              => 'slice_green_apple',
-    'apple slices'             => 'slice_green_apple',
-    'anise'                    => 'spice_anise',
-    'cinnamon'                 => 'spice_cinnamon',
-    'coffee beans'             => 'spice_coffee',
-    'salted rim'               => 'garnish-salted_rim',
-    'sugared rim'              => 'garnish-salted_rim',
-    'sugar rim'                => 'garnish-salted_rim',
-    'drops of angostura'       => 'garnish-angostura_bitters',
-    'straw'                    => 'straw',
-    'paper plane'              => 'garnish-paper_plane',
+    'orange peel'               => 'garnish-orange_peel',
+    'orange rind'               => 'garnish-orange_peel',
+    'orange twist'              => 'twist_orange',
+    'orange slice'              => 'garnish-orange_slice',
+    'orange slices'             => 'garnish-orange_slice',
+    'orange wheel'              => 'garnish-orange_wheel',
+    'dehydrated orange wheel'   => 'garnish-dry_orange_wheel',
+    'orange oil'                => 'garnish-orange_peel_oil',
+
+    'grapefruit peel'           => 'garnish-grapefruit_peel',
+    'grapefruit twist'          => 'twist_grapefruit',
+    'grapefruit slice'          => 'garnish-grapefruit_slice',
+
+    'umbrella'                  => 'garnish-umbrella',
+    'cucumber'                  => 'garnish_cucumber',
+    'cherry'                    => 'twist_cocktail-cherry',
+    'maraschino cherry'         => 'twist_cocktail-cherry',
+    'cherries on a toothpick'   => 'garnish-cherries_stick',
+    'nutmeg'                    => 'spice_nutmeg',
+    'grated coffee bean'        => 'spice_nutmeg',
+    'grated cinnamon'           => 'spice_nutmeg',
+    'grated chocolate'          => 'spice_nutmeg',
+    'mint sprig'                => 'herb_mint',
+    'mint'                      => 'herb_mint',
+    'basil'                     => 'herb_basil',
+    'thyme'                     => 'herb_thyme',
+    'peach'                     => 'slice_peach',
+    'sage'                      => 'herb_sage',
+    'rosemary'                  => 'herb_rosemary',
+    'blueberries'               => 'fruit_blueberries',
+    'blackberries'              => 'fruit_blackberries',
+    'peach slices'              => 'fruit_peach',
+    'peach slice'               => 'fruit_peach',
+    'raspberries'               => 'fruit_raspberries',
+    'raspberry'                 => 'fruit_raspberries',
+    'blackberry'                => 'fruit_blackberries',
+    'strawberry'                => 'fruit_strawberry',
+    'strawberries'              => 'fruit_strawberry',
+    'olive'                     => 'fruit_olives',
+    'pineapple wedge'           => 'slice_pineapple',
+    'pineapple wedges'          => 'slice_pineapple',
+    'pineapple fronds'          => 'garnish-pineapple_fronds',
+    'pineapple frond'           => 'garnish-pineapple_fronds',
+    'pineapple spear'           => 'slice_pineapple',
+    'apple slice'               => 'slice_green_apple',
+    'apple slices'              => 'slice_green_apple',
+    'anise'                     => 'spice_anise',
+    'cinnamon'                  => 'spice_cinnamon',
+    'coffee beans'              => 'spice_coffee',
+    'salted rim'                => 'garnish-salted_rim',
+    'sugared rim'               => 'garnish-salted_rim',
+    'sugar rim'                 => 'garnish-salted_rim',
+    'drops of angostura'        => 'garnish-angostura_bitters',
+    'straw'                     => 'straw',
+    'paper plane'               => 'garnish-paper_plane',
 );
 
 my %tools = (
-    'muddler'         => 'muddler',
-    'bar spoon'       => 'bar_spoon',
-    'jigger'          => 'jigger',
-    'squeezer'        => 'squeezer',
+    'muddler'   => 'muddler',
+    'bar spoon' => 'bar_spoon',
+    'jigger'    => 'jigger',
+    'squeezer'  => 'squeezer',
 );
 
 my %ice_types = (
-    'crushed ice'     => 'ice_crushed',
-    'cubed ice'       => 'ice_cubes',
-    'ice cubes'       => 'ice_cubes',
-    'large cube'      => 'ice_large',
-    'large ice cube'  => 'ice_large',
-    'pebble ice'      => 'ice_pebble',
-    'on the rocks'    => 'ice_cubes',
-    'granita'         => 'ice_granita',
-    'ice cone'        => 'ice_cone',
+    'crushed ice'    => 'ice_crushed',
+    'cubed ice'      => 'ice_cubes',
+    'ice cubes'      => 'ice_cubes',
+    'large cube'     => 'ice_large',
+    'large ice cube' => 'ice_large',
+    'pebble ice'     => 'ice_pebble',
+    'on the rocks'   => 'ice_cubes',
+    'granita'        => 'ice_granita',
+    'ice cone'       => 'ice_cone',
 );
 
 my %cocktail_types = (
     'shaken'          => 'shaken',
     'stirred'         => 'stirred',
-    'method: blended' => 'blended'
+    'method: blended' => 'blended',
+);
+
+# ==============================================================================
+# Decoupled Mapping: SVG / Internal Slug => _data/components.yaml Badge Slug
+#   - String value  -> maps to that exact _data/components.yaml key in YAML
+#   - undef         -> SVG-only visual layer (omitted from YAML badge lists)
+#   - Unlisted keys -> pass through unchanged
+# ==============================================================================
+my %svg_to_yaml_component = (
+    # Glasses (master_*.svg templates -> _data/components.yaml keys)
+    'cocktail'                  => 'martini',
+    'low_ball'                  => 'rocks',
+    'footed_rocks_glass'        => 'rocks',
+
+    # Garnishes (master_*.svg layer IDs -> _data/components.yaml keys)
+    'fruit_lime'                => 'slice_lime',
+    'fruit_grape'               => 'garnish-grapes',
+    'garnish-lemon_peel'        => 'twist_lemon',
+    'garnish-orange_peel'       => 'twist_orange',
+    'garnish-orange_wheel'      => 'garnish-orange_slice',
+    'twist_grapefruit'          => 'garnish-grapefruit_peel',
+    'garnish-grapefruit_slice'  => 'garnish-grapefruit_peel',
+    'herb_rosemary'             => 'herb_thyme',
+    'slice_peach'               => 'fruit_peach',
+    'fruit_blueberries'         => 'fruit_blackberries',
+
+    # SVG-only illustration layers (no standalone badge in _data/components.yaml)
+    'bubbles'                   => undef,
+    'ice_granita'               => undef,
+    'half_lime_shell'           => undef,
+    'garnish-salted_rim'        => undef,
+    'garnish-angostura_bitters' => undef,
+    'straw'                     => undef,
+    'herb_basil'                => undef,
+    'garnish-pineapple_fronds'  => undef,
+    'garnish-paper_plane'       => undef,
 );
 
 my %master_svg_cache;
 
+# External tools, looked up once
+my $rsvg_bin = find_exe('rsvg-convert');
+my $im_cmd   = find_exe('magick') ? 'magick' : 'convert';
+
+# Icon slugs known to the site (_data/components.yaml)
+my $components = {};
+foreach my $cf ('_data/components.yml', '_data/components.yaml') {
+    next unless -f "$rootdir/$cf";
+    my $c = eval { LoadFile("$rootdir/$cf") };
+    if (ref $c eq 'HASH') { $components = $c; last; }
+    warn "Could not parse $cf: $@\n" if $@;
+}
+my %missing_components;
+
 my %spirit;
-&read_spirit_data();
+my %spirit_title;   # slug => canonical display title from _spirit/*.md
+read_spirit_data();
 
-# read files in a directory
-opendir(DIR, $dir) or die "Cannot open directory $dir";
+# Collect target files: either CLI-specified recipes or all recipes in recipe/
+my @target_files;
+if (@ARGV) {
+    foreach my $arg (@ARGV) {
+        my $base = basename($arg);
+        $base .= '.md' unless $base =~ /\.md$/i;
+        die "Recipe not found: $dir$base\n" unless -f "$dir$base";
+        push @target_files, $base;
+    }
+} else {
+    opendir(my $dir_fh, $dir) or die "Cannot open directory $dir: $!";
+    @target_files = sort grep { /\.md$/ && $_ ne 'template.md' } readdir $dir_fh;
+    closedir($dir_fh);
+}
 
-while (my $file = readdir DIR) {
-    next if ($file !~ /\.md$/);
-    next if ($file eq 'template.md');
-
-    my $infile = $dir.$file;
-    open (FILE, "<:utf8", "$infile") or die "Cannot open $infile\n";
-
-    my @file_lines = <FILE>;
-    close (FILE);
+foreach my $file (@target_files) {
+    my $infile = $dir . $file;
+    open(my $in_fh, "<:utf8", $infile) or die "Cannot open $infile: $!\n";
+    my @file_lines = <$in_fh>;
+    close($in_fh);
 
     # ==========================================================================
     # Pass 1: Separate Front Matter and Body, extract variables
@@ -204,18 +270,19 @@ while (my $file = readdir DIR) {
     my $in_front_matter = 0;
     my @front_matter_lines;
     my @body_lines;
-    my $dash_count = 0;
+    my $dash_count   = 0;
     my $recipe_title = "";
-    my $rating = 0;
+    my $rating       = 0;
+    my $rating_count = 0;
     my $iconfile_val = "";
-    my $page_image = "";
+    my $page_image   = "";
     my $liquid_color = "#e6b741";
-    my $fm_glass = "";
-    my $has_color = 0;
-    my $egg_white = 0;
-    my $wine_float = 0;
-    my $foam = 0;
-    my $granita = 0;
+    my $fm_glass     = "";
+    my $has_color    = 0;
+    my $egg_white    = 0;
+    my $wine_float   = 0;
+    my $foam         = "";
+    my $granita      = 0;
 
     foreach my $line (@file_lines) {
         if ($line =~ /^---\s*$/) {
@@ -233,11 +300,9 @@ while (my $file = readdir DIR) {
 
         # Any line after the 2nd '---' is ALWAYS body, even if it has '---'
         if ($in_front_matter && $dash_count == 1) {
-            # Extract real title from front matter
             if ($line =~ /^title:\s*(.*)/) {
                 $recipe_title = $1;
                 $recipe_title =~ s/^\s+|\s+$//g;
-                # Strip wrapping quotes if present: "O'Doherty's..." -> O'Doherty's...
                 $recipe_title =~ s/^["'](.*)["']$/$1/;
                 $recipe_title =~ s/\\(['"])/$1/g;
             }
@@ -245,9 +310,9 @@ while (my $file = readdir DIR) {
             if ($line =~ /^iconfile:\s*(.*)/) {
                 $iconfile_val = $1;
                 $iconfile_val =~ s/^\s+|\s+$//g;
-                $rating = &process_ratings($iconfile_val);
+                ($rating, $rating_count) = process_ratings($iconfile_val);
             }
-            
+
             if ($line =~ /^image:\s*(.*)/) {
                 $page_image = $1;
                 $page_image =~ s/['"]//g;
@@ -283,7 +348,7 @@ while (my $file = readdir DIR) {
     }
 
     my $full_body_text = join("", @body_lines);
-    
+
     my @garnish_lines;
     my $in_garnish_block = 0;
     foreach my $line (@body_lines) {
@@ -298,18 +363,33 @@ while (my $file = readdir DIR) {
     }
     my $garnish_text = join(" ", @garnish_lines);
 
-    my @found_glasses = find_matches($full_body_text, \%glassware);
-    if ($fm_glass) {
-        @found_glasses = ($fm_glass);
+    my @glass_lines;
+    my $in_glass_block = 0;
+    foreach my $line (@body_lines) {
+        if ($line =~ /glassware/i) {
+            $in_glass_block = 1;
+            push @glass_lines, $line;
+        } elsif ($in_glass_block && $line =~ /^\s+-/) {
+            push @glass_lines, $line;
+        } else {
+            $in_glass_block = 0;
+        }
     }
-    
-    my @found_garnishes = find_matches($garnish_text, \%garnishes);
+    my $glass_text = @glass_lines ? join(" ", @glass_lines) : $full_body_text;
+
+    # Raw SVG/internal slugs (used in Pass 4 for master_*.svg & layer IDs)
+    my @svg_glasses = find_matches($glass_text, \%glassware);
+    if ($fm_glass) {
+        @svg_glasses = ($fm_glass);
+    }
+
+    my @svg_garnishes = find_matches($garnish_text, \%garnishes);
     my $entire_file_text = join("", @file_lines);
     if ($entire_file_text =~ /champagne|prosecco|cava|sparkling wine|club soda|soda water|tonic|ginger ale|ginger beer|lager|beer/i) {
-        push @found_garnishes, 'bubbles';
+        push @svg_garnishes, 'bubbles';
     }
     if ($entire_file_text =~ /salted rim|sugared rim/i) {
-        push @found_garnishes, 'garnish-salted_rim';
+        push @svg_garnishes, 'garnish-salted_rim';
     }
     if ($entire_file_text =~ /egg|heavy cream|whipped cream|aquafaba/i) {
         $egg_white = 1;
@@ -317,21 +397,37 @@ while (my $file = readdir DIR) {
     if ($entire_file_text =~ /float the red wine/i) {
         $wine_float = 1;
     }
-    if ($entire_file_text =~ /foam: \#(.*)/i) {
+    if ($entire_file_text =~ /foam:\s*["']?#([0-9a-fA-F]{3,6})["']?/i) {
         $foam = $1;
     }
     if ($entire_file_text =~ /granita/i) {
         $granita = 1;
     }
-    my @found_tools = find_matches($full_body_text, \%tools);
-    my @found_ice   = find_matches($full_body_text, \%ice_types);
-    my @found_types = find_matches($full_body_text, \%cocktail_types);
+    my @svg_tools = find_matches($full_body_text, \%tools);
+    my @svg_ice   = find_matches($full_body_text, \%ice_types);
+    my @svg_types = find_matches($full_body_text, \%cocktail_types);
+
+    # Translated YAML component slugs (mapped to _data/components.yaml keys)
+    my @yaml_glasses   = to_component_slugs(\@svg_glasses);
+    my @yaml_garnishes = to_component_slugs(\@svg_garnishes);
+    my @yaml_tools     = to_component_slugs(\@svg_tools);
+    my @yaml_ice       = to_component_slugs(\@svg_ice);
+    my @yaml_types     = to_component_slugs(\@svg_types);
+
+    check_components(\@yaml_glasses,   'glasses',   $file);
+    check_components(\@yaml_garnishes, 'garnishes', $file);
+    check_components(\@yaml_tools,     'tools',     $file);
+    check_components(\@yaml_ice,       'ice',       $file);
+    check_components(\@yaml_types,     'types',     $file);
 
     # ==========================================================================
     # Pass 2: Process Body Lines (Links, Scaling, Fractions, Schema)
     # ==========================================================================
-    my ($out, $schema, $s_ingredient, $s_instructions, $FLAGnotes) = ("") x 5;
+    my $out           = "";
+    my $FLAGnotes     = 0;
     my $pending_label = "";
+    my @schema_ingredients;
+    my @schema_steps;
 
     foreach my $line (@body_lines) {
         my ($minq, $maxq, $meas, $orig) = ("") x 4;
@@ -340,49 +436,56 @@ while (my $file = readdir DIR) {
 
         if ($line =~ /^\|([^\|]*)\|([^\|]*)\|([^\|]*)/) {
             if ($1 !~ /(---|Amount)/) {
-                my $raw_amount = $1;
-                my $raw_spirit = $2;
+                my $raw_amount   = $1;
+                my $raw_spirit   = $2;
                 my $brand_spirit = $3;
-                
-                $raw_spirit =~ s/\s+/ /g;
-                $brand_spirit =~ s/\s+/ /g;
-                $raw_spirit =~ s/^\s+|\s+$//g;
-                $brand_spirit =~ s/^\s+|\s+$//g;
-                
-                my $lc_raw = lc($raw_spirit);
-                my $lc_brand = lc($brand_spirit);
 
-                if ($spirit{$lc_raw}) {
-                    my $slug_sp = $spirit{$lc_raw};
+                $raw_spirit   =~ s/\s+/ /g;
+                $brand_spirit =~ s/\s+/ /g;
+                $raw_spirit   =~ s/^\s+|\s+$//g;
+                $brand_spirit =~ s/^\s+|\s+$//g;
+
+                # Strip Markdown links for lookup while keeping display text intact
+                my $plain_raw   = $raw_spirit;
+                my $plain_brand = $brand_spirit;
+                $plain_raw   =~ s/\[([^\]]+)\]\([^\)]+\)/$1/g;
+                $plain_brand =~ s/\[([^\]]+)\]\([^\)]+\)/$1/g;
+
+                my $lc_raw   = lc($plain_raw);
+                my $lc_brand = lc($plain_brand);
+
+                if ($spirit{$lc_raw} && $raw_spirit !~ /\[/) {
+                    my $slug_sp     = $spirit{$lc_raw};
                     my $spirit_link = qq|$raw_spirit [&#9432;](/spirit/$slug_sp/ "More $raw_spirit recipes")|;
                     $line =~ s/\Q$raw_spirit\E/$spirit_link/;
                 }
-                elsif ($spirit{$lc_brand}) {
-                    my $slug_sp = $spirit{$lc_brand};
+                elsif ($spirit{$lc_brand} && $brand_spirit !~ /\[/) {
+                    my $slug_sp     = $spirit{$lc_brand};
                     my $spirit_link = qq|$brand_spirit [&#9432;](/spirit/$slug_sp/ "More $brand_spirit recipes")|;
                     $line =~ s/\Q$brand_spirit\E/$spirit_link/;
                 }
-        
-                if (!$s_instructions) {
-                    my $s_raw_ingredient = "$raw_amount $raw_spirit";
-                    $s_raw_ingredient =~ s/\"/\'/g; 
-                    $s_raw_ingredient =~ s/\[(.*)\]\((.*)\)/$1/g;
-                    $s_raw_ingredient =~ s/  / /g;
-                    $s_ingredient .= qq |  "$s_raw_ingredient",\n|;
+
+                if (!@schema_steps) {
+                    my $s_raw_ingredient = "$raw_amount $plain_raw";
+                    $s_raw_ingredient =~ s/\"/\'/g;
+                    $s_raw_ingredient =~ s/<[^>]*>//g;
+                    $s_raw_ingredient =~ s/\s+/ /g;
+                    $s_raw_ingredient =~ s/^\s+|\s+$//g;
+                    push @schema_ingredients, qq|  "$s_raw_ingredient"| if length $s_raw_ingredient;
                 }
             }
         }
 
         my $step = $line;
-        chop($step);
-        $FLAGnotes = 0 if ($line =~ /<\/div>/ && $FLAGnotes); 
-        
+        chomp($step);
+        $FLAGnotes = 0 if ($line =~ /<\/div>/ && $FLAGnotes);
+
         if ($FLAGnotes && length($step) > 1 && $step !~ /^\s*$/) {
-            $step =~ s/^\s*[-*]\s*//; 
+            $step =~ s/^\s*[-*]\s*//;
             $step =~ s/"/'/g;
+            $step =~ s/<[^>]*>//g;
             $step =~ s/^\s+|\s+$//g;
 
-            # If line is a standalone label ending with a colon (e.g., "Glassware:")
             if ($step =~ /^[A-Za-z\s]+:$/) {
                 $pending_label = $step;
             } else {
@@ -390,11 +493,11 @@ while (my $file = readdir DIR) {
                     $step = "$pending_label $step";
                     $pending_label = "";
                 }
-                $s_instructions .= qq |    {\n      "\@type": "HowToStep",\n      "text": "$step"\n    },\n|;
+                push @schema_steps, qq|    {\n      "\@type": "HowToStep",\n      "text": "$step"\n    }|;
             }
         }
-        
-        $FLAGnotes = 1 if ($line =~ /\#\#+\s*Notes/ && !$s_instructions); 
+
+        $FLAGnotes = 1 if ($line =~ /\#\#+\s*Notes/ && !@schema_steps);
 
         $line =~ s/^### /## /;
 
@@ -410,17 +513,17 @@ while (my $file = readdir DIR) {
         }
 
         if ($minq) {
-            my $scale = &convert($meas, 1, $minq, $maxq);
-            my $ml = qq|<span class="onex active">$scale</span> |;
+            my $scale = convert($meas, 1, $minq, $maxq);
+            my $ml    = qq|<span class="onex active">$scale</span> |;
 
-            $scale = &convert($meas, 1.5, $minq, $maxq);
-            $ml .= qq|<span class="onehalfx">$scale</span> |;
+            $scale = convert($meas, 1.5, $minq, $maxq);
+            $ml   .= qq|<span class="onehalfx">$scale</span> |;
 
-            $scale = &convert($meas, 2, $minq, $maxq);
-            $ml .= qq|<span class="twox">$scale</span> |;
+            $scale = convert($meas, 2, $minq, $maxq);
+            $ml   .= qq|<span class="twox">$scale</span> |;
 
-            $scale = &convert($meas, 3, $minq, $maxq);
-            $ml .= qq|<span class="threex">$scale</span>|;
+            $scale = convert($meas, 3, $minq, $maxq);
+            $ml   .= qq|<span class="threex">$scale</span>|;
 
             $line =~ s/\Q$orig\E/$ml/;
         }
@@ -428,10 +531,10 @@ while (my $file = readdir DIR) {
         if ($line !~ /stars:/) {
             $line =~ s/(0\.125|\.125)/ <sup>1<\/sup>&frasl;<sub>8<\/sub>/g;
             $line =~ s/(0\.1666*7|\.1666*7)/ <sup>1<\/sup>&frasl;<sub>6<\/sub>/g;
-            $line =~ s/(0\.1875|\.1875)/ <sup>1<\/sup>&frasl;<sub>4<\/sub>/g;
+            $line =~ s/(0\.1875|\.1875)/ <sup>3<\/sup>&frasl;<sub>16<\/sub>/g;
             $line =~ s/(0\.25|\.25)/ <sup>1<\/sup>&frasl;<sub>4<\/sub>/g;
             $line =~ s/0\.3333*|\.3333*/ <sup>1<\/sup>&frasl;<sub>3<\/sub>/g;
-            $line =~ s/(0\.375|\.375)/ <sup>1<\/sup>&frasl;<sub>2<\/sub>/g;
+            $line =~ s/(0\.375|\.375)/ <sup>3<\/sup>&frasl;<sub>8<\/sub>/g;
             $line =~ s/(0\.5|\.5)/ <sup>1<\/sup>&frasl;<sub>2<\/sub>/g;
             $line =~ s/0\.6666*7|\.6666*7/ <sup>2<\/sup>&frasl;<sub>3<\/sub>/g;
             $line =~ s/0\.8333*|\.8333*/ <sup>5<\/sup>&frasl;<sub>6<\/sub>/g;
@@ -440,39 +543,31 @@ while (my $file = readdir DIR) {
         $out .= $line;
     }
 
-    if ($s_ingredient) {
-        chop($s_ingredient);
-        chop($s_ingredient);
-    }
-    if ($s_instructions) {
-        chop($s_instructions);
-        chop($s_instructions);
-    }
-
-    $s_ingredient =~ s/<(.[^>]*)>//g if $s_ingredient;
-    $s_instructions =~ s/<(.[^>]*)>//g if $s_instructions;
+    my $s_ingredient   = join(",\n", @schema_ingredients);
+    my $s_instructions = join(",\n", @schema_steps);
 
     my $rating_json = "";
     if ($rating && $iconfile_val) {
         $rating_json = qq|  "aggregateRating": {
-   "\@type": "AggregateRating",
-   "ratingValue": "$rating",
-   "bestRating": "5",
-   "reviewCount": "2"
-  },|;
+    "\@type": "AggregateRating",
+    "ratingValue": "$rating",
+    "bestRating": "5",
+    "reviewCount": "$rating_count"
+  },\n|;
     }
 
     my $schema_img = "";
-    if ($page_image) {
+    if ($page_image && $page_image =~ /\.svg$/i) {
+        $schema_img = "{{ site.url }}/assets/images/social/${slug}_landscape.png";
+    } elsif ($page_image) {
         my $raster_img = $page_image;
         $raster_img =~ s/.*\///;
-        $raster_img =~ s/\.svg$/.png/i; 
         $schema_img = "{{ site.url }}/assets/images/$raster_img";
     } else {
         $schema_img = "{{ site.url }}/assets/images/category_{{ page.categories | first }}.png";
     }
 
-    $schema = qq ~\n
+    my $schema = qq~\n
 <script type="application/ld+json">
 {
   "\@context": "https://schema.org",
@@ -480,32 +575,28 @@ while (my $file = readdir DIR) {
   "author": {
     "\@type": "Person",
     "name": "{{ page.author }}"
-    },
+  },
   "image": "$schema_img",
-  "description": "{{ page.excerpt | strip_html | replace: '"', "'" }}",
+  "description": "{{ page.excerpt | strip_html | normalize_whitespace | replace: '"', "'" }}",
   "recipeIngredient": [
 $s_ingredient
-    ],
+  ],
   "name": "{{ page.title }}",
   "recipeInstructions": [
 $s_instructions
-    ],
+  ],
   "recipeYield": "1 cocktail",
   "recipeCategory": "cocktail",
-$rating_json
-  "recipeCuisine": "global",
+$rating_json  "recipeCuisine": "global",
   "prepTime": "PT2M",
   "cookTime": "PT15S",
   "keywords": "{{ page.title }}, cocktail, {{ page.eras }}, {% include category_metadata.html %}, {% include spirits_metadata.html %}"
 }
 </script>
-    ~;
-
-    $schema =~ s/,,/,/g;
-    $schema =~ s/,"/"/g;
+~;
 
     # ==========================================================================
-    # Pass 3: Rebuild Front Matter with Injected Component Keys & Stars
+    # Pass 3: Rebuild Front Matter with Decoupled Component Keys & Stars
     # ==========================================================================
     my $final_front_matter = "---\n";
 
@@ -515,19 +606,24 @@ $rating_json
 
     foreach my $line (@front_matter_lines) {
         next if ($line =~ /^---\s*$/);
-        next if ($line =~ /^stars:/); 
-        next if ($line =~ /^glass:/); 
+        next if ($line =~ /^stars:/);
+        next if ($line =~ /^glass:/);
 
-        if ($line =~ /^base_spirits:\s*(.*)/) {
+        if ($line =~ /^foam:\s*(#.*)/) {
+            my $hex_val = $1;
+            $hex_val =~ s/\s+$//;
+            $final_front_matter .= qq|foam: "$hex_val"\n|;
+        } elsif ($line =~ /^base_spirits:\s*(.*)/) {
             my $spirits_val = $1;
-            $spirits_val =~ s/('|"|\[|\])//g; 
+            $spirits_val =~ s/('|"|\[|\])//g;
             $spirits_val =~ s/^\s+|\s+$//g;
             my @items = split /\s*,\s*/, $spirits_val;
-            
-            my %seen_spirits;
-            @items = grep { !$seen_spirits{$_}++ } sort @items;
 
-            $final_front_matter .= "base_spirits: [" . join(", ", map { "'$_'" } @items) . "]\n";
+            my %seen_spirits;
+            @items = map { canonical_spirit_title($_) } @items;
+            @items = grep { length($_) && !$seen_spirits{$_}++ } @items;
+
+            $final_front_matter .= "base_spirits: [" . join(", ", map { my $t = $_; $t =~ s/'/''/g; "'$t'" } @items) . "]\n";
         } else {
             $final_front_matter .= $line;
         }
@@ -537,50 +633,55 @@ $rating_json
         $final_front_matter .= "image: $page_image\n";
     }
     $final_front_matter .= "slug: $slug\n";
-    $final_front_matter .= build_yaml_entry('glass',     \@found_glasses);
-    $final_front_matter .= build_yaml_entry('garnishes', \@found_garnishes);
-    $final_front_matter .= build_yaml_entry('tools',     \@found_tools);
-    $final_front_matter .= build_yaml_entry('ice',       \@found_ice);
-    $final_front_matter .= build_yaml_entry('type',      \@found_types);
+    $final_front_matter .= build_yaml_entry('glass',     \@yaml_glasses);
+    $final_front_matter .= build_yaml_entry('garnishes', \@yaml_garnishes);
+    $final_front_matter .= build_yaml_entry('tools',     \@yaml_tools);
+    $final_front_matter .= build_yaml_entry('ice',       \@yaml_ice);
+    $final_front_matter .= build_yaml_entry('type',      \@yaml_types);
 
     $final_front_matter .= "---\n";
 
-    my $outfile = $mydir.$file;
-    open (NEWFILE, ">:utf8", "$outfile") or die "Cannot open newfile: $outfile\n";
-    print NEWFILE $final_front_matter;
-    print NEWFILE $out;
-    print NEWFILE $schema;
-    close (NEWFILE);
+    my $outfile = $mydir . $file;
+    open(my $out_fh, ">:utf8", $outfile) or die "Cannot open newfile: $outfile: $!\n";
+    print $out_fh $final_front_matter;
+    print $out_fh $out;
+    print $out_fh $schema;
+    close($out_fh);
 
     # ==========================================================================
-    # Pass 4: Generate Dynamic SVG Illustration (Powered by Mojo::DOM)
+    # Pass 4: Generate Dynamic SVG Illustration (Using Canonical SVG Slugs)
     # ==========================================================================
     if ($page_image && $page_image =~ /\.svg$/i) {
-        
-        my $template_glass = $found_glasses[0] || 'rocks'; 
-        my $template_file = $rootdir . "/assets/images/master_" . $template_glass . ".svg";
-        
+
+        my $template_glass = $svg_glasses[0] || 'rocks';
+        my $template_file  = $rootdir . "/assets/images/master_" . $template_glass . ".svg";
+
         if (-e $template_file) {
             my $out_img = $page_image;
-            $out_img =~ s/.*\///; 
+            $out_img =~ s/.*\///;
             $out_img =~ s/\.svg$/_dynamic.svg/i unless $out_img =~ /_dynamic\.svg$/i;
             my $svg_out_path = $rootdir . "/assets/images/" . $out_img;
 
-            my $svg_mtime = -e $svg_out_path ? (stat($svg_out_path))[9] : 0;
-            my $recipe_mtime = (stat($infile))[9];
-            my $template_mtime = (stat($template_file))[9];
-            my $script_mtime = (stat($0))[9];
+            my $social_dir    = $rootdir . "/assets/images/social";
+            my $pinterest_dir = $rootdir . "/assets/images/pinterest";
+            my $landscape_out = "$social_dir/${slug}_landscape.png";
+            my $pinterest_out = "$pinterest_dir/${slug}_pin.png";
 
-            if ($svg_mtime > $recipe_mtime && $svg_mtime > $template_mtime && $svg_mtime > $script_mtime) {
+            my $svg_mtime      = -e $svg_out_path ? (stat($svg_out_path))[9] : 0;
+            my $recipe_mtime   = (stat($infile))[9];
+            my $template_mtime = (stat($template_file))[9];
+            my $script_mtime   = (stat($0))[9];
+            my $pngs_exist     = (-e $landscape_out && -e $pinterest_out) ? 1 : 0;
+
+            if ($svg_mtime > $recipe_mtime && $svg_mtime > $template_mtime && $svg_mtime > $script_mtime && $pngs_exist) {
                 print "Skipped SVG: $out_img (Up to date)\n";
             } else {
-                # Generate SVG and Social PNGs
                 if (!$master_svg_cache{$template_glass}) {
-                    open(TMPL, "<:utf8", $template_file) or warn "Cannot open $template_file\n";
-                    $master_svg_cache{$template_glass} = join("", <TMPL>);
-                    close(TMPL);
+                    open(my $tmpl_fh, "<:utf8", $template_file) or warn "Cannot open $template_file: $!\n";
+                    $master_svg_cache{$template_glass} = join("", <$tmpl_fh>);
+                    close($tmpl_fh);
                 }
-                
+
                 my $svg_content = $master_svg_cache{$template_glass};
                 my $dom = Mojo::DOM->new($svg_content);
 
@@ -596,9 +697,9 @@ $rating_json
                     $foam_color = "#fefaec";
                     $foam_extra = "opacity:0.95;fill-opacity:1;";
                 }
-                $foam_color = "#b0044e" if ($wine_float); 
-                $foam_color = "#$foam" if ($foam); 
-                
+                $foam_color = "#b0044e" if ($wine_float);
+                $foam_color = "#$foam"   if ($foam);
+
                 if (my $foam_el = $dom->at('#liquid-foam')) {
                     update_svg_style($foam_el, "fill:$foam_color;$foam_extra");
                 }
@@ -619,15 +720,15 @@ $rating_json
                     }
                 }
 
-                # 3. Toggle Garnishes and Ice
+                # 3. Toggle Garnishes and Ice using raw SVG layer IDs
                 my %found_lookup;
-                $found_lookup{$_} = 1 for @found_garnishes;
-                $found_lookup{$_} = 1 for @found_ice;
+                $found_lookup{$_} = 1 for @svg_garnishes;
+                $found_lookup{$_} = 1 for @svg_ice;
 
                 my %all_slugs;
                 $all_slugs{$_} = 1 for values %garnishes;
                 $all_slugs{$_} = 1 for values %ice_types;
-                $all_slugs{'bubbles'} = 1; 
+                $all_slugs{'bubbles'} = 1;
 
                 foreach my $slug_key (keys %all_slugs) {
                     if (my $el = $dom->at("#$slug_key")) {
@@ -647,26 +748,19 @@ $rating_json
                 }
 
                 $svg_content = $dom->to_string;
-                
-                open(SVG_OUT, ">:utf8", $svg_out_path) or warn "Cannot write $svg_out_path\n";
-                print SVG_OUT $svg_content;
-                close(SVG_OUT);
-                
+
+                open(my $svg_fh, ">:utf8", $svg_out_path) or warn "Cannot write $svg_out_path: $!\n";
+                print $svg_fh $svg_content;
+                close($svg_fh);
+
                 print "Generated SVG: $svg_out_path\n";
 
                 # -------------------------------------------------------------
                 # Generate Raster Social PNGs (Excluded from Git)
                 # -------------------------------------------------------------
-                my $social_dir = $rootdir . "/assets/images/social";
                 mkdir $social_dir unless -d $social_dir;
-                
-                my $pinterest_dir = $rootdir . "/assets/images/pinterest";
                 mkdir $pinterest_dir unless -d $pinterest_dir;
 
-                my $landscape_out = "$social_dir/${slug}_landscape.png";
-                my $pinterest_out = "$pinterest_dir/${slug}_pin.png";
-
-                # Use real recipe title extracted in Pass 1, fallback to slug
                 my $display_title = $recipe_title;
                 if (!$display_title) {
                     $display_title = $slug;
@@ -674,72 +768,96 @@ $rating_json
                     $display_title =~ s/\b(\w)/\U$1/g;
                 }
 
-                # Escape double quotes and backslashes for the shell
-                my $safe_title = $display_title;
-                $safe_title =~ s/\\/\\\\/g;
-                $safe_title =~ s/"/\\"/g;
+                my $caption_title = $display_title;
+                $caption_title =~ s/%/%%/g;
+                $caption_title =~ s/^@/\\@/;
 
                 my $font_path = "$rootdir/assets/fonts/Raleway-Bold.ttf";
                 unless (-e $font_path) {
-                    $font_path = (-e "/Library/Fonts/Arial.ttf") ? "/Library/Fonts/Arial.ttf" : "/usr/share/fonts/truetype/msttcorefonts/Arial.ttf";
+                    $font_path = (-e "/Library/Fonts/Arial.ttf")
+                        ? "/Library/Fonts/Arial.ttf"
+                        : "/usr/share/fonts/truetype/msttcorefonts/Arial.ttf";
                 }
 
-                my $im_cmd = ($^O eq 'darwin') ? 'magick' : 'convert';
-
-                my $temp_raster = "$rootdir/assets/images/_temp_${slug}.png";
-                my $rsvg_bin = `which rsvg-convert 2>/dev/null`;
-                chomp($rsvg_bin);
-
-                if ($rsvg_bin && -x $rsvg_bin) {
-                    system("$rsvg_bin -d 300 -p 300 \"$svg_out_path\" -o \"$temp_raster\"");
-                } else {
-                    system("$im_cmd -density 300 \"$svg_out_path\" \"$temp_raster\"");
-                }
-
-                # 1. Landscape (1200x630) - Side-by-side layout
-                my $temp_text = "$rootdir/assets/images/_temp_text_${slug}.png";
-
-                # 1a. Generate the auto-wrapped title card directly from the string
-                system("$im_cmd -size 550x260 -background white -fill \"#231f20\" -font \"$font_path\" -pointsize 50 -gravity west caption:\"$safe_title\" \"$temp_text\"");
-
-                # 1b. Create the 1200x630 canvas, paste text on left (+80), paste drink on right (+100)
-                system("$im_cmd -size 1200x630 xc:white " .
-                       "\"$temp_text\" -gravity west -geometry +80+0 -composite " .
-                       "\\( \"$temp_raster\" -trim +repage -resize x520 \\) -gravity east -geometry +100+0 -composite " .
-                       "\"$landscape_out\"");
-
-                unlink $temp_text if -e $temp_text;
-                
-                # 2. Pinterest Vertical (1000x1500)
+                my $temp_raster   = "$rootdir/assets/images/_temp_${slug}.png";
+                my $temp_text     = "$rootdir/assets/images/_temp_text_${slug}.png";
                 my $temp_pin_text = "$rootdir/assets/images/_temp_pin_text_${slug}.png";
 
-                # 2a. Generate auto-wrapping title card centered directly from the string
-                system("$im_cmd -size 800x240 -background white -fill \"#231f20\" -font \"$font_path\" -pointsize 80 -gravity center caption:\"$safe_title\" \"$temp_pin_text\"");
+                my $rasterized = $rsvg_bin
+                    ? run_cmd($rsvg_bin, '-d', 300, '-p', 300, $svg_out_path, '-o', $temp_raster)
+                    : run_cmd($im_cmd, '-density', 300, $svg_out_path, $temp_raster);
 
-                # 2b. Composite title near the top (+0+80) and cocktail centered below (+0+60)
-                system("$im_cmd -size 1000x1500 xc:white " .
-                       "\"$temp_pin_text\" -gravity north -geometry +0+80 -composite " .
-                       "\\( \"$temp_raster\" -trim +repage -resize x950 \\) -gravity center -geometry +0+60 -composite " .
-                       "\"$pinterest_out\"");
+                if ($rasterized && -e $temp_raster) {
+                    my $land_ok =
+                        run_cmd($im_cmd, '-size', '550x260', '-background', 'white', '-fill', '#231f20',
+                                '-font', $font_path, '-pointsize', 50, '-gravity', 'west',
+                                "caption:$caption_title", $temp_text)
+                        && run_cmd($im_cmd, '-size', '1200x630', 'xc:white',
+                                $temp_text, '-gravity', 'west', '-geometry', '+80+0', '-composite',
+                                '(', $temp_raster, '-trim', '+repage', '-resize', 'x520', ')',
+                                '-gravity', 'east', '-geometry', '+100+0', '-composite',
+                                $landscape_out);
 
-                unlink $temp_pin_text if -e $temp_pin_text;
-                unlink $temp_raster if -e $temp_raster;
+                    my $pin_ok =
+                        run_cmd($im_cmd, '-size', '800x240', '-background', 'white', '-fill', '#231f20',
+                                '-font', $font_path, '-pointsize', 80, '-gravity', 'center',
+                                "caption:$caption_title", $temp_pin_text)
+                        && run_cmd($im_cmd, '-size', '1000x1500', 'xc:white',
+                                $temp_pin_text, '-gravity', 'north', '-geometry', '+0+80', '-composite',
+                                '(', $temp_raster, '-trim', '+repage', '-resize', 'x950', ')',
+                                '-gravity', 'center', '-geometry', '+0+60', '-composite',
+                                $pinterest_out);
 
-                print "Generated Social PNGs for $slug\n";
+                    if ($land_ok && $pin_ok) {
+                        print "Generated Social PNGs for $slug\n";
+                    } else {
+                        warn "Social PNGs for $slug were not fully generated\n";
+                    }
+                } else {
+                    warn "Could not rasterize $svg_out_path - skipping social PNGs for $slug\n";
+                }
+
+                unlink $_ for grep { -e $_ } ($temp_text, $temp_pin_text, $temp_raster);
             }
+        } else {
+            warn "No SVG template for glass '$template_glass' ($template_file) - skipped images for $file\n";
         }
     }
 
     print "Processed & Saved: $outfile\n";
 }
 
+if (%missing_components) {
+    print "\n== Icon slugs not found in _data/components.yaml ==\n";
+    foreach my $k (sort keys %missing_components) {
+        print "  $k   (" . join(", ", sort keys %{ $missing_components{$k} }) . ")\n";
+    }
+}
+
 exit;
+
+# ==============================================================================
+# Helper: Translate SVG/Internal Slugs to _data/components.yaml Badge Slugs
+# ==============================================================================
+sub to_component_slugs {
+    my ($raw_list_ref) = @_;
+    my (@mapped, %seen);
+
+    foreach my $slug (@$raw_list_ref) {
+        my $yaml_slug = exists $svg_to_yaml_component{$slug}
+            ? $svg_to_yaml_component{$slug}
+            : $slug;
+        next unless defined $yaml_slug && length $yaml_slug;
+        push @mapped, $yaml_slug unless $seen{$yaml_slug}++;
+    }
+    return @mapped;
+}
 
 # ==============================================================================
 # Helper: Robust SVG Style Attribute Updater
 # ==============================================================================
 sub update_svg_style {
-    my ($element,$new_declarations) = @_;
+    my ($element, $new_declarations) = @_;
     return unless $element;
 
     if ($new_declarations =~ /fill:\s*([^;]+)/i) {
@@ -766,11 +884,8 @@ sub update_svg_style {
 }
 
 sub convert {
-    my $meas  = $_[0];
-    my $scale = $_[1];
-    my $minq  = $_[2];
-    my $maxq  = $_[3] if ($_[3]);
-    my $out   = "";
+    my ($meas, $scale, $minq, $maxq) = @_;
+    my $out    = "";
     my $FLAGoz = 0;
     my ($minml, $maxml);
 
@@ -779,24 +894,26 @@ sub convert {
 
     if ($meas =~ /oz/i) {
         $FLAGoz = 1;
-        $minml = $minq * 30;
-        $maxml = $maxq * 30 if ($maxq);
+        $minml  = $minq * 30;
+        $maxml  = $maxq * 30 if ($maxq);
     }
 
     if ($meas =~ /ml/i) {
         $FLAGoz = 1;
-        $minml = $minq;
-        $maxml = $maxq;
-        $minq = $minq / 30;
-        $maxq = $maxq / 30 if ($maxq);
-        $meas = "oz";
+        $minml  = $minq;
+        $maxml  = $maxq;
+        $minq   = $minq / 30;
+        $maxq   = $maxq / 30 if ($maxq);
+        $meas   = "oz";
     }
 
-    if ($meas =~ /dash/) { $meas = "dashes"; } 
-    elsif ($meas =~ /barspoon/) { $meas = "barspoons"; } 
-    elsif ($meas =~ /swath/) { $meas = "swathes"; } 
-    elsif ($meas =~ /teaspoon/) { $meas = "teaspoons"; } 
-    elsif ($meas =~ /tablespoon/) { $meas = "tablespoons"; } 
+    # "1 dash" but "1 1/2 dashes" / "2 dashes"
+    my $is_one = (!$maxq && abs($minq - 1) < 0.0001) ? 1 : 0;
+    if    ($meas =~ /dash/)       { $meas = $is_one ? "dash"       : "dashes"; }
+    elsif ($meas =~ /barspoon/)   { $meas = $is_one ? "barspoon"   : "barspoons"; }
+    elsif ($meas =~ /swath/)      { $meas = $is_one ? "swath"      : "swathes"; }
+    elsif ($meas =~ /teaspoon/)   { $meas = $is_one ? "teaspoon"   : "teaspoons"; }
+    elsif ($meas =~ /tablespoon/) { $meas = $is_one ? "tablespoon" : "tablespoons"; }
 
     $minml = nearest(1, $minml) if ($minml);
     $maxml = nearest(1, $maxml) if ($maxml);
@@ -811,27 +928,29 @@ sub convert {
         $out .= " ml";
     }
 
-    return($out);
+    return $out;
 }
 
 sub process_ratings {
     my ($stars, $count) = (0, 0);
     my $rating_file = $rootdir . "/_data/ratings/" . $_[0] . ".yaml";
-    return(0) if (!-e "$rating_file");
+    return (0, 0) if (!-e $rating_file);
 
-    open (RATING, "<:utf8", "$rating_file") || warn "Cannot open $rating_file\n";
-    while (<RATING>) {
-        if (/rating:\s*(.*)/) {
+    open(my $rating_fh, "<:utf8", $rating_file) || warn "Cannot open $rating_file: $!\n";
+    while (<$rating_fh>) {
+        if (/\brating:\s*["']?([0-9]*\.?[0-9]+)/) {
             $stars += $1;
             $count++;
         }
     }
-    close (RATING);
+    close($rating_fh);
 
     if ($count > 0) {
-        return ($stars / $count);
+        my $avg = sprintf("%.1f", $stars / $count);
+        $avg =~ s/\.0$//;
+        return ($avg, $count);
     }
-    return 0;
+    return (0, 0);
 }
 
 sub find_matches {
@@ -842,27 +961,33 @@ sub find_matches {
     $clean_text =~ s/[\r\n]+/ /g;
     $clean_text =~ s/[-*]/ /g;
     $clean_text =~ s/\s+/ /g;
-
     $clean_text =~ s/\([^)]+\)//g;
 
     my %dict = %{$dictionary_ref};
-    my @sorted_terms = sort { length($b) <=> length($a) } keys %dict;
+    my @sorted_terms = sort { length($b) <=> length($a) || $a cmp $b } keys %dict;
 
     foreach my $search_term (@sorted_terms) {
-        my $id = $dict{$search_term};
+        my $id      = $dict{$search_term};
         my $lc_term = lc($search_term);
-        
-        if ($clean_text =~ /\b\Q$lc_term\E\b/) {
+
+        my $pattern;
+        if ($lc_term =~ /^(.*[^aeiou])y$/) {
+            $pattern = quotemeta($1) . '(?:y|ies)';
+        } else {
+            $pattern = quotemeta($lc_term) . '(?:e?s)?';
+        }
+
+        if ($clean_text =~ /\b$pattern\b/) {
             $found_ids{$id} = 1;
-            $clean_text =~ s/\b\Q$lc_term\E\b/ MATCHED /g;
+            $clean_text =~ s/\b$pattern\b/ MATCHED /g;
         }
     }
-    return keys %found_ids;
+    return sort keys %found_ids;
 }
 
 sub build_yaml_entry {
     my ($key, $items_ref) = @_;
-    my @items = @$items_ref;
+    my @items  = @$items_ref;
     my $result = "";
 
     return $result if !@items;
@@ -883,19 +1008,19 @@ sub build_yaml_entry {
 
 sub read_spirit_data {
     my $spirit_dir = '_spirit';
-    opendir(my $dh, $spirit_dir) or die "Can't open directory $spirit_dir:$!";
+    opendir(my $dh, $spirit_dir) or die "Can't open directory $spirit_dir: $!";
     my @files = grep { /\.md$/ && -f "$spirit_dir/$_" } readdir($dh);
     closedir($dh);
 
     for my $file (@files) {
         my $filepath = "$spirit_dir/$file";
-        open(my $fh, '<:encoding(UTF-8)', $filepath) or warn "Can't open $filepath:$!";
-        
+        open(my $fh, '<:encoding(UTF-8)', $filepath) or warn "Can't open $filepath: $!";
+
         my $front_matter = "";
-        my $in_yaml = 0;
-        
+        my $in_yaml      = 0;
+
         while (my $line = <$fh>) {
-            $line =~ s/^\x{FEFF}//; 
+            $line =~ s/^\x{FEFF}//;
             if ($line =~ /^---\s*$/) {
                 if ($in_yaml) { last; } else { $in_yaml = 1; next; }
             }
@@ -905,7 +1030,7 @@ sub read_spirit_data {
 
         if ($front_matter) {
             my $yaml_data = eval { Load($front_matter) };
-            
+
             if ($@ || ref $yaml_data ne 'HASH') {
                 $yaml_data = {};
                 while ($front_matter =~ /^([a-zA-Z0-9_-]+):\s*(["']?)(.*?)\2\s*$/gm) {
@@ -914,9 +1039,11 @@ sub read_spirit_data {
             }
 
             my $slug = $yaml_data->{slug} // do {
-                my $s = $file; $s =~ s/\.md$//; $s;
+                my $s = $file;
+                $s =~ s/\.md$//;
+                $s;
             };
-            
+
             $slug = lc($slug);
             $slug =~ s/[àâä]/a/g;
             $slug =~ s/[éèêë]/e/g;
@@ -925,34 +1052,28 @@ sub read_spirit_data {
             $slug =~ s/[ùûü]/u/g;
             $slug =~ s/ç/c/g;
             $slug =~ s/ñ/n/g;
-            $slug =~ s/[ÀÂÄ]/a/g;
-            $slug =~ s/[ÉÈÊË]/e/g;
-            $slug =~ s/[ÎÏ]/i/g;
-            $slug =~ s/[ÔÖ]/o/g;
-            $slug =~ s/[ÙÛÜ]/u/g;
-            $slug =~ s/Ç/c/g;
-            $slug =~ s/Ñ/n/g;
-            
             $slug =~ s/[^a-z0-9_\-]+/_/g;
 
-            my $name = $yaml_data->{title} // $yaml_data->{name} // ''; 
-            
+            my $name = $yaml_data->{title} // $yaml_data->{name} // '';
+
             if ($name) {
+                my $display_title = $name;
+                $display_title =~ s/\s+/ /g;
+                $display_title =~ s/^\s+|\s+$//g;
+                $spirit_title{$slug} = $display_title if length $display_title;
                 $name =~ s/['"]//g;
                 $name =~ s/\s+/ /g;
-                $name =~ s/^\s+//;
-                $name =~ s/\s+$//;
+                $name =~ s/^\s+|\s+$//g;
                 $spirit{lc($name)} = $slug;
             }
-            
+
             if ($yaml_data->{aliases}) {
                 my $aliases = $yaml_data->{aliases};
                 if (ref $aliases eq 'ARRAY') {
                     foreach my $alias (@$aliases) {
                         $alias =~ s/['"]//g;
                         $alias =~ s/\s+/ /g;
-                        $alias =~ s/^\s+//;
-                        $alias =~ s/\s+$//;
+                        $alias =~ s/^\s+|\s+$//g;
                         $spirit{lc($alias)} = $slug;
                     }
                 }
@@ -961,10 +1082,17 @@ sub read_spirit_data {
     }
 }
 
+sub normalize_hex {
+    my ($hex) = @_;
+    $hex =~ s/[#\s]//g;
+    $hex =~ s/^([0-9a-fA-F])([0-9a-fA-F])([0-9a-fA-F])$/$1$1$2$2$3$3/;
+    return $hex;
+}
+
 sub lighten_color {
     my ($hex, $percent) = @_;
-    $hex =~ s/[#\s]//g;
-    
+    $hex = normalize_hex($hex);
+
     my $r = hex(substr($hex, 0, 2));
     my $g = hex(substr($hex, 2, 2));
     my $b = hex(substr($hex, 4, 2));
@@ -978,8 +1106,8 @@ sub lighten_color {
 
 sub darken_color {
     my ($hex, $percent) = @_;
-    $hex =~ s/[#\s]//g;
-    
+    $hex = normalize_hex($hex);
+
     my $r = hex(substr($hex, 0, 2));
     my $g = hex(substr($hex, 2, 2));
     my $b = hex(substr($hex, 4, 2));
@@ -989,4 +1117,42 @@ sub darken_color {
     $b = int($b - ($b * $percent));
 
     return sprintf("#%02x%02x%02x", $r, $g, $b);
+}
+
+sub canonical_spirit_title {
+    my ($name) = @_;
+    my $key = lc($name);
+    $key =~ s/['"]//g;
+    $key =~ s/\s+/ /g;
+    $key =~ s/^\s+|\s+$//g;
+    my $slug = $spirit{$key};
+    return ($slug && $spirit_title{$slug}) ? $spirit_title{$slug} : $name;
+}
+
+sub find_exe {
+    my ($name) = @_;
+    foreach my $d (File::Spec->path()) {
+        my $p = File::Spec->catfile($d, $name);
+        return $p if -f $p && -x $p;
+    }
+    return '';
+}
+
+sub run_cmd {
+    my @cmd = @_;
+    my $rc = system(@cmd);
+    if ($rc != 0) {
+        warn "Command failed (exit " . ($rc >> 8) . "): $cmd[0]\n";
+        return 0;
+    }
+    return 1;
+}
+
+sub check_components {
+    my ($items, $section, $file) = @_;
+    return unless ref $components->{$section} eq 'HASH';
+    foreach my $slug (@$items) {
+        next if exists $components->{$section}{$slug};
+        $missing_components{"$section: $slug"}{$file} = 1;
+    }
 }

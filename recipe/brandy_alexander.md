@@ -6,7 +6,7 @@ categories: [after_dinner, ice_cream]
 eras: [classic]
 permalink: "/recipe/brandy_alexander/"
 iconfile: brandy_alexander
-color: #EFAE4C
+color: "#EFAE4C"
 foam: #E4CBA5
 stars: 0
 base_spirits: "Cognac, Crème de Cacao"

@@ -6,7 +6,7 @@ eras: [prohibition]
 categories: [sour]
 permalink: "/recipe/scofflaw/"
 iconfile: scofflaw
-color: #ed8957
+color: "#ed8957"
 image_orig: /assets/images/cocktail_scoflaw.svg
 stars: 5
 base_spirits: "Rye, Dry Vermouth"

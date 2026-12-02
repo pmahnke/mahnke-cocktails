@@ -6,7 +6,7 @@ categories: [champagne]
 eras: [anders]
 permalink: "/recipe/brambubble/"
 iconfile: brambubble
-color: #B43A33
+color: "#B43A33"
 stars: 0
 base_spirits: "Champagne, London Dry Gin, Crème de Mûre"
 youtube: "vaVcBQ6tiFw&t=331s"

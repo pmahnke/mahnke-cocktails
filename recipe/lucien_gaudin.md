@@ -6,7 +6,7 @@ categories: [amaro, cocktail]
 eras: [prohibition]
 permalink: "/recipe/lucien_gaudin/"
 iconfile: lucien_gaudin
-color: #fc461d
+color: "#fc461d"
 stars: 3
 base_spirits: "Plymouth Gin, Blanc Vermouth, Campari, Triple Sec"
 youtube: "NLF7z6MHMa0"

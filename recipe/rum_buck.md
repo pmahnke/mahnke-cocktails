@@ -6,7 +6,7 @@ eras: [classic]
 categories: [buck]
 permalink: "/recipe/rum_buck/"
 iconfile: rum_buck
-color: #DB8401
+color: "#DB8401"
 stars: 0
 base_spirits: "Dark Rum, Allspice Dram"
 youtube: "2EZBGowe0ho"

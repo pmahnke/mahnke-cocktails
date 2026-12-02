@@ -6,7 +6,7 @@ categories: [cocktail]
 eras: [classic]
 permalink: "/recipe/corn_and_oil/"
 iconfile: corn_and_oil
-color: #D1740B
+color: "#D1740B"
 stars: 0
 base_spirits: "Demerara Rum"
 youtube: "Y2AMcTB_kbY"

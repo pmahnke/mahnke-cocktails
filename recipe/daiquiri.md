@@ -6,7 +6,7 @@ categories: [sour]
 eras: [classic]
 permalink: "/recipe/daiquiri/"
 iconfile: daiquiri
-color: #e7dedd
+color: "#e7dedd"
 image_orig: /assets/images/cocktail_daiquiri.svg
 stars: 5
 base_spirits: "White Rum"

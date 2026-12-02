@@ -6,7 +6,7 @@ categories: [punch]
 eras: [anders]
 permalink: "/recipe/harvest_moon_punch/"
 iconfile: harvest_moon_punch
-color: #B05603
+color: "#B05603"
 stars: 0
 base_spirits: "Jamaican Rum, Apple Brandy, Pear Liqueur, Allspice Dram"
 youtube: "S5ipwEU7uHo"

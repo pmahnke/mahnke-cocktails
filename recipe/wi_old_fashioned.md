@@ -6,7 +6,7 @@ eras: [prohibition]
 categories: [cocktail]
 permalink: "/recipe/wi_old_fashioned/"
 iconfile: wi_old_fashioned
-color: #CB4603
+color: "#CB4603"
 stars: 4
 base_spirits: "Brandy"
 youtube: "wr1pjEwi4P0"

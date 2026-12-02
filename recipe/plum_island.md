@@ -6,7 +6,7 @@ eras: [anders]
 categories: [tiki]
 permalink: "/recipe/plum_island/"
 iconfile: plum_island
-color: #932A3B
+color: "#932A3B"
 stars: 4
 base_spirits: "Lillet Rouge, Gold Rum, Absinthe "
 youtube: lWDA__gwSow&t=253s

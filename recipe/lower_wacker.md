@@ -6,7 +6,7 @@ categories: [amaro, cocktail]
 eras: [anders]
 permalink: "/recipe/lower_wacker/"
 iconfile: lower_wacker
-color: #ad3e30
+color: "#ad3e30"
 stars: 0
 base_spirits: "Rye, Sweet Vermouth, Cynar, Apricot Liqueur, Malört"
 youtube: "bzN1zwAqgSY"

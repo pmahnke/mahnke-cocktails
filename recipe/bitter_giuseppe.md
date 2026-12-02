@@ -7,7 +7,7 @@ categories: [amaro, cocktail]
 eras: [modern]
 permalink: "/recipe/bitter_giuseppe/"
 iconfile: bitter_giuseppe
-color: #8A0101
+color: "#8A0101"
 stars: 0
 base_spirits: "Cynar, Sweet Vermouth"
 youtube: "AHPatRO71U8"

@@ -6,7 +6,7 @@ categories: [cocktail]
 eras: [prohibition]
 permalink: "/recipe/preakness/"
 iconfile: preakness
-color: #fdb118
+color: "#fdb118"
 stars: 3
 base_spirits: "Bourbon, Sweet Vermouth, Bénédictine"
 youtube: "1V0-c6u4xJA"

@@ -6,7 +6,7 @@ categories: [cocktail]
 eras: [prohibition]
 permalink: "/recipe/mary_pickford/"
 iconfile: mary_pickford
-color: #b06d3b
+color: "#b06d3b"
 stars: 4
 base_spirits: "White Rum, Maraschino Liqueur"
 youtube: "TGJZv0FTjk8"

@@ -6,7 +6,7 @@ categories: sour
 eras: prohibition
 permalink: "/recipe/boston/"
 iconfile: boston
-color: #be7d5f
+color: "#be7d5f"
 image_orig: /assets/images/cocktail_boston.svg
 stars: 0
 base_spirits: "London Dry Gin, Apricot Liqueur"

@@ -6,7 +6,7 @@ categories: [cocktail]
 eras: [prohibition]
 permalink: "/recipe/el_presidente/"
 iconfile: el_presidente
-color: #EBC49B
+color: "#EBC49B"
 stars: 4
 base_spirits: "White Rum, Blanc Vermouth, Curaçao"
 youtube: "1AZGE2FUAO4"

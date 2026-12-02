@@ -6,7 +6,7 @@ categories: [punch]
 eras: [classic]
 permalink: "/recipe/white_sangria/"
 iconfile: white_sangria
-color: #EFBB88
+color: "#EFBB88"
 stars: 0
 base_spirits: "Apricot Liqueur, Fino Sherry, White Wine"
 youtube: "mAxJU3qd8OE"

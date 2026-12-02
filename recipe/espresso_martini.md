@@ -7,7 +7,7 @@ eras: [modern]
 categories: [coffee, after_dinner]
 permalink: "/recipe/espresso_martini/"
 iconfile: espresso_martini
-color: #331A15
+color: "#331A15"
 foam: #DDBDAA
 image_orig: /assets/images/category_coffee.svg
 stars: 0

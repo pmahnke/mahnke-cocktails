@@ -6,7 +6,7 @@ categories: [sour]
 eras: [classic]
 permalink: "/recipe/ward_eight/"
 iconfile: ward_eight
-color: #945a23
+color: "#945a23"
 stars: 0
 base_spirits: "Rye "
 youtube: wdxc0URza70

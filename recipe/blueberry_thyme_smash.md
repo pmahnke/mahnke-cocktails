@@ -6,7 +6,7 @@ categories: [smash]
 eras: [classic]
 permalink: "/recipe/blueberry_thyme_smash/"
 iconfile: blueberry_thyme_smash
-color: #B1455A
+color: "#B1455A"
 stars: 0
 base_spirits: "London Dry Gin"
 youtube: "3i4QnRLlPFc&t=220s"

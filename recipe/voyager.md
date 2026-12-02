@@ -7,7 +7,7 @@ categories: [tiki]
 eras: [modern]
 permalink: "/recipe/voyager/"
 iconfile: voyager
-color: #a14205
+color: "#a14205"
 stars: 0
 base_spirits: "Jamaican Rum , Bénédictine"
 youtube: "9V4Jj3bmi90"

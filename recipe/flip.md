@@ -7,7 +7,7 @@ categories: [flip, beer]
 eras: [classic]
 permalink: "/recipe/flip/"
 iconfile: flip
-color: #A04A15
+color: "#A04A15"
 stars: 0
 base_spirits: "Jamaican Rum, Ale"
 youtube: "S04mZtUjTyA"

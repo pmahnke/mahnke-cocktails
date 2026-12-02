@@ -6,7 +6,7 @@ eras: [anders]
 categories: [amaro, sour]
 permalink: "/recipe/wicked_word/"
 iconfile: wicked_word
-color: #4C2C15
+color: "#4C2C15"
 stars: 0
 base_spirits: "Cognac, Aperol, Black Sambuca"
 youtube: "6Ic0zmBpUQw"

@@ -6,7 +6,7 @@ categories: [sour]
 eras: [classic]
 permalink: "/recipe/new_york_sour/"
 iconfile: new_york_sour
-color: #eecb7b
+color: "#eecb7b"
 image_orig: /assets/images/cocktail_new_york_sour.svg
 stars: 5
 base_spirits: "Bourbon, Red Wine "

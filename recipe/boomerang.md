@@ -6,7 +6,7 @@ categories: [sour]
 eras: [prohibition]
 permalink: "/recipe/boomerang/"
 iconfile: boomerang
-color: #cd7a27
+color: "#cd7a27"
 stars: 0
 base_spirits: "Rye, Swedish Punsch, Blanc Vermouth"
 youtube: "VXjcObds5DY"

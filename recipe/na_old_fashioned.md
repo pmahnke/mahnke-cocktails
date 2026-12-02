@@ -6,7 +6,7 @@ categories: [mocktail]
 eras: [anders]
 permalink: "/recipe/na_old_fashioned/"
 iconfile: na_old_fashioned
-color: #CE6816
+color: "#CE6816"
 stars: 0
 youtube: "v=t1FGow6i_cY"
 description: " A booze-free cocktail inspired by the structure of a classic Old Fashioned."

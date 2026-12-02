@@ -6,7 +6,7 @@ categories: [martini]
 eras: [modern]
 permalink: "/recipe/french_martini/"
 iconfile: "french_martini"
-color: #6C0808
+color: "#6C0808"
 foam: #DDE1E4
 stars: 0
 base_spirits: "Vodka"

@@ -6,7 +6,7 @@ eras: [modern]
 categories: [Coffee, Cocktail]
 permalink: "/recipe/revolver/"
 iconfile: revolver
-color: #a72e0d
+color: "#a72e0d"
 stars: 0
 base_spirits: "Bourbon, Coffee Liqueur"
 youtube: "mFOZcQvZ6oY"

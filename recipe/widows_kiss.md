@@ -6,7 +6,7 @@ eras: [classic]
 categories: [cocktail]
 permalink: "/recipe/widows_kiss/"
 iconfile: widows_kiss
-color: #fdc957
+color: "#fdc957"
 image_orig: /assets/images/cocktail_widows_kiss.svg
 stars: 3
 base_spirits: "Apple Brandy, Yellow Chartreuse, Bénédictine "

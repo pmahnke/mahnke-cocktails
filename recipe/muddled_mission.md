@@ -6,7 +6,7 @@ categories: [sour]
 eras: [modern]
 permalink: "/recipe/muddled_mission/"
 iconfile: muddled_mission
-color: #EC470E
+color: "#EC470E"
 stars: 0
 base_spirits: "Elderflower Liqueur, London Dry Gin, Yellow Chartreuse"
 youtube: "https://www.diffordsguide.com/cocktails/recipe/39694/muddled-mission"

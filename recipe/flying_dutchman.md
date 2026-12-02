@@ -6,7 +6,7 @@ eras: [modern]
 categories: [cocktail]
 permalink: "/recipe/flyingdutchman/"
 iconfile: flying_dutchman
-color: #d8c258
+color: "#d8c258"
 stars: 0
 base_spirits: "Genever, Yellow Chartreuse, Bénédictine"
 youtube: "yh_WeCrFuRA"

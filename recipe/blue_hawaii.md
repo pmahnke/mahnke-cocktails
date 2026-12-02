@@ -6,7 +6,7 @@ categories: [highball]
 eras: [modern]
 permalink: "/recipe/blue_hawaii/"
 iconfile: blue_hawaii
-color: #00BBB3
+color: "#00BBB3"
 stars: 0
 base_spirits: "White Rum, Rhum Agricole, Curaçao"
 youtube: "6bGqiC9qyQ8"

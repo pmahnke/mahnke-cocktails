@@ -6,7 +6,7 @@ categories: [sour]
 eras: [classic, new orleans]
 permalink: "/recipe/st_charles_punch/"
 iconfile: st_charles_punch
-color: #A80100
+color: "#A80100"
 foam: #EFB1B0
 stars: 0
 base_spirits: "Ruby Port, Cognac, Absinthe"

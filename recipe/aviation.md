@@ -7,7 +7,7 @@ categories: [sour, daisy]
 eras: [classic]
 permalink: "/recipe/aviation/"
 iconfile: aviation
-color: #9580ab
+color: "#9580ab"
 image_orig: /assets/images/cocktail_aviation.svg
 stars: 4
 base_spirits: "London Dry Gin, Crème de Violette, Maraschino Liqueur"

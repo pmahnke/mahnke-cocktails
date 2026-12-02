@@ -6,7 +6,7 @@ categories: [sour]
 eras: [modern]
 permalink: "/recipe/penicillin/"
 iconfile: penicillin
-color: #D9D6A7
+color: "#D9D6A7"
 stars: 0
 base_spirits: "Blended Scotch, Single Malt Scotch "
 youtube: "G51IC-s_ECI"

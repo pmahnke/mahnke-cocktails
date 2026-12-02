@@ -6,7 +6,7 @@ categories: [sour, collins]
 eras: [modern]
 permalink: "/recipe/japanese_sour/"
 iconfile: japanese_sour
-color: #E6E3D4
+color: "#E6E3D4"
 image_orig: /assets/images/cocktail_japanese_sour.svg
 stars: 4
 base_spirits: "Shochu, Vodka"

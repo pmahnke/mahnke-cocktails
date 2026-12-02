@@ -6,7 +6,7 @@ categories: [highball]
 eras: [classic]
 permalink: "/recipe/gin_rickey/"
 iconfile: gin_rickey
-color: #E1DACF
+color: "#E1DACF"
 stars: 0
 base_spirits: "London Dry Gin"
 youtube: "vOM5wbvegzo"

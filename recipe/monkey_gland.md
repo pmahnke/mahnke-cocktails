@@ -6,7 +6,7 @@ categories: [sour]
 eras: [classic]
 permalink: "/recipe/monkey_gland/"
 iconfile: monkey_gland
-color: #FDAE5A
+color: "#FDAE5A"
 stars: 0
 base_spirits: "London Dry Gin, Absinthe"
 youtube: "u4b673NTI7w"

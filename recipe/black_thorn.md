@@ -7,7 +7,7 @@ categories: [cocktail]
 eras: [classic]
 permalink: "/recipe/black_thorn/"
 iconfile: black_thorn
-color: #EF8800
+color: "#EF8800"
 stars: 0
 base_spirits: "Irish Whiskey, Blanc Vermouth, Absinthe"
 youtube: "Wqy0LuuERco"

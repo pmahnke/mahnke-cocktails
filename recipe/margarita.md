@@ -6,7 +6,7 @@ categories: [sour, daisy]
 eras: [prohibition]
 permalink: "/recipe/margarita/"
 iconfile: margarita
-color: #ecd8ab
+color: "#ecd8ab"
 image_orig: /assets/images/cocktail_margarita.svg
 stars: 5
 base_spirits: "Reposado Tequila, Curaçao"

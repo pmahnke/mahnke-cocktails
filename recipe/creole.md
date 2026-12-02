@@ -6,7 +6,7 @@ categories: [amaro, cocktail]
 eras: [new_orleans]
 permalink: "/recipe/creole/"
 iconfile: creole
-color: #B02D15
+color: "#B02D15"
 stars: 4
 base_spirits: "Rye, Sweet Vermouth, Bénédictine, Ramazzotti "
 youtube: "BTPaTmkJxbM"

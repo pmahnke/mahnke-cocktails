@@ -6,7 +6,7 @@ categories: [cocktail]
 eras: [modern]
 permalink: "/recipe/sweet_virginia/"
 iconfile: sweet_virginia
-color: #893314
+color: "#893314"
 stars: 3
 base_spirits: "Bourbon, Cherry Liqueur, Curaçao, Sweet Vermouth"
 youtube: "https://www.diffordsguide.com/cocktails/recipe/31242/sweet-virginia"

@@ -7,7 +7,7 @@ categories: [spritz]
 eras: [modern]
 permalink: "/recipe/chilcano/"
 iconfile: chilcano
-color: #EECC80
+color: "#EECC80"
 stars:
 base_spirits: "Pisco"
 youtube: https://www.theguardian.com/food/article/2024/sep/06/cocktail-of-the-week-llama-inn-london-chilcano-recipe
