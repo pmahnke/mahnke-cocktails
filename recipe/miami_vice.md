@@ -31,7 +31,7 @@ date: 2025-08-11
 | Amount | Ingredient                                                    | Brand    |
 | -----: | ------------------------------------------------------------- | -------- |
 | 1.5 oz | White Rum                                                     | Probitas |
-|  1 oz. | [Cream of Coconut]({%link recipe/cream_of_coconut_syrup.md%}) |
+|  1 oz | [Cream of Coconut]({%link recipe/cream_of_coconut_syrup.md%}) |
 |   1 oz | Fresh Pineapple Juice                                         |
 |  140 g | Frozen Pineapple                                              |
 

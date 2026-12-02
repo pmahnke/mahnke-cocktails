@@ -26,7 +26,7 @@ date: 2025-08-11
 |   3 oz | Allspice Dram                                            | St. Elizabeth           |
 |   6 oz | [Rich Demerara Syrup]({%link recipe/demerara_syrup.md%}) |                         |
 |   9 oz | Fresh Lemon Juice                                        |                         |
-| 24 oz. | Black Tea (chilled)                                      |                         |
+| 24 oz | Black Tea (chilled)                                      |                         |
 
 ## Notes
 

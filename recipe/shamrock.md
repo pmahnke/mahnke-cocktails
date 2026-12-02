@@ -21,8 +21,8 @@ date: 2025-08-11
 
 |     Amount | Ingredient       | Brand                            |
 | ---------: | ---------------- | -------------------------------- |
-|    1.5 oz. | Irish Whiskey    | Powers Gold Label                |
-|    1.5 oz. | Blanc Vermouth   | Dolin Blanc Vermouth de Chambéry |
+|    1.5 oz | Irish Whiskey    | Powers Gold Label                |
+|    1.5 oz | Blanc Vermouth   | Dolin Blanc Vermouth de Chambéry |
 |    0.25 oz | Green Chartreuse | Green Chartreuse                 |
 | 1 barspoon | Crème de Menthe  | Tempus Fugit                     |
 

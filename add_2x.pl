@@ -243,6 +243,21 @@ my %spirit;
 my %spirit_title;   # slug => canonical display title from _spirit/*.md
 read_spirit_data();
 
+# --strict: exit with an error if any recipe has an ingredient problem (see the report at the end)
+my $STRICT = grep { $_ eq '--strict' } @ARGV;
+@ARGV = grep { $_ ne '--strict' } @ARGV;
+
+# Problems found in the ingredient tables, reported at the end of the run
+my @recipe_warnings;
+my %KNOWN_UNIT = map { $_ => 1 } (
+    'oz', 'ml', 'g', 'gram', 'grams', 'dash', 'dashes', 'whole', 'cup', 'cups',
+    'barspoon', 'barspoons', 'leaf', 'leaves', 'pinch', 'swath', 'swaths',
+    'teaspoon', 'teaspoons', 'tsp', 'tablespoon', 'tablespoons', 'tbsp', 'rinse',
+    'slice', 'slices', 'drop', 'drops', 'stick', 'sticks', 'scoop', 'scoops',
+    'part', 'parts', 'half', 'wedge', 'wedges', 'pound', 'cube', 'cubes',
+    'splash', 'tea bags', 'sprig', 'sprigs',
+);
+
 # Collect target files: either CLI-specified recipes or all recipes in recipe/
 my @target_files;
 if (@ARGV) {
@@ -429,12 +444,22 @@ foreach my $file (@target_files) {
     my $pending_label = "";
     my @schema_ingredients;
     my @schema_steps;
+    my $steps_done  = 0;     # the first Notes/Method section is the recipe's steps; later versions are not added
+    my $notes_level = 2;     # heading depth of the Notes/Method heading being collected
 
     foreach my $line (@body_lines) {
         my ($minq, $maxq, $meas, $orig) = ("") x 4;
 
         $line =~ s/link recipe\//link recipe_processed\//;
+        my $line_before_fix = $line;
         $line = normalize_amount_cell($line);
+        if ($line ne $line_before_fix && $line_before_fix =~ /^\|([^\|]*)\|/) {
+            my $was = $1;
+            $line =~ /^\|([^\|]*)\|/;
+            my $now = $1;
+            $was =~ s/^\s+|\s+$//g; $now =~ s/^\s+|\s+$//g;
+            push @recipe_warnings, "$file: amount '$was' was converted to '$now' (the page is fine, but please fix the recipe)";
+        }
 
         if ($line =~ /^\|([^\|]*)\|([^\|]*)\|([^\|]*)/) {
             if ($1 !~ /(---|Amount)/) {
@@ -452,6 +477,8 @@ foreach my $file (@target_files) {
                 my $plain_brand = $brand_spirit;
                 $plain_raw   =~ s/\[([^\]]+)\]\([^\)]+\)/$1/g;
                 $plain_brand =~ s/\[([^\]]+)\]\([^\)]+\)/$1/g;
+
+                check_ingredient_row($file, $raw_amount, $plain_raw);
 
                 my $lc_raw   = lc($plain_raw);
                 my $lc_brand = lc($plain_brand);
@@ -480,7 +507,14 @@ foreach my $file (@target_files) {
 
         my $step = $line;
         chomp($step);
-        $FLAGnotes = 0 if ($line =~ /<\/div>/ && $FLAGnotes);
+        if ($FLAGnotes) {
+            my $ends = ($line =~ /<\/div>/) ? 1 : 0;
+            if ($line =~ /^\s*(\#+)\s/ && length($1) <= $notes_level) { $ends = 1; }   # the next version / section starts
+            if ($ends) {
+                $FLAGnotes  = 0;
+                $steps_done = 1 if @schema_steps;
+            }
+        }
 
         if ($FLAGnotes && length($step) > 1 && $step !~ /^\s*$/ && $step !~ /^\s*\#+\s/) {
             $step =~ s/^\s*[-*]\s*//;
@@ -500,7 +534,10 @@ foreach my $file (@target_files) {
             }
         }
 
-        $FLAGnotes = 1 if ($line =~ /^\s*\#\#+\s*(?:Notes|Method)\b/ && !@schema_steps);
+        if ($line =~ /^\s*(\#\#+)\s*(?:Notes|Method)\b/ && !@schema_steps && !$steps_done) {
+            $FLAGnotes   = 1;
+            $notes_level = length($1);
+        }
 
         $line =~ s/^### /## /;
 
@@ -832,12 +869,20 @@ $rating_json  "recipeCuisine": "global",
     print "Processed & Saved: $outfile\n";
 }
 
+if (@recipe_warnings) {
+    print "\n== Ingredient table check: " . scalar(@recipe_warnings) . " problem(s) ==\n";
+    print "  $_\n" for @recipe_warnings;
+    print "  (run with --strict to make these stop the build)\n" unless $STRICT;
+}
+
 if (%missing_components) {
     print "\n== Icon slugs not found in _data/components.yaml ==\n";
     foreach my $k (sort keys %missing_components) {
         print "  $k   (" . join(", ", sort keys %{ $missing_components{$k} }) . ")\n";
     }
 }
+
+exit 1 if ($STRICT && @recipe_warnings);
 
 exit;
 
@@ -945,6 +990,39 @@ sub convert {
 
 # Tidy the Amount cell of an ingredient row so the scaler can read it:
 #   3/4 oz, 1 1/2 oz  -> 0.75 oz, 1.5 oz      0.75oz -> 0.75 oz      1-2 dashes -> 1 to 2 dashes
+# Checks one ingredient row (called for every table row that is not a header)
+sub check_ingredient_row {
+    my ($file, $amount, $ingredient) = @_;
+    $amount     =~ s/^\s+|\s+$//g;
+    $ingredient =~ s/^\s+|\s+$//g;
+    $amount     =~ s/<[^>]*>//g;
+
+    if ($amount eq '' && $ingredient eq '') { return; }     # a spare blank row
+    if ($ingredient eq '') {
+        push @recipe_warnings, "$file: amount '$amount' has no ingredient name";
+        return;
+    }
+    if ($amount eq '') {
+        push @recipe_warnings, "$file: '$ingredient' has no amount";
+        return;
+    }
+    if ($amount =~ /^(\d*\.?\d+)(?: to (\d*\.?\d+))?(?: (.+))?$/) {
+        my ($lo, $hi, $unit) = ($1, $2, $3);
+        push @recipe_warnings, "$file: '$ingredient' has an amount of zero ('$amount')" if $lo == 0 && !defined $hi;
+        push @recipe_warnings, "$file: '$ingredient' range '$amount' should go from low to high" if defined $hi && $lo >= $hi;
+        if (defined $unit) {
+            my $u = lc($unit);
+            if ($u eq 'oz.') {
+                push @recipe_warnings, "$file: '$ingredient' unit 'oz.' should be 'oz'";
+            } elsif (!$KNOWN_UNIT{$u}) {
+                push @recipe_warnings, "$file: '$ingredient' has an unknown unit '$unit' (amount '$amount')";
+            }
+        }
+        return;
+    }
+    push @recipe_warnings, "$file: '$ingredient' amount '$amount' is not a number with a unit (examples: 0.75 oz, 2 dashes, 1 to 2 dashes)";
+}
+
 sub normalize_amount_cell {
     my ($line) = @_;
     return $line unless $line =~ /^\|([^\|]*)\|/;

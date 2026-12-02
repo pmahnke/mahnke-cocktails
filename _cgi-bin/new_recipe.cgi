@@ -118,6 +118,49 @@ print <<'HTML';
 <div class="grid-container">
 HTML
 
+# Ingredient amount helpers (the same rules that add_2x.pl checks when it builds the site)
+my %KNOWN_UNIT = map { $_ => 1 } (
+    'oz', 'ml', 'g', 'gram', 'grams', 'dash', 'dashes', 'whole', 'cup', 'cups',
+    'barspoon', 'barspoons', 'leaf', 'leaves', 'pinch', 'swath', 'swaths',
+    'teaspoon', 'teaspoons', 'tsp', 'tablespoon', 'tablespoons', 'tbsp', 'rinse',
+    'slice', 'slices', 'drop', 'drops', 'stick', 'sticks', 'scoop', 'scoops',
+    'part', 'parts', 'half', 'wedge', 'wedges', 'pound', 'cube', 'cubes',
+    'splash', 'tea bags', 'sprig', 'sprigs',
+);
+
+# Tidy the usual typing shortcuts: 3/4 oz -> 0.75 oz, 1-2 dashes -> 1 to 2 dashes, 2oz -> 2 oz, oz. -> oz
+sub fix_amount {
+    my ($a) = @_;
+    $a =~ s/^\s+|\s+$//g;
+    if ($a =~ /^(?:(\d+)\s+)?(\d+)\s*\/\s*(\d+)(?=\s|$)(.*)$/ && $3) {
+        my ($whole, $n, $d, $rest) = ($1 // 0, $2, $3, $4);
+        my $v = sprintf('%.4f', $whole + $n / $d);
+        $v =~ s/0+$//; $v =~ s/\.$//;
+        $a = "$v$rest";
+    }
+    $a =~ s/^(\d+(?:\.\d+)?)(?=[A-Za-z])/$1 /;
+    $a =~ s/^(\d+(?:\.\d+)?)\s*[-\x{2013}]\s*(\d+(?:\.\d+)?)(?=\s)/$1 to $2/;
+    $a =~ s/\b(oz)\.$/$1/i;
+    return $a;
+}
+
+# Returns a list of problems with one ingredient row (empty list = fine)
+sub check_amount {
+    my ($amount, $ingredient) = @_;
+    return () if $amount eq '' && $ingredient eq '';
+    return ("amount '$amount' has no ingredient name (use: amount, ingredient, brand)") if $ingredient eq '';
+    return ("'$ingredient' has no amount") if $amount eq '';
+    if ($amount =~ /^(\d*\.?\d+)(?: to (\d*\.?\d+))?(?: (.+))?$/) {
+        my ($lo, $hi, $unit) = ($1, $2, $3);
+        my @p;
+        push @p, "'$ingredient' has an amount of zero" if $lo == 0 && !defined $hi;
+        push @p, "'$ingredient' range '$amount' should go from low to high" if defined $hi && $lo >= $hi;
+        push @p, "'$ingredient' has an unknown unit '$unit'" if defined $unit && !$KNOWN_UNIT{lc $unit};
+        return @p;
+    }
+    return ("'$ingredient' amount '$amount' should be a number and a unit, like 0.75 oz or 2 dashes");
+}
+
 # Process Form Submission
 if ($q->param('submit_recipe')) {
     my $author      = $q->param('author') // '';
@@ -198,12 +241,19 @@ if ($q->param('submit_recipe')) {
     my $ingredients_input = $q->param('ingredients') // '';
     my @ing_lines = split /\r?\n/, $ingredients_input;
     my $ing_table = "| Amount | Ingredient | Brand |\n| -----: | ---------- | ----- |\n";
+    my (@amount_fixed, @amount_problems);
     
     foreach my $line (@ing_lines) {
         next if $line =~ /^\s*$/;
         my ($amt, $ing, $brand) = split /\s*,\s*/, $line, 3;
         $amt //= ''; $ing //= ''; $brand //= '';
         s/^\s+|\s+$//g for ($amt, $ing, $brand);
+
+        my $fixed = fix_amount($amt);
+        push @amount_fixed, "$amt \x{2192} $fixed ($ing)" if $fixed ne $amt;
+        $amt = $fixed;
+        push @amount_problems, check_amount($amt, $ing);
+
         $ing_table .= "| $amt | $ing | $brand |\n";
     }
 
@@ -246,6 +296,21 @@ MARKDOWN
 
     # Escape HTML special chars in textarea to avoid markup corruption
     my $safe_markdown = $q->escapeHTML($markdown);
+
+    if (@amount_fixed || @amount_problems) {
+        print "<div class='result-box' style='border-color:#d98c00'>";
+        if (@amount_problems) {
+            print "<h3>Please check these ingredient amounts</h3><ul>";
+            print "<li>" . $q->escapeHTML($_) . "</li>" for @amount_problems;
+            print "</ul><p class='copy-hint'>The recipe is generated below anyway. The site build will report the same things.</p>";
+        }
+        if (@amount_fixed) {
+            print "<h3>Tidied automatically</h3><ul>";
+            print "<li>" . $q->escapeHTML($_) . "</li>" for @amount_fixed;
+            print "</ul>";
+        }
+        print "</div>";
+    }
 
     print "<div class='result-box'>";
     print "<h3>Generated Markdown</h3>";

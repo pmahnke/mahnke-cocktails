@@ -21,9 +21,9 @@ date: 2025-08-11
 |  Amount | Ingredient              | Brand                                         |
 | ------: | ----------------------- | --------------------------------------------- |
 |  1.5 oz | Apple Brandy            | Laird’s Straight Apple Brandy Bottled in Bond |
-| 0.5 oz. | Fresh Orange Juice      |
-| 0.5 oz. | Fresh Lemon Juice       |
-| 0.5 oz. | Pure Maple Syrup (Dark) |
+| 0.5 oz | Fresh Orange Juice      |
+| 0.5 oz | Fresh Lemon Juice       |
+| 0.5 oz | Pure Maple Syrup (Dark) |
 
 ## Notes
 
