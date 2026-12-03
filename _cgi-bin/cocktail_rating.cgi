@@ -27,6 +27,9 @@ use CGI::Lite;
 use FindBin qw($Bin);
 use Fcntl qw(:flock);
 
+# New ratings files are group-writable (664), so the site owner can still edit and commit them
+umask(0002);
+
 # The only people allowed to rate (matched case-insensitively, saved as written here)
 my @PEOPLE = qw(John Peter Owen);
 my %PERSON = map { lc($_) => $_ } @PEOPLE;
