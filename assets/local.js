@@ -79,6 +79,24 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // Record a "shared" row in the feedback sheet (recipe + action only). Failures are ignored:
+  // sharing must never break because the sheet is unreachable.
+  function logShare() {
+    try {
+      if (typeof FEEDBACK_ENDPOINT === "undefined" || !FEEDBACK_ENDPOINT || !widget) return;
+      const params = new URLSearchParams();
+      params.append("recipe", widget.getAttribute("data-recipe") || "");
+      params.append("action", "shared");
+      fetch(FEEDBACK_ENDPOINT, {
+        method: "POST",
+        mode: "no-cors",
+        keepalive: true,
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: params.toString(),
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
   // Web Share API with resilient clipboard and legacy fallbacks
   if (btnShare) {
     btnShare.addEventListener("click", async function (e) {
@@ -90,6 +108,7 @@ document.addEventListener("DOMContentLoaded", function () {
       };
 
       const indicateCopied = () => {
+        logShare();
         const origText = btnShare.textContent;
         btnShare.textContent = "✓ Copied!";
         setTimeout(() => {
@@ -101,6 +120,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (navigator.share && navigator.canShare && navigator.canShare(shareData)) {
         try {
           await navigator.share(shareData);
+          logShare();
           return;
         } catch (err) {
           if (err.name === "AbortError") return; // User closed sheet
