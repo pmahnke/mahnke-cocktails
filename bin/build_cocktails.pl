@@ -68,6 +68,11 @@ if ($opt{pull}) {
 }
 
 if ($opt{site}) {
+    # The social/Pinterest PNGs are written straight into the live site folder (Jekyll is told
+    # to leave them alone: keep_files in _config.yml), not into the repo for Jekyll to copy.
+    $ENV{'BARSPOON_SOCIAL_DIR'}    = "$PUBLIC_WWW/assets/images/social";
+    $ENV{'BARSPOON_PINTEREST_DIR'} = "$PUBLIC_WWW/assets/images/pinterest";
+
     step("Running add_2x.pl (recipes, SVGs, social images)");
     run($^X, 'add_2x.pl');
 

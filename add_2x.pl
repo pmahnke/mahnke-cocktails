@@ -20,6 +20,7 @@ use YAML::XS qw(LoadFile Load);
 use Mojo::DOM;
 use File::Spec;
 use File::Basename qw(basename);
+use File::Path ();
 use Cwd qw(getcwd);
 
 my $rootdir = getcwd();
@@ -704,8 +705,11 @@ $rating_json  "recipeCuisine": "global",
             $out_img =~ s/\.svg$/_dynamic.svg/i unless $out_img =~ /_dynamic\.svg$/i;
             my $svg_out_path = $rootdir . "/assets/images/" . $out_img;
 
-            my $social_dir    = $rootdir . "/assets/images/social";
-            my $pinterest_dir = $rootdir . "/assets/images/pinterest";
+            # The social and Pinterest PNGs are build output, not site source. On the server,
+            # bin/build_cocktails.pl points these at the live site folder so Jekyll never has to
+            # copy 350 MB of them; elsewhere they go in assets/images/ (and Jekyll skips them).
+            my $social_dir    = $ENV{'BARSPOON_SOCIAL_DIR'}    || $rootdir . "/assets/images/social";
+            my $pinterest_dir = $ENV{'BARSPOON_PINTEREST_DIR'} || $rootdir . "/assets/images/pinterest";
             my $landscape_out = "$social_dir/${slug}_landscape.png";
             my $pinterest_out = "$pinterest_dir/${slug}_pin.png";
 
@@ -800,8 +804,8 @@ $rating_json  "recipeCuisine": "global",
                 # -------------------------------------------------------------
                 # Generate Raster Social PNGs (Excluded from Git)
                 # -------------------------------------------------------------
-                mkdir $social_dir unless -d $social_dir;
-                mkdir $pinterest_dir unless -d $pinterest_dir;
+                File::Path::make_path($social_dir)    unless -d $social_dir;
+                File::Path::make_path($pinterest_dir) unless -d $pinterest_dir;
 
                 my $display_title = $recipe_title;
                 if (!$display_title) {
