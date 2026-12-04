@@ -20,8 +20,18 @@
     btn.textContent = 'Refresh';
     btn.style.cssText = 'margin-left:.5rem;padding:.25rem .9rem;cursor:pointer;';
     btn.addEventListener('click', function () {
+      btn.disabled = true;
+      btn.textContent = 'Refreshing\u2026';
       refreshing = true;
-      worker.postMessage({ type: 'SKIP_WAITING' });
+      // Ask the worker that is waiting right now: the one this banner was made for may have been
+      // replaced by a newer build since, and a replaced worker ignores messages.
+      navigator.serviceWorker.getRegistration().then(function (reg) {
+        var w = reg && reg.waiting;
+        if (w) w.postMessage({ type: 'SKIP_WAITING' });
+        else window.location.reload();                       // already switched over: just load the new page
+      }).catch(function () { window.location.reload(); });
+      // If nothing has switched over after a few seconds, reload anyway (it picks the newest up next time)
+      setTimeout(function () { window.location.reload(); }, 4000);
     });
     bar.appendChild(btn);
     document.body.appendChild(bar);

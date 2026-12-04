@@ -516,6 +516,23 @@ table td:last-child {
   }
 }
 
+/* Phones in portrait: the sidebar icons stay hidden, but the cocktail itself sits, centred, after the
+   categories line. Hidden on wider screens (the sidebar has it). */
+.icon-hero-mobile {
+  display: none;
+}
+
+@media (max-width: 649px) {
+  .icon-hero-mobile {
+    display: block;
+    width: 150px;
+    height: auto;
+    max-height: 140px;
+    object-fit: contain;
+    margin: .25rem auto;
+  }
+}
+
 /* ==========================================================================
    7. Star Ratings
    ========================================================================== */

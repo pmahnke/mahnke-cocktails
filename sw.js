@@ -154,7 +154,7 @@ async function searchOrOffline(req, url) {
 async function indexStrategy(event, req) {
   const cache = await caches.open(PAGE_CACHE);
   const cached = (await cache.match(req)) || (await caches.match(req, { ignoreSearch: true }));
-  const refresh = fetch(req).then(async function (res) {
+  const refresh = fetch(req, { cache: 'no-cache' }).then(async function (res) {      // ask the server, whatever Apache's max-age says
     if (res.ok) await cache.put(req, res.clone());
     return res;
   }).catch(function () { return null; });
@@ -165,7 +165,7 @@ async function indexStrategy(event, req) {
 async function staleWhileRevalidate(event, req) {
   const cache = await caches.open(PAGE_CACHE);
   const cached = (await cache.match(req)) || (await caches.match(req));   // the shell copy counts too
-  const refresh = fetch(req).then(async function (res) {
+  const refresh = fetch(req, { cache: 'no-cache' }).then(async function (res) {
     if (res.ok) await cache.put(req, (await cleanCopy(res)).clone());
     return res;
   }).catch(function () { return null; });

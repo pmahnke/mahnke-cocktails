@@ -13,6 +13,10 @@ layout: default
 
     {%- include recipe_taxonomy.html -%}
 
+    {%- if page.image -%}
+      <img src="{{ page.image | relative_url }}" alt="{{ page.title }}" class="icon-hero-mobile no-print" width="100" height="100" loading="eager">
+    {%- endif -%}
+
     {%- if page.excerpt -%}
       {{ page.excerpt | markdownify }}
       {%- if page.style -%}

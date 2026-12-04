@@ -167,6 +167,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await pg.evaluate(() => navigator.serviceWorker.getRegistration().then(r => r.update()));
   await pg.waitForSelector('#pwa-update', { timeout: 15000 });
   check('update banner appears after a new build', true);
+  // a second build lands before the person taps Refresh: the worker the banner was made for is replaced
+  state.version = '20261205093000'; state.ts = '1796100500';
+  await pg.evaluate(() => navigator.serviceWorker.getRegistration().then(r => r.update()));
+  await sleep(2000);
   await Promise.all([pg.waitForEvent('load'), pg.click('#pwa-update button')]);
   await pg.waitForFunction(v => navigator.serviceWorker.controller && navigator.serviceWorker.controller.scriptURL.includes('sw.js'), state.version);
   const names = await pg.evaluate(() => caches.keys());
