@@ -257,7 +257,29 @@ my %KNOWN_UNIT = map { $_ => 1 } (
     'slice', 'slices', 'drop', 'drops', 'stick', 'sticks', 'scoop', 'scoops',
     'part', 'parts', 'half', 'wedge', 'wedges', 'pound', 'cube', 'cubes',
     'splash', 'tea bags', 'sprig', 'sprigs',
+    # counted things: the scaler just multiplies the number, so any of these are fine
+    'strip', 'strips', 'pod', 'pods', 'bottle', 'bottles', 'coin', 'coins', 'spray', 'sprays',
+    'berry', 'berries', 'float', 'small', 'medium', 'large', 'small scoop', 'large scoop',
+    'cup', 'pinches', 'splashes', 'tea bag', 'pounds',
 );
+
+# --- unit forms ---
+# Countable units: "1 slice" but "1 1/2 slices", "2 slices". Written either way in a recipe,
+# the scaled amounts use the right one. (dash, barspoon, swath, teaspoon and tablespoon are
+# handled in convert() itself.)
+my %UNIT_FORMS;
+foreach my $pair (
+    ['cup', 'cups'], ['leaf', 'leaves'], ['slice', 'slices'], ['drop', 'drops'], ['stick', 'sticks'],
+    ['scoop', 'scoops'], ['small scoop', 'small scoops'], ['large scoop', 'large scoops'],
+    ['part', 'parts'], ['wedge', 'wedges'], ['cube', 'cubes'], ['sprig', 'sprigs'],
+    ['strip', 'strips'], ['pod', 'pods'], ['bottle', 'bottles'], ['coin', 'coins'],
+    ['spray', 'sprays'], ['berry', 'berries'], ['pinch', 'pinches'], ['splash', 'splashes'],
+    ['tea bag', 'tea bags'], ['pound', 'pounds'], ['gram', 'grams'],
+) {
+    $UNIT_FORMS{$pair->[0]} = $pair;
+    $UNIT_FORMS{$pair->[1]} = $pair;
+}
+# --- end unit forms ---
 
 # Collect target files: either CLI-specified recipes or all recipes in recipe/
 my @target_files;
@@ -975,6 +997,14 @@ sub convert {
     elsif ($meas =~ /swath/)      { $meas = $is_one ? "swath"      : "swathes"; }
     elsif ($meas =~ /teaspoon/)   { $meas = $is_one ? "teaspoon"   : "teaspoons"; }
     elsif ($meas =~ /tablespoon/) { $meas = $is_one ? "tablespoon" : "tablespoons"; }
+    else {
+        (my $unit = lc $meas) =~ s/^\s+|\s+$//g;
+        my $forms = $UNIT_FORMS{$unit};
+        if ($forms) {
+            my $want = $is_one ? $forms->[0] : $forms->[1];
+            $meas = $want;                              # also tidies capitals and stray spaces: "Slices " -> "slices"
+        }
+    }
 
     $minml = nearest(1, $minml) if ($minml);
     $maxml = nearest(1, $maxml) if ($maxml);
@@ -994,7 +1024,8 @@ sub convert {
 
 # Tidy the Amount cell of an ingredient row so the scaler can read it:
 #   3/4 oz, 1 1/2 oz  -> 0.75 oz, 1.5 oz      0.75oz -> 0.75 oz      1-2 dashes -> 1 to 2 dashes
-# Checks one ingredient row (called for every table row that is not a header)
+# Checks one ingredient row (called for every table row that is not a header).
+# The warnings only catch typos: the scaler multiplies the number whatever the unit is.
 sub check_ingredient_row {
     my ($file, $amount, $ingredient) = @_;
     $amount     =~ s/^\s+|\s+$//g;
@@ -1003,6 +1034,9 @@ sub check_ingredient_row {
 
     if ($amount eq '' && $ingredient eq '') { return; }     # a spare blank row
     if ($ingredient eq '') {
+        # "1 egg white" with nothing in the Ingredient column is fine: the name is in the amount.
+        # Only a bare number or a measure (1, 0.75 oz) with no name is a mistake.
+        return if $amount =~ /^(?:\d*\.?\d+)(?: to \d*\.?\d+)? (?!(?:oz|ml|dash|dashes|barspoons?|tsp|tbsp|teaspoons?|tablespoons?|g|cups?)\b)\S+/i;
         push @recipe_warnings, "$file: amount '$amount' has no ingredient name";
         return;
     }
