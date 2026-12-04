@@ -30,7 +30,7 @@ date: 2026-11-01
 | 1 oz | pineapple juice |  |
 | 1 oz | fresh lemon juice |  |
 | 1 egg white |  |  |
-| 9 drops rose water |  |  |
+| 9 drops | rose water |  |
 
 ## Notes
 

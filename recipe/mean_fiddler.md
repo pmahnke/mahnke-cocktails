@@ -25,7 +25,7 @@ date: 2026-03-07
 |       1 oz | Irish Whiskey                                       | Redbreast 12 year          |
 |     0.5 oz | Single Malt Scotch                                  | Laphroaig 10 year          |
 |    0.75 oz | Sweet Vermouth                                      | Cocchi Vermouth di Torino  |
-|    0.75 ox | Green Chartreuse                                    | Green Chartreuse           |
+|    0.75 oz | Green Chartreuse                                    | Green Chartreuse           |
 |     0.5 oz | Amaro                                               | Campari                    |
 |   2 dashes | Bitters                                             | Angostura Aromatic Bitters |
 | 1 barspoon | [Cinnamon Syrup]({%link recipe/cinnamon_syrup.md%}) |

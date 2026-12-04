@@ -21,7 +21,7 @@ date: 2025-07-31
 | ---------------: | ----------------- |
 |           750 ml | Demerara Rum      |
 |          1 whole | Vanilla Bean      |
-| 1 (3-inch) slice | Orange Peel       |
+| 1 slice | Orange Peel (3-inches)       |
 |          1 whole | Cinnamon Stick    |
 |          2 whole | Allspice Berries  |
 |          4 whole | Cloves            |
@@ -33,4 +33,4 @@ date: 2025-07-31
 
 1. Add all the ingredients to a wide-mouthed, airtight container and seal. 
 1. Let stand for two days and taste. If you want a bit more flavor, leave it be for a third day. 
-1. Strain the spices out and rebottle the liquid.
+1. Strain the spices out and re-bottle the liquid.

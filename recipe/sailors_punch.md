@@ -26,7 +26,7 @@ date: 2025-08-11
 |     6 oz | [Spiced Syrup]({%link recipe/spiced_syrup.md%})               |
 | 20 whole | Dry Bay Leaves                                            |
 |    10 oz | Fresh Lime Juice                                          |
-| 8 1/2 oz | [Semi-rich Simple Syrup]({%link recipe/simple_syrup.md%}) |
+| 8.5 oz | [Semi-rich Simple Syrup]({%link recipe/simple_syrup.md%}) |
 
 ## Notes
 
