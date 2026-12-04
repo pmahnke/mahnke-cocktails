@@ -41,48 +41,36 @@ sub recipe_url {
     return ("/recipe/$name/", 0);
 }
 
-sub as_list {
-    my ($v) = @_;
-    return ref $v eq 'ARRAY' ? @$v : (defined $v && length $v ? ($v) : ());
-}
-
 sub stars_of {
     my ($r) = @_;
     my $s = _meta_str($r->{meta}{stars});
     return $s =~ /^\d(?:\.\d+)?$/ ? $s + 0 : 0;
 }
 
-# one recipe = two table rows: name / spirits / stars, then a line of text
+# one recipe = two table rows: name and stars, then the short description
 sub recipe_row {
     my ($r, $q, $snip, $title, $href) = @_;
     my $m = $r->{meta};
 
-    my @spirits = as_list($m->{base_spirits});
-    @spirits = as_list($m->{categories}) unless @spirits;
-    my $spirits_html = search_highlight(join(', ', @spirits), $q);
-
     my $stars = stars_of($r);
     my $stars_text = $stars ? "$stars &#9733;" : '';
 
-    # a short description; if the words matched elsewhere, show where
     my $desc = _clean_text(_meta_str($m->{description}));
-    if (!length $desc) {
+    if (!length $desc) {                        # no description: the start of the excerpt
         $desc = _clean_text(_meta_str($m->{excerpt}));
         $desc = substr($desc, 0, 220) . "\x{2026}" if length($desc) > 220;
     }
     my $line = search_highlight($desc, $q);
-    $line .= qq(<br><span class="search-match">$snip</span>) if $line !~ /<mark>/ && length $snip;
 
     return qq(
          <tr class="home_table">
            <th class="home_title"><a href="$href">$title</a></th>
-           <td class="home_spirits">$spirits_html</td>
            <td class="home_stars">
                <div class="star-rating" style="--rating: $stars;" aria-label="Rating: $stars out of 5 stars">$stars_text</div>
            </td>
          </tr>
          <tr>
-           <td colspan="3"><p class="text-sm text-gray-500">$line</p></td>
+           <td colspan="2"><p class="text-sm text-gray-500">$line</p></td>
          </tr>
     );
 }
