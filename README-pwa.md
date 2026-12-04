@@ -1,0 +1,29 @@
+# The Barspoon web app (PWA)
+
+thebarspoon.com can be installed as an app (Android/Chrome: "Install app"; iPhone/iPad Safari: Share → "Add to Home Screen").
+Once installed, recipes you've opened, and every recipe page (saved quietly in the background), work offline.
+
+## What it does
+- Shell (css, scripts, logo, offline page) is saved at install and replaced on every Jekyll build.
+- Recipe pages: shown instantly from the saved copy, refreshed from the network in the background.
+- Home page: network first (4 s), saved copy if offline.
+- Recipe images: saved as you view them (max 800, refreshed weekly).
+- Never saved: `/cgi-bin/` (search, ratings), social and pinterest images. Offline search/ratings show the offline page, which lists saved recipes.
+- New build => new `sw.js` => installed apps show an "update available" banner with a Refresh button.
+
+## Files
+`manifest.webmanifest`, `sw.js` (Liquid-generated), `assets/pwa.js`, `offline.html`, `assets/icons/*`, plus edits in `_includes/head.html`, `header.html`, `footer.html`.
+
+## Switching it off
+Put `pwa: false` in `_config.yml` and rebuild. The page tags disappear and `sw.js` becomes a kill switch: installed copies unregister themselves and delete their caches the next time they check.
+
+## Testing
+- Service workers need https or localhost. `http://thebarspoon.local:8080` will NOT register one. Use `http://localhost:8080`, or test on the live site.
+- Automated browser test (Chromium via Playwright, uses a stand-in site, no server needed):
+  `ROOT=$PWD node test/pwa/run.js`
+- Real check: Chrome DevTools → Application → Manifest / Service Workers; tick "Offline" and reload a recipe.
+
+## Deploy checklist
+1. Commit and push, then the usual server pull + build.
+2. Apache must serve `.webmanifest` as `application/manifest+json` (add `AddType application/manifest+json .webmanifest` if not) and `sw.js` as JavaScript; don't give `sw.js` a long cache lifetime.
+3. `curl -sI https://thebarspoon.com/sw.js https://thebarspoon.com/manifest.webmanifest` to check.

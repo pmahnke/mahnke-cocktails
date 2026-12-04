@@ -28,28 +28,38 @@ document.addEventListener("DOMContentLoaded", function () {
      ========================================================================== */
   const wakeLockBtn = document.getElementById("toggleWakeLock");
   let wakeLock = null;
+  let wantAwake = false; // what the person asked for; the browser drops the lock whenever the page is hidden
+
+  async function acquireWakeLock() {
+    try {
+      wakeLock = await navigator.wakeLock.request("screen");
+      wakeLockBtn.textContent = "Keep Awake: ON";
+      wakeLockBtn.classList.add("active");
+      wakeLock.addEventListener("release", () => {
+        wakeLock = null;
+        wakeLockBtn.textContent = "Stop Sleep";
+        wakeLockBtn.classList.remove("active");
+      });
+    } catch (err) {
+      console.warn("Wake Lock error:", err);
+    }
+  }
 
   if (wakeLockBtn && "wakeLock" in navigator) {
     wakeLockBtn.addEventListener("click", async function (e) {
       e.preventDefault();
       if (!wakeLock) {
-        try {
-          wakeLock = await navigator.wakeLock.request("screen");
-          wakeLockBtn.textContent = "Keep Awake: ON";
-          wakeLockBtn.classList.add("active");
-
-          wakeLock.addEventListener("release", () => {
-            wakeLock = null;
-            wakeLockBtn.textContent = "Stop Sleep";
-            wakeLockBtn.classList.remove("active");
-          });
-        } catch (err) {
-          console.warn("Wake Lock error:", err);
-        }
+        wantAwake = true;
+        await acquireWakeLock();
       } else {
+        wantAwake = false;
         await wakeLock.release();
         wakeLock = null;
       }
+    });
+    // Installed app: you switch away to reply to a message, then come back to the recipe. Take the lock again.
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible" && wantAwake && !wakeLock) acquireWakeLock();
     });
   } else if (wakeLockBtn) {
     // Hide or disable if browser doesn't support the API

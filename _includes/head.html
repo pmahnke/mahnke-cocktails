@@ -77,7 +77,20 @@
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="{{ '/assets/images/favicon.png' | relative_url }}">
-  <link rel="apple-touch-icon" href="{{ '/assets/images/favicon.png' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/icons/apple-touch-icon.png' | relative_url }}">
+
+  {%- unless site.pwa == false %}
+  <!-- Installable web app (see sw.js, assets/pwa.js, README-pwa.md) -->
+  <link rel="manifest" href="{{ '/manifest.webmanifest' | relative_url }}">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Barspoon">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  {%- endunless %}
+  {%- if page.noindex %}
+  <meta name="robots" content="noindex, follow">
+  {%- endif %}
 
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?{{ site.time | date: '%s' }}">
 

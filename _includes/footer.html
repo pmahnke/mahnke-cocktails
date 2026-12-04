@@ -5,3 +5,6 @@
     </div><!-- /div full -->
 </div><!-- /grid container-->
 <script src="{{ '/assets/local.js' | relative_url }}?{{ site.time | date: '%s' }}"></script>
+{%- unless site.pwa == false %}
+<script src="{{ '/assets/pwa.js' | relative_url }}?{{ site.time | date: '%s' }}" defer></script>
+{%- endunless %}

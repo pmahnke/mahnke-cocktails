@@ -1,0 +1,61 @@
+---
+layout: default
+title: "You're offline"
+permalink: /offline/
+sitemap: false
+noindex: true
+excerpt: "The Barspoon works offline for the recipes saved on this device."
+---
+
+<div class="grid-container two-thirds">
+  <div>
+    <h2>You're offline</h2>
+    <p>This page isn't saved on your device. The recipes you've opened or that have been saved are still available below.</p>
+    <p><a href="{{ '/' | relative_url }}">Home page</a> | <a href="{{ '/all_cocktails/' | relative_url }}">All cocktails</a></p>
+
+    <h3>Saved recipes</h3>
+    <p><input type="search" id="offline-filter" placeholder="Filter saved recipes" aria-label="Filter saved recipes" style="width:100%;max-width:24rem;"></p>
+    <p id="offline-count" class="text-sm"></p>
+    <ul id="offline-list" style="list-style:none;padding-left:0;"></ul>
+  </div>
+  <div></div>
+</div>
+
+<script>
+(function () {
+  var list = document.getElementById('offline-list');
+  var count = document.getElementById('offline-count');
+  var filter = document.getElementById('offline-filter');
+  var recipes = [];
+
+  function pretty(slug) {
+    return decodeURIComponent(slug).replace(/[_-]+/g, ' ').replace(/\b[a-z]/g, function (c) { return c.toUpperCase(); });
+  }
+  function render() {
+    var q = filter.value.trim().toLowerCase();
+    var shown = recipes.filter(function (r) { return !q || r.title.toLowerCase().indexOf(q) >= 0; });
+    list.textContent = '';
+    shown.forEach(function (r) {
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = r.path; a.textContent = r.title;
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+    count.textContent = recipes.length
+      ? shown.length + ' of ' + recipes.length + ' saved recipes'
+      : 'No recipes are saved on this device yet. Open a few while you are online and they will appear here.';
+  }
+  if (!('caches' in window)) { render(); return; }
+  caches.open('barspoon-pages-v1').then(function (cache) { return cache.keys(); }).then(function (keys) {
+    var seen = {};
+    keys.forEach(function (req) {
+      var m = new URL(req.url).pathname.match(/^\/recipe\/([^/]+)\/$/);
+      if (m && !seen[m[1]]) { seen[m[1]] = 1; recipes.push({ path: '/recipe/' + m[1] + '/', title: pretty(m[1]) }); }
+    });
+    recipes.sort(function (a, b) { return a.title < b.title ? -1 : 1; });
+    render();
+  }).catch(render);
+  filter.addEventListener('input', render);
+})();
+</script>
