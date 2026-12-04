@@ -15,7 +15,7 @@ function liquid(src, o) {
   src = src.replace(/\{%-?\s*if site\.pwa == false\s*-?%\}([\s\S]*?)\{%-?\s*else\s*-?%\}([\s\S]*?)\{%-?\s*endif\s*-?%\}/,
                     (_, on, off) => o.pwaOff ? on : off);
   src = src.replace(/\{\{\s*site\.time \| date: "%Y%m%d%H%M%S"\s*\}\}/g, o.version);
-  src = src.replace(/\{\{\s*site\.time \| date: "%s"\s*\}\}/g, o.ts);
+  src = src.replace(/\{\{\s*site\.time \| date: ["']%s["']\s*\}\}/g, o.ts);
   src = src.replace(/\{\{\s*['"]([^'"]*)['"]\s*\|\s*relative_url\s*\}\}/g, '$1');
   const left = src.match(/\{\{|\{%/);
   if (left) throw new Error('unrendered Liquid left in file: ' + src.slice(left.index, left.index + 60));
@@ -25,6 +25,12 @@ function liquid(src, o) {
 // --- the stand-in site ------------------------------------------------------------------
 const state = { version: '20261204100000', ts: '1796000000', pwaOff: false, hits: {} };
 const SLUGS = ['gin_a', 'gin_b', 'rye_c', 'rum_d', 'vodka_e', 'tequila_f', 'whisky_g', 'brandy_h', 'sour_i', 'fizz_j', 'punch_k', 'flip_l'];
+const INDEX = [
+  { u: '/recipe/gin_a/', t: 'Gin A', s: 4.5, d: 'A bright gin sour with lime.', x: '', g: 'sour Gin', b: 'Ingredients Gin Fresh Lime Juice Simple Syrup' },
+  { u: '/recipe/gin_b/', t: 'Gin B', s: 3, d: '', x: 'A long drink of gin and tonic water with a twist of citrus that goes on for quite a while so it is cut short at some point in the sentence, because the excerpt is only shown up to two hundred and twenty characters in the results list, no more.', g: 'highball Gin', b: 'Ingredients Gin Tonic' },
+  { u: '/recipe/rye_c/', t: 'Rye C', s: 5, d: 'Stirred and strong.', x: '', g: 'stirred Rye Whiskey', b: 'Ingredients Rye Whiskey Sweet Vermouth Angostura Bitters' },
+  { u: '/recipe/rum_d/', t: 'Rum D', s: 0, d: 'Caf\u00e9 style rum drink with gin as a splash.', x: '', g: 'tiki Rum', b: 'Ingredients Rum Coffee Liqueur' }
+].concat(Array.from({ length: 30 }, (_, i) => ({ u: '/recipe/fizz_' + i + '/', t: 'Fizz ' + i, s: 0, d: 'A fizz with gin.', x: '', g: 'fizz Gin', b: 'Ingredients Gin Soda' })));
 const SCRIPT = () => state.pwaOff ? '' : `<script src="/assets/pwa.js?${state.ts}" defer></script>`;
 const page = (title, body) => `<!doctype html><html><head><meta charset="utf-8"><title>${title}</title>` +
   `<link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/assets/css/style.css?${state.ts}"></head>` +
@@ -33,6 +39,9 @@ const page = (title, body) => `<!doctype html><html><head><meta charset="utf-8">
 function route(p) {
   if (p === '/sw.js') return ['application/javascript', liquid(read('sw.js'), state)];
   if (p === '/assets/pwa.js') return ['application/javascript', read('assets/pwa.js')];
+  if (p === '/offline-search/') return ['text/html', page('Search the recipes', liquid(read('offline-search.html'), state))];
+  if (p === '/assets/offline-search.js') return ['application/javascript', read('assets/offline-search.js')];
+  if (p === '/search-index.json') return ['application/json', JSON.stringify(INDEX)];
   if (p === '/offline/') return ['text/html', page('offline', liquid(read('offline.html'), state))];
   if (p === '/manifest.webmanifest') return ['application/manifest+json', read('manifest.webmanifest')];
   if (p.startsWith('/assets/icons/')) return ['image/png', readBin('assets/icons/icon-192.png')];
@@ -118,8 +127,32 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   check('...with readable names', (await pg.$$eval('#offline-list a', l => l.map(a => a.textContent))).includes('Gin A'));
   await pg.fill('#offline-filter', 'gin');
   check('...and a working filter', (await pg.$$eval('#offline-list li', l => l.length)) === 2);
+  r = await pg.goto(base() + '/all_cocktails/');
+  check('a page saved only in the shell opens offline', (await pg.textContent('h1')) === 'All');
   await pg.goto(base() + '/cgi-bin/cocktail_search.cgi?a=search&q=gin');
-  check('search offline shows the offline page', (await pg.textContent('h2')) === "You're offline");
+  check('a search with no signal lands on the offline search page', pg.url().indexOf('/offline-search/?q=gin') > 0, pg.url());
+  await pg.waitForFunction(() => document.querySelectorAll('#os-results tr.home_table').length > 0);
+  check('...which shows results for the saved list', (await pg.textContent('#os-status')).startsWith('33 recipes'), await pg.textContent('#os-status'));
+  check('...best first (title match, then stars)', (await pg.$$eval('#os-results tr.home_table a', l => l.slice(0, 2).map(a => a.textContent))).join() === 'Gin A,Gin B');
+  check('...25 to a page, with Show more', (await pg.$$eval('#os-results tr.home_table', l => l.length)) === 25);
+  await pg.click('#os-results button');
+  check('...Show more adds the rest', (await pg.$$eval('#os-results tr.home_table', l => l.length)) === 33);
+  check('...words are highlighted', (await pg.$$eval('#os-results mark', l => l.length)) > 0);
+  check('...long excerpts are cut', (await pg.$$eval('#os-results p', l => l.some(p => p.textContent.endsWith('\u2026')))));
+  await pg.fill('#os-q', '"rye whiskey" vermouth');
+  await pg.press('#os-q', 'Enter');
+  await pg.waitForFunction(() => document.getElementById('os-status').textContent.startsWith('1 recipe'));
+  check('typing a new search on the page works (phrase and word)', (await pg.textContent('#os-results a')) === 'Rye C');
+  await pg.fill('#os-q', 'cafe');
+  await pg.press('#os-q', 'Enter');
+  await pg.waitForFunction(() => document.getElementById('os-status').textContent.startsWith('1 recipe'));
+  check('accents are ignored (cafe finds Caf\u00e9)', (await pg.textContent('#os-results a')) === 'Rum D');
+  await pg.fill('#os-q', 'zzzz');
+  await pg.press('#os-q', 'Enter');
+  await pg.waitForFunction(() => document.getElementById('os-status').textContent.startsWith('No recipes'));
+  check('no match says so', true);
+  await pg.goto(base() + '/cgi-bin/cocktail_search.cgi?a=rate&id=1');
+  check('other cgi pages offline still show the offline page', (await pg.textContent('h2')) === "You're offline");
 
   // 5. back online: an edited recipe page refreshes in the background
   await up();

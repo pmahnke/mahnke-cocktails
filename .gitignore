@@ -15,3 +15,5 @@ recipe_processed/
 /assets/images/social/
 /assets/images/pinterest/
 site-code-audit.txt
+# built by bin/make_search_index.pl (offline search)
+/search-index.json

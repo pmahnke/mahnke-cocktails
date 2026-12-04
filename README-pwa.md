@@ -27,3 +27,9 @@ Put `pwa: false` in `_config.yml` and rebuild. The page tags disappear and `sw.j
 1. Commit and push, then the usual server pull + build.
 2. Apache must serve `.webmanifest` as `application/manifest+json` (add `AddType application/manifest+json .webmanifest` if not) and `sw.js` as JavaScript; don't give `sw.js` a long cache lifetime.
 3. `curl -sI https://thebarspoon.com/sw.js https://thebarspoon.com/manifest.webmanifest` to check.
+
+## Offline search
+- `bin/make_search_index.pl` writes `search-index.json` (about 410 KB, 110 KB compressed) from `recipe_processed/`. `build_cocktails.pl` runs it after `add_2x.pl` and before Jekyll. On the Mac run it by hand before a local build: `perl bin/make_search_index.pl`. The file is generated and gitignored.
+- `/offline-search/` + `assets/offline-search.js` search that file in the browser with the same scoring as `cocktail_search.cgi` (title 20 / spirit and category 15 / description 5 / recipe text 1-3, every word must match, "quoted phrases", accents ignored).
+- With signal, searches go to the server as before. With no signal (or no answer in 8 seconds) the service worker sends the search to `/offline-search/?q=...`.
+- If you change the scoring in `common_search.pl`, change `offline-search.js` too: `node test/pwa/search_parity.js` compares the two on every recipe and a list of queries.

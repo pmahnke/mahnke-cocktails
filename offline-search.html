@@ -1,0 +1,24 @@
+---
+layout: default
+title: "Search the recipes"
+permalink: /offline-search/
+sitemap: false
+noindex: true
+excerpt: "Search The Barspoon's recipes from the copy saved on this device."
+---
+
+<div class="grid-container two-thirds">
+  <div>
+    <h2>Search the recipes</h2>
+    <p class="text-sm" id="os-online" style="display:none;">The saved list of recipes is used here, so this works without a signal. <a id="os-online-link" href="/cgi-bin/cocktail_search.cgi?a=search">Search the live site instead</a></p>
+    <form id="os-form" action="{{ '/offline-search/' | relative_url }}" method="get">
+      <input type="search" id="os-q" name="q" value="" placeholder="Search by spirit or ingredient" aria-label="Search" style="width:100%;max-width:24rem;">
+      <input class="button" value="Search" type="submit">
+    </form>
+    <p class="text-sm" id="os-status" role="status" aria-live="polite"></p>
+    <div id="os-results"></div>
+  </div>
+  <div></div>
+</div>
+
+<script id="os-script" data-index="{{ '/search-index.json' | relative_url }}" src="{{ '/assets/offline-search.js' | relative_url }}?{{ site.time | date: '%s' }}"></script>

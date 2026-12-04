@@ -8,7 +8,7 @@
 # as one):
 #
 #   cd /home/cocktails/src/mahnke-cocktails
-#   perl bin/build_cocktails.pl              # pull, add_2x.pl, jekyll build, copy CGI scripts
+#   perl bin/build_cocktails.pl              # pull, add_2x.pl, search index, jekyll build, copy CGI scripts
 #   perl bin/build_cocktails.pl --no-pull    # same, without "git pull"
 #   perl bin/build_cocktails.pl --cgi-only   # only copy the CGI scripts
 #
@@ -75,6 +75,9 @@ if ($opt{site}) {
 
     step("Running add_2x.pl (recipes, SVGs, social images)");
     run($^X, 'add_2x.pl');
+
+    step("Building the offline search index (search-index.json)");
+    run($^X, 'bin/make_search_index.pl');
 
     step("Building the site with Jekyll into $PUBLIC_WWW");
     run('bundle', 'exec', 'jekyll', 'build', '--source', $GIT_REPO, '--destination', $PUBLIC_WWW);

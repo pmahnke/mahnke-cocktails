@@ -42,6 +42,9 @@ const IMAGE_REFRESH_MS = 7 * 24 * 3600 * 1000;
 const NETWORK_FIRST_MS = 4000;
 
 const OFFLINE_URL = '{{ "/offline/" | relative_url }}';
+const OFFLINE_SEARCH_URL = '{{ "/offline-search/" | relative_url }}';
+const INDEX_URL = '{{ "/search-index.json" | relative_url }}';
+const SEARCH_TIMEOUT_MS = 8000;
 const MUST_HAVE = [
   OFFLINE_URL,
   '{{ "/assets/css/style.css" | relative_url }}?{{ site.time | date: "%s" }}',
@@ -50,6 +53,9 @@ const MUST_HAVE = [
 const NICE_TO_HAVE = [
   '{{ "/" | relative_url }}',
   '{{ "/all_cocktails/" | relative_url }}',
+  OFFLINE_SEARCH_URL,
+  INDEX_URL,
+  '{{ "/assets/offline-search.js" | relative_url }}?{{ site.time | date: "%s" }}',
   '{{ "/assets/pwa.js" | relative_url }}?{{ site.time | date: "%s" }}',
   '{{ "/assets/images/thebarspoon_left.svg" | relative_url }}',
   '{{ "/assets/images/thebarspoon_right.svg" | relative_url }}',
@@ -88,10 +94,15 @@ self.addEventListener('fetch', function (event) {
   const path = url.pathname;
   if (path === '/sw.js') return;
   if (path.indexOf('/cgi-bin/') === 0) {                      // search, ratings, feedback: network only
-    if (req.mode === 'navigate') event.respondWith(networkOrOffline(req));
+    if (req.mode === 'navigate') {
+      event.respondWith(path.endsWith('cocktail_search.cgi') ? searchOrOffline(req, url) : networkOrOffline(req));
+    }
     return;
   }
   if (path.indexOf('/assets/images/social/') === 0 || path.indexOf('/assets/images/pinterest/') === 0) return;
+
+  if (path === OFFLINE_SEARCH_URL) { event.respondWith(staleWhileRevalidate(event, new Request(OFFLINE_SEARCH_URL))); return; }   // ?q=... is for the page's own script
+  if (path === INDEX_URL) { event.respondWith(indexStrategy(event, req)); return; }
 
   const wantsHtml = req.mode === 'navigate' || (req.headers.get('accept') || '').indexOf('text/html') >= 0;
   if (wantsHtml) {
@@ -123,9 +134,37 @@ async function networkOrOffline(req) {
   try { return await fetch(req); } catch (e) { return offlineFallback(); }
 }
 
+// No signal: a search goes to the saved recipe list instead of a dead end.
+async function searchOrOffline(req, url) {
+  try {
+    return await Promise.race([
+      fetch(req),
+      new Promise(function (_, reject) { setTimeout(reject, SEARCH_TIMEOUT_MS); })
+    ]);
+  } catch (e) {
+    const q = url.searchParams.get('q');
+    if (q && await caches.match(OFFLINE_SEARCH_URL)) {
+      return Response.redirect(self.location.origin + OFFLINE_SEARCH_URL + '?q=' + encodeURIComponent(q), 302);
+    }
+    return offlineFallback();
+  }
+}
+
+// The recipe list for offline search: the saved copy at once, refreshed in the background.
+async function indexStrategy(event, req) {
+  const cache = await caches.open(PAGE_CACHE);
+  const cached = (await cache.match(req)) || (await caches.match(req, { ignoreSearch: true }));
+  const refresh = fetch(req).then(async function (res) {
+    if (res.ok) await cache.put(req, res.clone());
+    return res;
+  }).catch(function () { return null; });
+  if (cached) { event.waitUntil(refresh); return cached; }
+  return (await refresh) || new Response('[]', { status: 503, headers: { 'Content-Type': 'application/json' } });
+}
+
 async function staleWhileRevalidate(event, req) {
   const cache = await caches.open(PAGE_CACHE);
-  const cached = await cache.match(req);
+  const cached = (await cache.match(req)) || (await caches.match(req));   // the shell copy counts too
   const refresh = fetch(req).then(async function (res) {
     if (res.ok) await cache.put(req, (await cleanCopy(res)).clone());
     return res;
