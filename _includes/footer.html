@@ -1,7 +1,7 @@
 <div class="grid-container full">
     <div class="double_line no-print"> </div>
     <div class=""><!-- div full -->
-        <p><a href="{{ site.baseurl | prepend: site.url }}/about/" class="no-print">About this site</a> | Copyright &copy; {{ site.time | date: "%Y" }} Peter & John  Mahnke</p>
+        <p><a href="{{ site.baseurl | prepend: site.url }}/about/" class="no-print">About this site</a> | Copyright &copy; {{ site.time | date: "%Y" }} Peter & John  Mahnke<span id="save-offline-wrap" class="no-print" role="status" hidden> | <a href="#" id="save-offline">Save all recipes for offline use</a></span></p>
     </div><!-- /div full -->
 </div><!-- /grid container-->
 <script src="{{ '/assets/local.js' | relative_url }}?{{ site.time | date: '%s' }}"></script>

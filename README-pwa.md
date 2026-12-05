@@ -1,7 +1,7 @@
 # The Barspoon web app (PWA)
 
 thebarspoon.com can be installed as an app (Android/Chrome: "Install app"; iPhone/iPad Safari: Share → "Add to Home Screen").
-Once installed, recipes you've opened, and every recipe page (saved quietly in the background), work offline.
+Once installed, recipes you've opened work offline. Every recipe page is saved for offline use only when wanted: automatically in the installed app, or when someone taps "Save all recipes for offline use" in the footer (never for crawlers or headless browsers; "turn off" in the footer undoes it).
 
 ## What it does
 - Shell (css, scripts, logo, offline page) is saved at install and replaced on every Jekyll build.
