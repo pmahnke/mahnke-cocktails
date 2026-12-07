@@ -22,7 +22,7 @@ date: 2026-11-28
 | 3 whole | Eggs                     |                            |
 | 1 whole | Lime, Zested             |                            |
 |   12 oz | Evaporated Milk          |                            |
-|    1 oz | Sweetened Condensed Milk |                            |
+|   10 oz | Sweetened Condensed Milk |                            |
 |   12 oz | Gold Rum                 | Angostura 1919             |
 |  0.5 oz | Bitters                  | Angostura Aromatic Bitters |
 | 0.33 oz | Vanilla Extract          |                            |
