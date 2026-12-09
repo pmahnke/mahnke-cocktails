@@ -23,7 +23,7 @@ function liquid(src, o) {
 }
 
 // --- the stand-in site ------------------------------------------------------------------
-const state = { version: '20261204100000', ts: '1796000000', pwaOff: false, hits: {} };
+const state = { dropImages: 0, version: '20261204100000', ts: '1796000000', pwaOff: false, hits: {} };
 const SLUGS = ['gin_a', 'gin_b', 'rye_c', 'rum_d', 'vodka_e', 'tequila_f', 'whisky_g', 'brandy_h', 'sour_i', 'fizz_j', 'punch_k', 'flip_l'];
 const INDEX = [
   { u: '/recipe/gin_a/', t: 'Gin A', s: 4.5, d: 'A bright gin sour with lime.', x: '', g: 'sour Gin', b: 'Ingredients Gin Fresh Lime Juice Simple Syrup' },
@@ -63,6 +63,7 @@ function handler(req, res) {
   const u = new URL(req.url, 'http://x');
   state.hits[u.pathname] = (state.hits[u.pathname] || 0) + 1;
   if (/^\/recipe\/[a-z_]+$/.test(u.pathname)) { res.writeHead(301, { Location: u.pathname + '/' }); return res.end(); }
+  if (state.dropImages > 0 && u.pathname === '/assets/images/flaky.svg') { state.dropImages--; return req.socket.destroy(); }   // a dropped phone connection
   const r = route(u.pathname);
   if (!r) { res.writeHead(404, { 'Content-Type': 'text/html' }); return res.end('<h1>404</h1>'); }
   res.writeHead(200, { 'Content-Type': r[0], 'Cache-Control': 'no-cache', 'Date': new Date().toUTCString() });
@@ -161,10 +162,28 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await sleep(800);
   check('saved page is shown at once and refreshed from the network', (state.hits['/recipe/gin_b/'] || 0) > hitsBefore);
 
+  // 5b. an image request that drops once is retried; one that keeps failing gives a blank, not a broken icon
+  const flakyImageShows = async (name, drops) => {
+    state.dropImages = drops;
+    return pg.evaluate(async u => {
+      const i = new Image(); i.src = u + '?' + Math.random();
+      await new Promise(r => { i.onload = r; i.onerror = r; });
+      return i.complete && i.naturalWidth > 0;
+    }, '/assets/images/' + name);
+  };
+  check('an image that fails once is retried and shows', await flakyImageShows('flaky.svg', 1));
+  check('an image that keeps failing is a blank, not a broken icon', await flakyImageShows('flaky.svg', 99));
+  state.dropImages = 0;
+
   // 6. a new deploy: the banner appears, Refresh switches to the new version
   state.version = '20261205090000'; state.ts = '1796100000';
   await pg.goto(base() + '/');
   await pg.evaluate(() => navigator.serviceWorker.getRegistration().then(r => r.update()));
+  await sleep(3000);
+  check('no update banner in an ordinary browser tab', (await pg.$('#pwa-update')) === null);
+  // the installed app shows it (barspoonBanner stands in for display-mode: standalone); the waiting worker is noticed at page load
+  await pg.evaluate(() => localStorage.setItem('barspoonBanner', '1'));
+  await pg.goto(base() + '/');
   await pg.waitForSelector('#pwa-update', { timeout: 15000 });
   check('update banner appears after a new build', true);
   // a second build lands before the person taps Refresh: the worker the banner was made for is replaced

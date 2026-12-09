@@ -209,12 +209,27 @@ async function imageStrategy(event, req) {
     }
     return hit;
   }
-  const res = await fetch(req);
+  let res;
+  try { res = await fetchImage(req); }
+  catch (e) { return blankImage(); }                  // still no answer: a blank space, not a broken-image icon (not saved, so the next visit tries again)
   if (res.ok) {
     await cache.put(req, res.clone());
     trimImages(cache);
   }
   return res;
+}
+
+// A phone connection drops a request now and then: try once more before giving up.
+async function fetchImage(req) {
+  try { return await fetch(req); }
+  catch (e) {
+    await new Promise(function (r) { setTimeout(r, 700); });
+    return fetch(req);
+  }
+}
+
+function blankImage() {
+  return new Response('<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>', { headers: { 'Content-Type': 'image/svg+xml' } });
 }
 
 async function trimImages(cache) {
