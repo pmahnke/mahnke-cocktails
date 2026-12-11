@@ -3,12 +3,38 @@
  * and, when it is wanted (installed app, or the footer link), saves the recipe pages for offline use.
  */
 (function () {
+  // Installed app only (added to the home screen): it has no browser toolbar, so give it a Back button.
+  // The site's own pages are plain links, so history.back() always works; with no history it goes home.
+  function addBackButton() {
+    if (!isStandalone() || location.pathname === '/' || document.getElementById('pwa-back')) return;
+    var bar = document.createElement('div');
+    bar.id = 'pwa-back';
+    bar.className = 'no-print';
+    bar.style.cssText = 'position:sticky;top:0;z-index:9000;background:#fff;border-bottom:1px solid #ddd;';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = '\u2039 Back';
+    btn.setAttribute('aria-label', 'Go back');
+    btn.style.cssText = 'display:block;min-height:44px;padding:.4rem 1rem;border:0;background:none;color:inherit;font:inherit;cursor:pointer;';
+    btn.addEventListener('click', function () {
+      if (history.length > 1) history.back(); else window.location.href = '/';
+    });
+    bar.appendChild(btn);
+    document.body.insertBefore(bar, document.body.firstChild);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addBackButton);
+  else addBackButton();
+
   if (!('serviceWorker' in navigator)) return;
   var hadController = !!navigator.serviceWorker.controller;
   var refreshing = false;
 
+  // The "new version" banner is for the installed app, which has no reload button. Ordinary browser tabs
+  // pick the new version up on the next visit. (localStorage barspoonBanner = 1 shows it anyway: used by test/pwa/run.js.)
+  function bannerWanted() { return isStandalone() || stored('barspoonBanner') === '1'; }
+
   function showUpdateBanner(worker) {
-    if (document.getElementById('pwa-update')) return;
+    if (!bannerWanted() || document.getElementById('pwa-update')) return;
     var bar = document.createElement('div');
     bar.id = 'pwa-update';
     bar.setAttribute('role', 'status');

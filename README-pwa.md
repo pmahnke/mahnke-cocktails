@@ -7,9 +7,10 @@ Once installed, recipes you've opened work offline. Every recipe page is saved f
 - Shell (css, scripts, logo, offline page) is saved at install and replaced on every Jekyll build.
 - Recipe pages: shown instantly from the saved copy, refreshed from the network in the background.
 - Home page: network first (4 s), saved copy if offline.
-- Recipe images: saved as you view them (max 800, refreshed weekly).
+- Recipe images: saved as you view them (max 800, refreshed weekly). A request that drops is retried once; if it still fails the image area stays blank (not saved, so the next visit tries again) instead of showing a broken icon.
 - Never saved: `/cgi-bin/` (search, ratings), social and pinterest images. Offline search/ratings show the offline page, which lists saved recipes.
-- New build => new `sw.js` => installed apps show an "update available" banner with a Refresh button.
+- New build => new `sw.js` => the installed app (home screen) shows an "update available" banner with a Refresh button. Ordinary browser tabs don't; they pick the new version up on the next visit.
+- The installed app has no browser toolbar, so on every page except the home page it shows a "‹ Back" bar at the top (`assets/pwa.js`, installed app only).
 
 ## Files
 `manifest.webmanifest`, `sw.js` (Liquid-generated), `assets/pwa.js`, `offline.html`, `assets/icons/*`, plus edits in `_includes/head.html`, `header.html`, `footer.html`.
