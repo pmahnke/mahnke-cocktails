@@ -3,7 +3,7 @@ layout: recipe
 author: Anders Erickson
 title: "Pousse Café Shot"
 eras: [classic]
-categories: [shot, pousse_cafe]
+categories: [pousse_cafe]
 permalink: "/recipe/pousse_cafe_shot/"
 iconfile: pousse_cafe_shot
 image: /assets/images/cocktail_pousse_cafe_shot.svg

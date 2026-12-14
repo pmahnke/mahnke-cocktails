@@ -6,6 +6,7 @@ permalink: "/recipe/passion_fruit_syrup/"
 iconfile: passion_fruit_syrup
 stars: 5
 youtube: "vGBMrJgjZB4"
+description: "A tropical, tangy syrup made by heating passion fruit pulp with sugar."
 excerpt: |
   Passion fruit syrup is a tropical, tangy syrup that adds a burst of fruity sweetness and a touch of tartness to cocktails.
 date: 2025-07-07

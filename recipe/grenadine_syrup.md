@@ -6,6 +6,7 @@ permalink: "/recipe/grenadine_syrup/"
 iconfile: grenadine_syrup
 stars: 5
 youtube: "MEQMeCrg0Zi8rePO"
+description: "A real pomegranate grenadine, with pomegranate juice and molasses, a touch of rose water and a vibrant red color."
 excerpt: |
   Grenadine syrup is a versatile cocktail ingredient that adds a touch of sweetness and a vibrant red color to a variety of drinks. It's traditionally made from pomegranate.
 date: 2025-07-07

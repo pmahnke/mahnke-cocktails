@@ -8,6 +8,7 @@ iconfile: pear_granita
 color: "#FDCB68"
 stars: 5
 youtube: "ouRs57kDexU"
+description: "A coarse, crunchy frozen dessert of pear nectar, pear liqueur and Angostura bitters, scraped into shaggy ice crystals."
 excerpt: |
   Pear granita is a refreshing, semi-frozen dessert made by blending pear nectar with Pear liquor and Angosyura Bitters before freezing the mixture into coarse, shaggy ice crystals. Unlike smooth sorbet, this treat features a rustic, "crunchy" texture achieved by periodically scraping the freezing juice with a fork to create a delicate and flaky shaved-ice consistency.
 date: 2025-12-27

@@ -6,6 +6,7 @@ permalink: "/recipe/lime_cordial/"
 iconfile: lime_cordial
 stars: 5
 youtube: "https://jeffreymorgenthaler.com/lime-cordial/"
+description: "A sweetened lime cordial with fresh juice, grated peel and citric acid, giving the zing a classic Gimlet needs."
 excerpt: |
   Lime cordial is a concentrated, sweetened lime syrup that balances intense tartness with a distinct, candied citrus peel bitterness, famously used to provide the essential zing in a classic Gimlet.
 date: 2026-03-11

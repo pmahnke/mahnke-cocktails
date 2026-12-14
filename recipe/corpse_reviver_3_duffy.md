@@ -3,7 +3,7 @@ layout: recipe
 author: Anders Erickson
 title: "Corpse Reviver #3: Patrick Duffy's Version"
 creator: "The Official Mixer's Manual"
-categories: [champagne, cocktail]
+categories: [champagne, cocktail, corpse_reviver]
 eras: [modern]
 permalink: "/recipe/corpse_reviver_3_duffy/"
 iconfile: corpse_reviver_3_duffy

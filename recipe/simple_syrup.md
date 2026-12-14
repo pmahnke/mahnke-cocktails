@@ -6,6 +6,7 @@ permalink: "/recipe/simple_syrup/"
 iconfile: simple_syrup
 stars: 5
 youtube: CvEDhkR6K14
+description: "The everyday semi-rich simple syrup, 1.5 parts sugar to 1 part hot water, used throughout the site."
 excerpt: |
   Semi-rich simple syrup is a versatile ingredient that can be used in a variety of cocktails and other drinks.
 date: 2025-07-07

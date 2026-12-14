@@ -8,7 +8,7 @@ eras: [modern]
 permalink: "/recipe/man_overboard/"
 iconfile: man_overboard
 color: "#a4260a"
-stars:
+stars: 0
 base_spirits: "Rye, Triple Sec, Sweet Vermouth"
 youtube: https://www.theguardian.com/food/2023/oct/27/cocktail-of-the-week-lowcountry-man-overboard-recipe-rye-whiskey-vermouth-triple-sec-man-o-war-twist
 description: "A modern sour that adapts the classic Man o' War cocktail, adding the spiciness of rye while dialing down the booziness."

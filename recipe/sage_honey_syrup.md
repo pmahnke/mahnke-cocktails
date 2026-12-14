@@ -6,6 +6,7 @@ permalink: "/recipe/sage_honey_syrup/"
 iconfile: sage_honey_syrup
 stars: 5
 youtube: "EKyIy5iG87Q"
+description: "A honey syrup gently infused with fresh sage leaves, for a warm, herbal twist on classic cocktails."
 excerpt: |
   Sage-infused honey syrup adds a unique twist to classic cocktails, creating a warm and comforting drink.
 date: 2025-07-07

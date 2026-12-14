@@ -2,7 +2,7 @@
 layout: recipe
 author: Anders Erickson
 categories: [mocktail]
-eras: [anders, tiki]
+eras: [anders]
 title: "Placebo (NA Painkiller)"
 permalink: "/recipe/placebo/"
 iconfile: placebo

@@ -3,7 +3,7 @@ layout: recipe
 author: Anders Erickson
 title: "St. Charles Punch"
 categories: [sour]
-eras: [classic, new orleans]
+eras: [classic, new_orleans]
 permalink: "/recipe/st_charles_punch/"
 iconfile: st_charles_punch
 color: "#A80100"

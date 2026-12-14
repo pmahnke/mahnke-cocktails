@@ -7,6 +7,7 @@ iconfile: pineapple_infused_rum
 stars: 5
 base_spirits: "Jamaican Rum"
 youtube: "BXGS7Ai2hec"
+description: "Jamaican rum steeped with fresh pineapple, a sweet, fruity spirit for tiki drinks or sipping."
 excerpt: |
   Pineapple-infused rum is a delightful spirit that captures the essence of tropical paradise. Made by steeping fresh pineapple in high-quality rum, the  result is a sweet and fruity concoction that's perfect for sipping on its own or incorporating into a variety of cocktails.
 date: 2025-07-07

@@ -2,7 +2,7 @@
 layout: recipe
 author: "Jordan Hughes"
 title: "Modern Medicine"
-categories: [amaro cocktail]
+categories: [amaro]
 eras: [modern]
 permalink: "/recipe/modern_medicine/"
 iconfile: modern_medicine

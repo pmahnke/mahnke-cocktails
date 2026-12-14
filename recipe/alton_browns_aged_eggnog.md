@@ -3,7 +3,7 @@ layout: recipe
 author: Alton Brown
 creator: Alton Brown
 title: "Alton Brown’s Aged Eggnog"
-categories: [eggnog, dairy]
+categories: [eggnog]
 eras: [classic]
 permalink: "/recipe/alton_browns_aged_eggnog/"
 iconfile: alton_browns_aged_eggnog

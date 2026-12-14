@@ -6,7 +6,7 @@ title: "Zazarac Cocktail"
 categories: [cocktail]
 eras: [new_orleans]
 permalink: "/recipe/zazarac_cocktail/"
-iconfile: "zazarac_cocktail"
+iconfile: "zazarac"
 color: "#e0844f"
 stars: 0
 base_spirits: "Absinthe, Rye, White Rum"

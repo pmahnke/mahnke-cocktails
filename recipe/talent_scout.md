@@ -8,6 +8,7 @@ eras: [modern]
 permalink: "/recipe/talent_scout/"
 iconfile: "talent_scout"
 color: "#CDA167"
+stars: 0
 base_spirits: "Curaçao, Angostura Aromatic Bitters, Bourbon"
 youtube: "C-ZY9hAZZtk"
 description: "A 1951 Old Fashioned variation from Ted Saucier's Bottoms Up, made with overproof bourbon, orange curaçao, and Angostura bitters, stirred over a large ice cube and garnished with a lemon twist"

@@ -7,6 +7,7 @@ eras: [classic]
 permalink: "/recipe/ponche_de_creme/"
 iconfile: "ponche_de_creme"
 color: "#FFE3D1"
+stars: 0
 base_spirits: "Trinidadian Rum"
 youtube: "_PYZd-sstE0"
 description: "A traditional Christmas drink from Trinidad & Tobago often compared to eggnog."

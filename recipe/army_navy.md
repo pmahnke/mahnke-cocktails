@@ -7,7 +7,7 @@ categories: [sour]
 permalink: "/recipe/army_navy/"
 iconfile: army_navy
 color: "#c97709"
-stars: 3:5
+stars: 3.5
 base_spirits: "London Dry Gin"
 youtube: "XggEyhSR2Dk"
 description: "A classic gin sour with a unique flavor profile derived from the almond and floral notes of orgeat syrup."

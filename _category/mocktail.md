@@ -1,5 +1,5 @@
 ---
-title: "Non-Alcoholic Cocktails Cocktails"
+title: "Non-Alcoholic Cocktails"
 name: "Non-Alcoholic Cocktails"
 slug: mocktail
 icon_path: /assets/images/category_mocktail.svg

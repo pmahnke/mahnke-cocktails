@@ -6,6 +6,7 @@ permalink: "/recipe/cinnamon_syrup/"
 iconfile: cinnamon_syrup
 stars: 5
 youtube: "MEQMeCrg0Zi8rePO"
+description: "A simple syrup with a long cinnamon-stick infusion, for a wonderfully spiced flavor in any drink."
 excerpt: |
   Add the taste of cinnamon to any drink with this simple cinnamon simple syrup recipe. It's easy and the long infusion creates a wonderful spiced flavor.
 date: 2025-07-07

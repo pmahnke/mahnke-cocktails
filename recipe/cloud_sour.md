@@ -8,7 +8,7 @@ eras: [modern]
 permalink: "/recipe/cloud_sour/"
 iconfile: cloud_sour
 color: "#ecd07e"
-stars:
+stars: 0
 base_spirits: "London Dry Gin, Melon Liqueur"
 youtube: https://www.theguardian.com/food/2025/mar/28/cocktail-of-the-week-seed-library-cloud-sour-recipe
 description: "A modern sour with a funky, umami-rich character derived from the use of shio koji, a fermented rice marinade."

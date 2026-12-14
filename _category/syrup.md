@@ -1,5 +1,5 @@
 ---
-title: "Syrups & Mixers Cocktails"
+title: "Syrups & Mixers"
 name: "Syrups & Mixers"
 slug: syrup
 icon_path: /assets/images/ingredient-simple-syrup.svg

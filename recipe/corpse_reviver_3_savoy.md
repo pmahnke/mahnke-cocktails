@@ -3,7 +3,7 @@ layout: recipe
 author: Anders Erickson
 creator: The Savoy Hotel
 title: "Savoy Corpse Reviver #3"
-categories: [cocktail]
+categories: [cocktail, corpse_reviver]
 eras: [modern]
 permalink: "/recipe/corpse_reviver_3_savoy/"
 iconfile: corpse_reviver_3_savoy

@@ -8,7 +8,7 @@ permalink: "/recipe/artists_special/"
 iconfile: artists_special
 color: "#c82e16"
 image_orig: /assets/images/cocktail_artists_special.svg
-stars: 3,5
+stars: 3.5
 base_spirits: "Bourbon, Amontillado Sherry "
 youtube: "-Uhu81wqOl8"
 description: "A classic Parisian sour from the 1920s that combines the richness of bourbon and sherry with the tartness of red currant syrup."

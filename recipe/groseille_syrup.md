@@ -6,6 +6,7 @@ permalink: "/recipe/groseille_syrup/"
 iconfile: groseille_syrup
 stars: 5
 youtube: "-Uhu81wqOl8"
+description: "A tart red currant syrup, the traditional ingredient in the Artist's Special and the Nineteen Twenty."
 excerpt: |
   Groseille syrup is a red currant syrup that adds a tart and fruity flavor to cocktails. It's a key ingredient in classic cocktails like the Artist's Special and the Nineteen Twenty.
 date: 2025-07-07

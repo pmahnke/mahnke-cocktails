@@ -3,7 +3,7 @@ layout: recipe
 author: Anders Erickson
 title: "Corpse Reviver #3: R. De Fleury's Version"
 creator: 1700 Cocktails for the Man Behind the Bar
-categories: [shot, pousse_cafe]
+categories: [pousse_cafe, corpse_reviver]
 eras: [prohibition]
 permalink: "/recipe/corpse_reviver_3_defleury/"
 iconfile: corpse_reviver_3_defleury

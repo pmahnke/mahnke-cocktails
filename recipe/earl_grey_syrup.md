@@ -6,6 +6,7 @@ permalink: "/recipe/earl_grey_syrup/"
 iconfile: earl_grey_syrup
 stars: 5
 youtube: "5wgvpo-xBnA"
+description: "A rich syrup infused with strong Earl Grey tea, bringing the citrusy aroma of bergamot to drinks."
 excerpt: |
   Earl Grey syrup is a versatile and delicious addition to various beverages and desserts. It's made by infusing Earl Grey tea leaves in a simple syrup, resulting in a sweet and aromatic liquid with a distinct citrusy flavor from the bergamot oil in the tea.
 date: 2025-07-07

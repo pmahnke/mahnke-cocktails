@@ -169,6 +169,7 @@ if ($q->param('submit_recipe')) {
     my $era         = $q->param('era') // '';
     my $filename    = $q->param('filename') // '';
     my $color       = $q->param('color') // '';
+    my $stars       = $q->param('stars') // '0';
     my @spirits     = $q->multi_param('base_spirits');
     my $youtube     = $q->param('youtube') // '';
     my $description = $q->param('description') // '';
@@ -191,6 +192,10 @@ if ($q->param('submit_recipe')) {
     push @problems, "Color must be a hex value like #D48B38."
         unless $color =~ /^#?[0-9a-fA-F]{3}(?:[0-9a-fA-F]{3})?$/;
     $color = "#$color" unless $color =~ /^#/;
+    $stars =~ s/^\s+|\s+$//g;
+    push @problems, "Stars must be 0 (not rated yet) to 5, in steps of 0.5."
+        unless $stars =~ /^(?:[0-4](?:\.5)?|5|0)$/;
+    $stars += 0;                                              # 4.0 -> 4, so it is written like the other recipes
     $date =~ s/^\s+|\s+$//g;
     push @problems, "Date must look like 2026-12-02." unless $date =~ /^\d{4}-\d{2}-\d{2}$/;
     $youtube =~ s{^.*(?:youtu\.be/|v=)([\w-]{6,})\S*$}{$1};     # accept a full YouTube link too
@@ -273,6 +278,7 @@ eras: [$era]
 permalink: "/recipe/$filename/"
 iconfile: "$filename"
 color: "$color"
+stars: $stars
 base_spirits: "$spirit_str"
 youtube: "$youtube"
 description: "$description"
@@ -340,7 +346,9 @@ print $q->textfield(-name => 'date', -id => 'date', -default => $today);
 print "</div></div>";
 
 print "<div class='form-row'>";
-print "<div><label for='youtube'>YouTube Link / ID</label>";
+print "<div><label for='stars'>Stars (0 = not rated yet)</label>";
+print $q->popup_menu(-name => 'stars', -id => 'stars', -values => [qw(0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5)], -default => '0');
+print "</div><div><label for='youtube'>YouTube Link / ID</label>";
 print $q->textfield(-name => 'youtube', -id => 'youtube', -placeholder => 'DJtBN6yBnsA');
 print "</div><div><label for='era'>Era</label>";
 print $q->popup_menu(-name => 'era', -id => 'era', -values => \@eras_list);

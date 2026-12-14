@@ -7,6 +7,7 @@ iconfile: jaspers_mix
 stars: 5
 base_spirits: "Angostura Aromatic Bitters"
 youtube: "sRTGCquUgMs"
+description: "A Jamaican rum punch mix of fresh lime juice, sugar, Angostura bitters and nutmeg, here as a half batch."
 excerpt: |
   Jasper's Mix is a rum-based cocktail mix that is popular in Jamaica. It is a simple syrup made with lime juice, sugar, Angostura Aromatic Bitters, and nutmeg. It is typically used to make rum punches, but it can also be used to make other cocktails.
 

@@ -1,5 +1,5 @@
 ---
-title: "Beer Cocktails Cocktails"
+title: "Beer Cocktails"
 name: "Beer Cocktails"
 slug: beer
 icon_path: /assets/images/category_beer_cocktail.svg

@@ -8,6 +8,7 @@ permalink: "/recipe/spiced_ginger_syrup/"
 iconfile: spiced_ginger_syrup
 stars: 5
 youtube:
+description: "A spiced ginger syrup with star anise, cardamom, peppercorns and allspice, made for the Dark 'n Stormy."
 excerpt: |
   Spiced ginger simple syrup is a versatile ingredient that can be used in Dark 'n Stormy.
 date: 2025-07-31

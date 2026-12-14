@@ -6,6 +6,7 @@ permalink: "/recipe/rich_cream_of_coconut_syrup/"
 iconfile: rich_cream_of_coconut_syrup
 stars: 5
 youtube: "pJ_OQtJnIrY"
+description: "A richer, sweeter version of cream of coconut, a thick coconut and sugar syrup for tiki drinks."
 excerpt: |
   Rich cream of coconut syrup is a thick, sweet, and creamy syrup made from coconut milk and sugar.
 date: 2025-12-13

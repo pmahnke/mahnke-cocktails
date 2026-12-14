@@ -3,7 +3,7 @@ layout: recipe
 author: Anders Erickson
 title: "Revolver"
 eras: [modern]
-categories: [Coffee, Cocktail]
+categories: [coffee, cocktail]
 permalink: "/recipe/revolver/"
 iconfile: revolver
 color: "#a72e0d"

@@ -7,7 +7,7 @@ eras: [prohibition]
 permalink: "/recipe/jabberwocky/"
 iconfile: jabberwocky
 color: "#dede85"
-stars:
+stars: 0
 base_spirits: "Manzanilla Sherry, London Dry Gin, Lillet Blanc"
 youtube: "tGudsyMDO_g"
 description: "A refined and nuanced Martini-style sipper from the Savoy Cocktail book, featuring a marriage of dry sherry, gin, and Lillet."

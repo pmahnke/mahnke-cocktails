@@ -6,6 +6,7 @@ permalink: "/recipe/raspberrysyrup/"
 iconfile: raspberry_syrup
 stars: 5
 youtube: "vGBMrJgjZB4"
+description: "A fresh raspberry syrup that adds sweet, tart fruit to drinks of all kinds."
 excerpt: |
   Fresh raspberry syrup adds sweet, tart, fruity flavor to drinks of all kinds.
 date: 2025-07-07

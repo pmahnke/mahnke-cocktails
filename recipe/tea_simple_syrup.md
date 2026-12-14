@@ -6,6 +6,7 @@ permalink: "/recipe/tea_simple_syrup/"
 iconfile: tea_simple_syrup
 stars: 5
 youtube: "rQ59lgXm8Ho"
+description: "A simple syrup made by steeping black tea in hot water and dissolving sugar into it."
 excerpt: |
 date: 2025-08-07
 ---

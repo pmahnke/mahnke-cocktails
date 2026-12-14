@@ -6,6 +6,7 @@ permalink: "/recipe/ginger_syrup/"
 iconfile: ginger_syrup
 stars: 5
 youtube: "vGBMrJgjZB4"
+description: "A simple syrup made from fresh ginger and sugar, adding a bright, warming kick to cocktails."
 excerpt: |
   Take your cocktail to the next level with homemade ginger simple syrup. All it takes is ginger and sugar.
 date: 2025-07-07

@@ -6,6 +6,7 @@ permalink: "/recipe/60_sec_orgeat_syrup/"
 iconfile: 60_sec_orgeat_syrup
 stars: 5
 youtube: "GtU8XnqCD4s"
+description: "A quick version of orgeat made with almond milk concentrate, sugar, almond extract and rose water, ready in about a minute."
 excerpt: |
   Orgeat syrup is a sweet syrup made from almonds and sugar with a little rose water and/or orange flower water.
 date: 2025-12-23

@@ -6,6 +6,7 @@ permalink: "/recipe/coldbrewconcentrate/"
 iconfile: cold_brew_concentrate
 youtube: "u0N9FFJ1i5c"
 stars: 5
+description: "A strong coffee concentrate made by steeping coarsely ground beans in cold water for 12 to 24 hours."
 excerpt: |
   Cold brew concentrate is a concentrated form of cold brew coffee. It is made by steeping coarsely ground coffee beans in cold water for an extended period, typically 12-24 hours. The resulting concentrate is much stronger and more caffeinated than regular cold brew or drip coffee.
 date: 2025-07-07

@@ -6,6 +6,7 @@ permalink: "/recipe/cinnamon_honey_syrup/"
 iconfile: cinnamon_honey_syrup
 stars: 5
 youtube: "79htbyQ8nDY"
+description: "A honey syrup infused with cinnamon sticks, adding warm spice and honey sweetness to cocktails."
 excerpt: |
   Like the simple cinnamon simple syrup recipe. This adds a touch of honey for a cinnamon spiced flavor.
 date: 2026-02-05

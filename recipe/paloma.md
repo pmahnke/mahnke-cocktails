@@ -5,7 +5,7 @@ title: "Paloma (two ways)"
 eras: [modern]
 categories: [highball]
 permalink: "/recipe/paloma/"
-iconfile: Paloma
+iconfile: paloma
 color: "#EFDBDB"
 stars: 0
 base_spirits: "Blanco Tequila"

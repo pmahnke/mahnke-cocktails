@@ -6,6 +6,7 @@ permalink: "/recipe/honey_syrup/"
 iconfile: honey_syrup
 stars: 5
 youtube: "kRdWT71gBb5UcAU8"
+description: "Honey thinned with hot water to a pourable syrup, a smooth sweetener that adds depth to cocktails."
 excerpt: |
   Honey syrup is a simple syrup made with honey instead of sugar. It adds a unique flavor and sweetness to cocktails, elevating their complexity and balance.
 date: 2025-07-07

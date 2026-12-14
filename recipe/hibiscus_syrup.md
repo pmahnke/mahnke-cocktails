@@ -6,6 +6,7 @@ permalink: "/recipe/hibiscus_syrup/"
 iconfile: hibiscus_syrup
 stars: 5
 youtube: "MEQMeCrg0Zi8rePO"
+description: "Shannon Mustipher's syrup of dried hibiscus steeped with cinnamon and cloves, tart, floral and bright red."
 excerpt: |
   Original recipe by Shannon Mustipher, made from dried hibiscus flowers, which are steeped in a simple sugar syrup to create a vibrant red liquid.
 date: 2025-07-07

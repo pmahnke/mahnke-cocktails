@@ -7,6 +7,7 @@ iconfile: cocoa_nib_campari
 stars: 5
 base_spirits: "Campari"
 youtube: "u0N9FFJ1i5c"
+description: "Campari infused for a couple of hours with cocoa nibs, adding chocolate notes to a Negroni or Boulevardier."
 excerpt: |
   Cocoa nib-infused Campari is a way to add a chocolate flavor to cocktails and can be used to modify classic drinks like the Negroni and Boulevardier.
 date: 2025-07-07

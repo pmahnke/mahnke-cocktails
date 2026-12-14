@@ -7,6 +7,7 @@ permalink: "/recipe/falernum/"
 iconfile: falernum
 stars: 0
 youtube: "MEQMeCrg0Zi8rePO"
+description: "A homemade Caribbean tiki staple of lime zest, almonds, cloves and overproof rum, with a ginger and almond spice."
 excerpt: |
   Falernum is a versatile and flavorful syrup with a rich history in Caribbean and tiki cocktails. It typically contains a blend of lime, ginger, almond, and cloves, creating a complex and balanced flavor profile.
 date: 2025-07-07

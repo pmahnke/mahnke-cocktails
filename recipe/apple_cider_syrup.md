@@ -6,6 +6,7 @@ permalink: "/recipe/apple_cider_syrup/"
 iconfile: apple_cider_syrup
 stars: 5
 youtube: rWu7oPKxN4U
+description: "A sugar-free syrup made by reducing apple cider with a cinnamon stick to a deep, caramelized apple flavor."
 excerpt: |
   Here is an apple cider reduction. It’s simple to make and adds deep, caramelized apple flavor without any refined sugar.
 date: 2025-10-31

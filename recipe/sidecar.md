@@ -2,7 +2,7 @@
 layout: recipe
 author: Anders Erickson
 title: "Sidecar"
-categories: [sour, sidecar]
+categories: [sour]
 eras: [classic]
 permalink: "/recipe/sidecar/"
 iconfile: sidecar

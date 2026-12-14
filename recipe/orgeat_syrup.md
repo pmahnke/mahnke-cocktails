@@ -6,6 +6,7 @@ permalink: "/recipe/orgeat_syrup/"
 iconfile: orgeat_syrup
 stars: 5
 youtube: "MEQMeCrg0Zi8rePO"
+description: "A homemade almond syrup with orange blossom and rose water, essential to the Mai Tai and many other tiki drinks."
 excerpt: |
   Orgeat syrup is a sweet syrup made from almonds and sugar with a little rose water and/or orange flower water.
 date: 2025-07-07

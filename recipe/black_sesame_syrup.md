@@ -6,6 +6,7 @@ permalink: "/recipe/black_sesame_syrup/"
 iconfile: black_sesame_syrup
 stars: 0
 youtube: LaqklLOgeCY
+description: "A jet-black, nutty simple syrup made by simmering toasted black sesame seeds with water and sugar."
 excerpt: |
   This semi-rich simple syrup is a jet black ingredient that can be used in a variety of cocktails and other drinks to add a nutty sweetness and black color.
 date: 2025-10-26
