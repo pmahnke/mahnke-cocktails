@@ -3,6 +3,7 @@ layout: recipe
 author: Anders Erickson
 type: multirecipe
 title: "Tom & Jerry"
+color: "#E3C9A0"
 eras: [classic]
 categories: [eggnog]
 permalink: "/recipe/tom_and_jerry/"

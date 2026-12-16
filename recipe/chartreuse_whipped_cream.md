@@ -1,6 +1,7 @@
 ---
 layout: recipe
 title: "Chartreuse Infused Whipped Cream"
+color: "#DDE6B0"
 categories: [syrup]
 permalink: "/recipe/chartreuse_whipped_cream/"
 iconfile: chartreuse_whipped_cream

@@ -1,6 +1,7 @@
 ---
 layout: recipe
 title: "Crème de Cacao Infused Whipped Cream"
+color: "#E3CDB0"
 categories: [syrup]
 permalink: "/recipe/creme_de_cacao_whipped_cream/"
 iconfile: creme_de_cacao_whipped_cream

@@ -2,6 +2,7 @@
 layout: recipe
 author: Anders Erickson
 title: "Pousse Café"
+color: "#8C5A3A"
 eras: [classic]
 categories: [amaro, pousse_cafe]
 permalink: "/recipe/pousse_cafe/"

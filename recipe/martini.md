@@ -2,6 +2,7 @@
 layout: recipe
 author: Anders Erickson
 title: "Martini"
+color: "#F1EFDB"
 categories: [martini]
 eras: [classic]
 permalink: "/recipe/martini/"

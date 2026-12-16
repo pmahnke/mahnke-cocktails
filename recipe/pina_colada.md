@@ -2,6 +2,7 @@
 layout: recipe
 author: Anders Erickson
 title: "Piña Colada"
+color: "#F3E6B5"
 categories: [tiki]
 eras: [classic]
 permalink: "/recipe/pina_colada/"

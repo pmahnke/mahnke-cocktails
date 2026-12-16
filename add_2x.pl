@@ -730,12 +730,17 @@ $rating_json  "recipeCuisine": "global",
         # Syrups and infusions (categories: [syrup]) are drawn as a bottle, unless the recipe sets
         # glass:, or it is a granita or a whipped cream, which do not belong in a bottle.
         $template_glass = 'syrup' if $is_syrup && !$fm_glass && !$granita && $slug !~ /whipped_cream/;
+        # Whipped creams are drawn as a bowl of piped cream
+        $template_glass = 'bowl' if $slug =~ /whipped_cream/ && !$fm_glass;
         my $template_file  = $rootdir . "/assets/images/master_" . $template_glass . ".svg";
 
         if (-e $template_file) {
+            # The generated SVG is named after the recipe, so recipes that share a hand-drawn
+            # image (category_julep.svg, cocktail_bloody_mary.svg) no longer overwrite each
+            # other's drawing. A page that already points at a _dynamic.svg keeps that name.
             my $out_img = $page_image;
             $out_img =~ s/.*\///;
-            $out_img =~ s/\.svg$/_dynamic.svg/i unless $out_img =~ /_dynamic\.svg$/i;
+            $out_img = "cocktail_${slug}_dynamic.svg" unless $out_img =~ /_dynamic\.svg$/i;
             my $svg_out_path = $rootdir . "/assets/images/" . $out_img;
 
             # The social and Pinterest PNGs are build output, not site source. On the server,
@@ -803,6 +808,7 @@ $rating_json  "recipeCuisine": "global",
                 my %found_lookup;
                 $found_lookup{$_} = 1 for @svg_garnishes;
                 $found_lookup{$_} = 1 for @svg_ice;
+                $found_lookup{'ice_crushed'} = 1 if $found_lookup{'ice_pebble'};   # pebble ice is drawn as crushed ice
 
                 my %all_slugs;
                 $all_slugs{$_} = 1 for values %garnishes;

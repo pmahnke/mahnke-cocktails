@@ -1,6 +1,7 @@
 ---
 layout: recipe
 title: "Benedictine Infused Whipped Cream"
+color: "#F0DFB0"
 categories: [syrup]
 permalink: "/recipe/benedictine_whipped_cream/"
 iconfile: benedictine_whipped_cream

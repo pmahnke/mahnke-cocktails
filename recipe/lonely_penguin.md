@@ -2,6 +2,7 @@
 layout: recipe
 author: Anders Erickson
 title: "Lonely Penguin"
+color: "#B98A9A"
 eras: [anders]
 categories: [cocktail]
 permalink: "/recipe/lonely_penguin/"

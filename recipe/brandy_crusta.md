@@ -2,6 +2,7 @@
 layout: recipe
 author: Anders Erickson
 title: "Brandy Crusta"
+color: "#C98A35"
 categories: [crusta]
 eras: [new_orleans]
 permalink: "/recipe/brandy_crusta/"

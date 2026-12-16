@@ -2,6 +2,7 @@
 layout: recipe
 author: Anders Erickson
 title: "Bloody Caesar"
+color: "#B5452E"
 categories: [cocktail]
 eras: [modern]
 permalink: "/recipe/bloody_caesar/"

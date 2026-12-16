@@ -2,6 +2,7 @@
 layout: recipe
 author: Difford's Guide
 title: "Strawberry Daiquiri"
+color: "#E0425A"
 categories: [frozen, sour]
 eras: [modern]
 permalink: "/recipe/strawberry_daiquiri/"

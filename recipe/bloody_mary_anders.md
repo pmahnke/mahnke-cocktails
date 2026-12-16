@@ -2,6 +2,7 @@
 layout: recipe
 author: Anders Erickson
 title: "Anders' Bloody Mary"
+color: "#B8321F"
 categories: [cocktail]
 eras: [modern]
 permalink: "/recipe/bloody_mary_anders/"

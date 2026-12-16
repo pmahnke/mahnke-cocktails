@@ -2,6 +2,7 @@
 layout: recipe
 author: Anders Erickson
 title: "Dirty Martini"
+color: "#E3E0BE"
 categories: [martini]
 eras: [classic]
 permalink: "/recipe/dirty_martini/"

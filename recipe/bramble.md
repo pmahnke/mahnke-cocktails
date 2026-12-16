@@ -2,6 +2,7 @@
 layout: recipe
 author: Anders Erickson
 title: "Bramble"
+color: "#8E2D52"
 categories: [cobbler]
 eras: [modern]
 permalink: "/recipe/bramble/"

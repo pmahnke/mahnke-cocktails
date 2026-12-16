@@ -2,6 +2,7 @@
 layout: recipe
 author: Anders Erickson
 title: "Glögg"
+color: "#5E1A1F"
 categories: [punch]
 eras: [classic]
 permalink: "/recipe/glogg/"

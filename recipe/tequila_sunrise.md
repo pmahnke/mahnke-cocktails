@@ -3,6 +3,7 @@ layout: recipe
 author: Anders Erickson
 type: multirecipe
 title: "Tequila Sunrise"
+color: "#F08A24"
 eras: [classic]
 categories: [cocktail]
 permalink: "/recipe/tequila_sunrise/"

@@ -1,6 +1,7 @@
 ---
 layout: recipe
 title: "Baileys Infused Whipped Cream"
+color: "#E8D3B5"
 categories: [syrup]
 permalink: "/recipe/baileys_whipped_cream/"
 iconfile: baileys_whipped_cream

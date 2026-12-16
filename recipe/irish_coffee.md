@@ -2,6 +2,7 @@
 layout: recipe
 author: Anders Erickson
 title: "Irish Coffee"
+color: "#3A2414"
 categories: [coffee]
 eras: [modern]
 permalink: "/recipe/irish_coffee/"

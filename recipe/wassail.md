@@ -2,6 +2,7 @@
 layout: recipe
 author: Anders Erickson
 title: "Wassail"
+color: "#9A5A22"
 eras: [classic]
 categories: [punch]
 permalink: "/recipe/wassail/"

@@ -2,6 +2,7 @@
 layout: recipe
 author: Anders Erickson
 title: "Hot Buttered Rum"
+color: "#A8662A"
 categories: [toddy]
 eras: [classic]
 permalink: "/recipe/hot_buttered_rum/"

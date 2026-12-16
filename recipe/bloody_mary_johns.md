@@ -2,6 +2,7 @@
 layout: recipe
 author: John Mahnke
 title: "John's Bloody Mary"
+color: "#B0301E"
 categories: [cocktail]
 eras: [modern]
 permalink: "/recipe/bloody_mary_johns/"

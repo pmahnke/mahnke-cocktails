@@ -2,6 +2,7 @@
 layout: recipe
 author: Anders Erickson
 title: "Long Island Iced Tea"
+color: "#B9782F"
 eras: [modern]
 categories: [cocktail]
 permalink: "/recipe/long_island_iced_tea/"

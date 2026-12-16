@@ -2,6 +2,7 @@
 layout: recipe
 author: Anders Erickson
 title: "Autumn Rose"
+color: "#D9825E"
 categories: [sour]
 eras: [anders]
 permalink: "/recipe/autumn_rose/"
