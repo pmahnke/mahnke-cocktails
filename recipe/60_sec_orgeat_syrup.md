@@ -1,6 +1,7 @@
 ---
 layout: recipe
 title: "60 Second Orgeat Syrup"
+color: "#F1E9D8"
 categories: [syrup]
 permalink: "/recipe/60_sec_orgeat_syrup/"
 iconfile: 60_sec_orgeat_syrup

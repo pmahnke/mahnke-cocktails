@@ -3,6 +3,7 @@ layout: recipe
 author: Jon Townsend
 creator: The Cooks Oracle (1822)
 title: "The Flip"
+glass: pint
 categories: [flip, beer]
 eras: [classic]
 permalink: "/recipe/flip/"

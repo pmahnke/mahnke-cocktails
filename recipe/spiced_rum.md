@@ -1,6 +1,7 @@
 ---
 layout: recipe
 title: "Spiced Rum"
+color: "#8E4A17"
 author: Wayne Curtis
 creator: Martin Cate
 categories: [syrup]

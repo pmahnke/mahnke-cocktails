@@ -1,6 +1,7 @@
 ---
 layout: recipe
 title: "Guava Syrup"
+color: "#EE8A8C"
 categories: [syrup]
 permalink: "/recipe/guava_syrup/"
 iconfile: guava_syrup

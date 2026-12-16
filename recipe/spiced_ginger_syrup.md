@@ -1,6 +1,7 @@
 ---
 layout: recipe
 title: "Spiced Ginger Syrup"
+color: "#B7782F"
 author: John Mahnke
 creator: James Worden
 categories: [syrup]

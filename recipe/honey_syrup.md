@@ -1,6 +1,7 @@
 ---
 layout: recipe
 title: "Honey Syrup"
+color: "#E0A62C"
 categories: [syrup]
 permalink: "/recipe/honey_syrup/"
 iconfile: honey_syrup

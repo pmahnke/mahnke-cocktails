@@ -1,6 +1,7 @@
 ---
 layout: recipe
 title: "Orgeat Syrup"
+color: "#EFE7D6"
 categories: [syrup]
 permalink: "/recipe/orgeat_syrup/"
 iconfile: orgeat_syrup

@@ -2,6 +2,8 @@
 layout: recipe
 author: Anders Erickson
 title: "Rattle Skull"
+color: "#3B1F14"
+foam: "#D8BF9A"
 categories: [beer]
 eras: [classic]
 permalink: "/recipe/rattle_skull/"

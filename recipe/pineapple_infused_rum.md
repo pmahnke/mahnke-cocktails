@@ -1,6 +1,7 @@
 ---
 layout: recipe
 title: "Pineapple Infused Rum"
+color: "#D69A3A"
 categories: [syrup]
 permalink: "/recipe/pineappleinfusedrum/"
 iconfile: pineapple_infused_rum

@@ -1,6 +1,7 @@
 ---
 layout: recipe
 title: "Groseille Syrup"
+color: "#C21F35"
 categories: [syrup]
 permalink: "/recipe/groseille_syrup/"
 iconfile: groseille_syrup

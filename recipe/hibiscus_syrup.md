@@ -1,6 +1,7 @@
 ---
 layout: recipe
 title: "Hibiscus Syrup"
+color: "#8E1446"
 categories: [syrup]
 permalink: "/recipe/hibiscus_syrup/"
 iconfile: hibiscus_syrup

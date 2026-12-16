@@ -1,6 +1,7 @@
 ---
 layout: recipe
 title: "Raspberry Syrup"
+color: "#C2183F"
 categories: [syrup]
 permalink: "/recipe/raspberrysyrup/"
 iconfile: raspberry_syrup

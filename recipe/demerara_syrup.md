@@ -1,6 +1,7 @@
 ---
 layout: recipe
 title: "Rich Demerara Syrup"
+color: "#8A4A16"
 categories: [syrup]
 permalink: "/recipe/demerara_syrup/"
 iconfile: demerara_syrup

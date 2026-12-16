@@ -1,6 +1,7 @@
 ---
 layout: recipe
 title: "Ginger Syrup"
+color: "#E6C77A"
 categories: [syrup]
 permalink: "/recipe/ginger_syrup/"
 iconfile: ginger_syrup

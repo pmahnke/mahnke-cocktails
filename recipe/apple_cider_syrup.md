@@ -1,6 +1,7 @@
 ---
 layout: recipe
 title: "Apple Cider Syrup"
+color: "#A8581C"
 categories: [syrup]
 permalink: "/recipe/apple_cider_syrup/"
 iconfile: apple_cider_syrup

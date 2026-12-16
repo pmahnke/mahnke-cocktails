@@ -1,6 +1,7 @@
 ---
 layout: recipe
 title: "Lime Cordial"
+color: "#D7E29A"
 categories: [syrup]
 permalink: "/recipe/lime_cordial/"
 iconfile: lime_cordial

@@ -2,6 +2,7 @@
 layout: recipe
 author: Anders Erickson
 title: "Mint Julep"
+color: "#C47A2C"
 eras: [classic]
 categories: [julep]
 permalink: "/recipe/mint_julep/"

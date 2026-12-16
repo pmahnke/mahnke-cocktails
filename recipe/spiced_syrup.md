@@ -1,6 +1,7 @@
 ---
 layout: recipe
 title: "Spiced Syrup"
+color: "#8C3A1C"
 categories: [syrup]
 permalink: "/recipe/spiced_syrup/"
 iconfile: spiced_syrup

@@ -1,6 +1,7 @@
 ---
 layout: recipe
 title: "Tea Simple Syrup"
+color: "#A05A1E"
 categories: [syrup]
 permalink: "/recipe/tea_simple_syrup/"
 iconfile: tea_simple_syrup

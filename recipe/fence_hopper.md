@@ -2,6 +2,8 @@
 layout: recipe
 author: Anders Erickson
 title: "Fence Hopper"
+color: "#C98A2E"
+foam: "#F4EEDC"
 eras: [anders]
 categories: [beer]
 permalink: "/recipe/fence_hopper/"

@@ -1,6 +1,7 @@
 ---
 layout: recipe
 title: "Black Sesame Syrup"
+color: "#4A4644"
 categories: [syrup]
 permalink: "/recipe/black_sesame_syrup/"
 iconfile: black_sesame_syrup

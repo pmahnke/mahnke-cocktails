@@ -2,6 +2,7 @@
 layout: recipe
 author: Anders Erickson
 title: "Mai Tai"
+color: "#C77A33"
 eras: [modern]
 categories: [tiki]
 permalink: "/recipe/mai_tai/"

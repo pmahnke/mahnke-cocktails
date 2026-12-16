@@ -1,6 +1,7 @@
 ---
 layout: recipe
 title: "Semi-Rich Simple Syrup"
+color: "#F6F1DC"
 categories: [syrup]
 permalink: "/recipe/simple_syrup/"
 iconfile: simple_syrup

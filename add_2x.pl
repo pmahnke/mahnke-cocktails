@@ -61,7 +61,7 @@ my %glassware = (
     'goblet'               => 'goblet',
     'julep cup'            => 'julep_cup',
     'glassware: margarita' => 'margarita',
-    'large glass'          => 'collins',
+    'large glass'          => 'highball',
     'nick and nora'        => 'nick_and_nora',
     'nick & nora'          => 'nick_and_nora',
     'old fashioned'        => 'old_fashioned',
@@ -321,6 +321,7 @@ foreach my $file (@target_files) {
     my $wine_float   = 0;
     my $foam         = "";
     my $granita      = 0;
+    my $is_syrup     = 0;
 
     foreach my $line (@file_lines) {
         if ($line =~ /^---\s*$/) {
@@ -363,6 +364,10 @@ foreach my $file (@target_files) {
                 $liquid_color =~ s/['"]//g;
                 $liquid_color =~ s/^\s+|\s+$//g;
                 $has_color = 1;
+            }
+
+            if ($line =~ /^categories:.*\bsyrup\b/i) {
+                $is_syrup = 1;
             }
 
             if ($line =~ /^glass:\s*(.*)/) {
@@ -718,7 +723,13 @@ $rating_json  "recipeCuisine": "global",
     # ==========================================================================
     if ($page_image && $page_image =~ /\.svg$/i) {
 
-        my $template_glass = $svg_glasses[0] || 'rocks';
+        # Use the first glass named that has a master_*.svg; fall back to the first one named
+        # (which gives the "No SVG template" warning below) so missing templates still show up.
+        my ($template_glass) = grep { -e "$rootdir/assets/images/master_$_.svg" } @svg_glasses;
+        $template_glass ||= $svg_glasses[0] || 'rocks';
+        # Syrups and infusions (categories: [syrup]) are drawn as a bottle, unless the recipe sets
+        # glass:, or it is a granita or a whipped cream, which do not belong in a bottle.
+        $template_glass = 'syrup' if $is_syrup && !$fm_glass && !$granita && $slug !~ /whipped_cream/;
         my $template_file  = $rootdir . "/assets/images/master_" . $template_glass . ".svg";
 
         if (-e $template_file) {
@@ -1128,6 +1139,10 @@ sub find_matches {
     my %dict = %{$dictionary_ref};
     my @sorted_terms = sort { length($b) <=> length($a) || $a cmp $b } keys %dict;
 
+    # Longer terms are matched first so "small low ball" wins over "low ball". Each match is
+    # blanked out with the same number of characters, so positions in the text stay put and
+    # the results can be returned in the order they appear: for "Hurricane or large glass"
+    # the hurricane comes first, and the first glass named is the one that gets drawn.
     foreach my $search_term (@sorted_terms) {
         my $id      = $dict{$search_term};
         my $lc_term = lc($search_term);
@@ -1139,12 +1154,14 @@ sub find_matches {
             $pattern = quotemeta($lc_term) . '(?:e?s)?';
         }
 
-        if ($clean_text =~ /\b$pattern\b/) {
-            $found_ids{$id} = 1;
-            $clean_text =~ s/\b$pattern\b/ MATCHED /g;
+        while ($clean_text =~ /\b$pattern\b/g) {
+            my ($start, $end) = ($-[0], $+[0]);
+            $found_ids{$id} = $start if !exists $found_ids{$id} || $start < $found_ids{$id};
+            substr($clean_text, $start, $end - $start) = '#' x ($end - $start);
+            pos($clean_text) = $end;
         }
     }
-    return sort keys %found_ids;
+    return sort { $found_ids{$a} <=> $found_ids{$b} || $a cmp $b } keys %found_ids;
 }
 
 sub build_yaml_entry {

@@ -7,6 +7,7 @@ categories: [beer]
 permalink: "/recipe/lumberjack_in_love/"
 iconfile: lumberjack_in_love
 color: "#8D140B"
+foam: "#F2D9CF"
 stars: 0
 base_spirits: "Rye, Lager, Allspice Dram"
 youtube: "Eg7DLBgwJqM"

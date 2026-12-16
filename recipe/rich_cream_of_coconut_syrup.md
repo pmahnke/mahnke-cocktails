@@ -1,6 +1,7 @@
 ---
 layout: recipe
 title: "Rich Cream of Coconut"
+color: "#F5EFE2"
 categories: [syrup]
 permalink: "/recipe/rich_cream_of_coconut_syrup/"
 iconfile: rich_cream_of_coconut_syrup

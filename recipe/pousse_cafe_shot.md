@@ -2,6 +2,7 @@
 layout: recipe
 author: Anders Erickson
 title: "Pousse Café Shot"
+color: "#8A5A22"
 eras: [classic]
 categories: [pousse_cafe]
 permalink: "/recipe/pousse_cafe_shot/"

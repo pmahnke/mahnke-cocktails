@@ -1,6 +1,7 @@
 ---
 layout: recipe
 title: "Grog Concentrate Syrup"
+color: "#4A2310"
 categories: [syrup]
 permalink: "/recipe/grog_concentrate_syrup/"
 iconfile: grog_concentrate_syrup

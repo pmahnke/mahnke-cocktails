@@ -1,6 +1,7 @@
 ---
 layout: recipe
 title: "Gum Syrup"
+color: "#F4F1E6"
 categories: [syrup]
 permalink: "/recipe/gum_syrup/"
 iconfile: gum_syrup

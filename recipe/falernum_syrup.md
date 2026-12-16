@@ -1,6 +1,7 @@
 ---
 layout: recipe
 title: "Falernum"
+color: "#E8D7A0"
 categories: [syrup]
 iconfile: falernum_syrup
 permalink: "/recipe/falernum/"

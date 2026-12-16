@@ -1,6 +1,7 @@
 ---
 layout: recipe
 title: "Grenadine Syrup"
+color: "#9E1030"
 categories: [syrup]
 permalink: "/recipe/grenadine_syrup/"
 iconfile: grenadine_syrup

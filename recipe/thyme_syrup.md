@@ -2,6 +2,7 @@
 layout: recipe
 author: Anders Erickson
 title: "Thyme-Infused Syrup"
+color: "#E9E2B8"
 categories: [syrup]
 permalink: "/recipe/thyme_syrup/"
 iconfile: thyme_syrup

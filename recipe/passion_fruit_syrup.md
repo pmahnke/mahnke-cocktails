@@ -1,6 +1,7 @@
 ---
 layout: recipe
 title: "Passion Fruit Syrup"
+color: "#F0A51E"
 categories: [syrup]
 permalink: "/recipe/passion_fruit_syrup/"
 iconfile: passion_fruit_syrup

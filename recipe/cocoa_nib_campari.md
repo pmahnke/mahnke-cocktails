@@ -1,6 +1,7 @@
 ---
 layout: recipe
 title: "Cocoa Nib Infused Campari"
+color: "#A3172A"
 categories: [syrup, amaro]
 permalink: "/recipe/cocoa_nib_campari/"
 iconfile: cocoa_nib_campari

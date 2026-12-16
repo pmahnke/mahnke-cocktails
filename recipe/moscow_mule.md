@@ -2,6 +2,7 @@
 layout: recipe
 author: Anders Erickson
 title: "Moscow Mule"
+color: "#E9DDA8"
 categories: [buck]
 eras: [modern]
 permalink: "/recipe/moscow_mule/"

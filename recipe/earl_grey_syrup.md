@@ -1,6 +1,7 @@
 ---
 layout: recipe
 title: "Rich Earl Grey Syrup"
+color: "#9C5A22"
 categories: [syrup]
 permalink: "/recipe/earl_grey_syrup/"
 iconfile: earl_grey_syrup

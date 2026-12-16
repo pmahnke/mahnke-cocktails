@@ -1,6 +1,7 @@
 ---
 layout: recipe
 title: "Jasper's Mix (1/2 batch)"
+color: "#D8D19A"
 categories: [syrup]
 permalink: "/recipe/jaspers_mix/"
 iconfile: jaspers_mix

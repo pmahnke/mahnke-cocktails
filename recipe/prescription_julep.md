@@ -2,6 +2,7 @@
 layout: recipe
 author: Anders Erickson
 title: "Prescription Julep"
+color: "#B86A28"
 categories: [julep]
 eras: [classic]
 permalink: "/recipe/prescription_julep/"

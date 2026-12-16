@@ -1,6 +1,7 @@
 ---
 layout: recipe
 title: "Cinnamon-Infused Honey Syrup"
+color: "#D89A2A"
 categories: [syrup]
 permalink: "/recipe/cinnamon_honey_syrup/"
 iconfile: cinnamon_honey_syrup

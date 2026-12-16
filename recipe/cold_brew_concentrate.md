@@ -1,6 +1,7 @@
 ---
 layout: recipe
 title: "Cold Brew Concentrate"
+color: "#2E1A10"
 categories: [syrup]
 permalink: "/recipe/coldbrewconcentrate/"
 iconfile: cold_brew_concentrate
