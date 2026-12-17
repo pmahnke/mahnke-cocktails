@@ -647,7 +647,7 @@ foreach my $file (@target_files) {
     "name": "{{ page.author }}"
   },
   "image": "$schema_img",
-  "description": "{{ page.excerpt | strip_html | normalize_whitespace | replace: '"', "'" }}",
+  "description": "{{ page.excerpt | markdownify | strip_html | normalize_whitespace | replace: '"', "'" }}",
   "recipeIngredient": [
 $s_ingredient
   ],

@@ -14,8 +14,10 @@ base_spirits: "Jamaican Rum, Cognac, Bourbon"
 youtube: "s7Rcx7Fekn4"
 description: "A rich and complex holiday classic that blends Jamaican rum, cognac, and bourbon, designed to be aged for depth of flavor."
 excerpt: |
-  For Alton Brown's aged eggnog recipe click <a href="https://altonbrown.com/recipe/aged-eggnog/" target="_blank">here</a>.<br><br>
-  Although most Americans think of eggnog as something they get out of a milk carton during the two-week period leading up to December 25, eggnog actually descends from sack posset, a strong, thick English beverage built upon eggs, milk, and either a fortified wine (like Madeira) or ale.<br><br>
+  For Alton Brown's aged eggnog recipe click <a href="https://altonbrown.com/recipe/aged-eggnog/" target="_blank">here</a>.
+ 
+  Although most Americans think of eggnog as something they get out of a milk carton during the two-week period leading up to December 25, eggnog actually descends from sack posset, a strong, thick English beverage built upon eggs, milk, and either a fortified wine (like Madeira) or ale.
+ 
   Add depth and complexity to this classic Christmas cocktail by using a mix of spirits and allowing it to age.
 date: 2025-11-26
 ---

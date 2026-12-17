@@ -13,15 +13,15 @@ base_spirits: "London Dry Gin, Yellow Chartreuse"
 youtube: tuRrRCfF_f0
 description: "A modern sour that combines gin with the herbal sweetness of yellow Chartreuse and the brightness of grapefruit and lemon."
 excerpt: |
-  Adapted from a recipe in Thomas Mario's 1971 <i>Playboy's Bar Guide</i>:<br>
-  <blockquote>
-  <strong>CLOISTER</strong><br>
-  - 1½ ozs. gin <br>
-  - ½ oz. grapefruit juice<br>
-  - ¼ oz. lemon juice<br>
-  - ¼ oz. yellow Chartreuse<br><br>
-  Shake well with ice. Strain into prechilled cocktail glass. A competitive kind of drink, perfect for an autumn sundown.<br><br>
-  <cite>Thomas Mario, 1971</cite>
+  Adapted from a recipe in Thomas Mario's 1971 <i>Playboy's Bar Guide</i>:
+
+  <blockquote><strong>CLOISTER</strong>
+  <br>- 1½ ozs. gin
+  <br>- ½ oz. grapefruit juice
+  <br>- ¼ oz. lemon juice
+  <br>- ¼ oz. yellow Chartreuse
+  <br>Shake well with ice. Strain into prechilled cocktail glass. A competitive kind of drink, perfect for an autumn sundown.
+  <br><cite>Thomas Mario, 1971</cite>
   </blockquote>
 date: 2025-08-11
 ---
