@@ -930,6 +930,21 @@ if ($svgo_bin && @svgo_queue) {
     print "Optimised $n SVG(s) with svgo\n";
 }
 
+# Remove processed copies whose recipe is gone (renamed or deleted), so search and the site
+# stop showing them. recipe_processed/ is build output and not in git, so nothing else ever
+# cleans it. Only on a full run: a run for a few recipes does not see the whole folder.
+# index.md is the hand-made /recipe/ page that lives here, so it is always kept.
+unless (@ARGV) {
+    my %keep = map { $_ => 1 } 'index.md';
+    opendir(my $pd, $mydir) or die "Cannot open directory $mydir: $!";
+    my @stale = sort grep { /\.md$/ && !$keep{$_} && !-f "$dir$_" } readdir $pd;
+    closedir($pd);
+    foreach my $f (@stale) {
+        if (unlink "$mydir$f") { print "Removed stale $mydir$f (no recipe/$f)\n" }
+        else                   { warn "Could not remove stale $mydir$f: $!\n" }
+    }
+}
+
 if (@recipe_warnings) {
     print "\n== Ingredient table check: " . scalar(@recipe_warnings) . " problem(s) ==\n";
     print "  $_\n" for @recipe_warnings;
