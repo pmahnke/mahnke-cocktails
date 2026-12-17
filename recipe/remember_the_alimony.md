@@ -22,9 +22,9 @@ date: 2026-12-17
 
 | Amount | Ingredient | Brand |
 | -----: | ---------- | ----- |
-| .75 oz | London Dry Gin | The Botanist  |
 | 1.5 oz | Cynar | Cynar |
 | 1.5 oz | Fino Sherry | Lustau Fino Jarana |
+| .75 oz | London Dry Gin | The Botanist  |
 
 ## Notes
 
